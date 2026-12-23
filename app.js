@@ -15,8 +15,10 @@ const yt = (id) => "https://www.youtube.com/watch?v=" + id;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "kaynak"; } };
 
 $("#issueLink").href = REPO + "/issues/new";
+document.querySelectorAll(".repo-link").forEach((l) => (l.href = REPO));
 
 let DATA = [];
+let COVERS = {};
 let current = null;
 let openAlbum = null;
 
@@ -57,6 +59,7 @@ const whenApi = (f) => (apiReady ? f() : pending.push(f));
 
 function loadDeck(d, id) {
   d.id = id;
+  d.el.querySelector(".monitor-empty").textContent = id ? "yükleniyor" : "bu parçanın videosu bulunamadı · aşağıdaki linklerden ara";
   d.el.classList.toggle("loaded", !!id);
   setPlaying(d, false);
   if (!id) { d.player?.stopVideo?.(); return; }
@@ -70,6 +73,13 @@ function loadDeck(d, id) {
       events: {
         onReady: () => { d.ready = true; if (d.id && d.id !== id) d.player.cueVideoById(d.id); applyRate(d); applyFader(); },
         onStateChange: (e) => setPlaying(d, e.data === YT.PlayerState.PLAYING),
+        // gömülmeye kapalı ya da kaldırılmış video: pikabı boşalt, linki göster
+        onError: () => {
+          d.el.classList.remove("loaded");
+          d.id = null;
+          setPlaying(d, false);
+          d.el.querySelector(".monitor-empty").textContent = "bu video burada çalmıyor";
+        },
       },
     });
   });
@@ -376,7 +386,8 @@ function render() {
   if (!albums.some((a) => a.name === openAlbum)) openAlbum = albums[0]?.name ?? null;
 
   $("#sleeves").innerHTML = albums.map((a) => `
-    <button type="button" class="sleeve" role="tab" aria-selected="${a.name === openAlbum}" data-album="${esc(a.name)}" style="--sleeve:${sleeveColor(a.name)}">
+    <button type="button" class="sleeve ${COVERS[a.name] ? "has-cover" : ""}" role="tab" aria-selected="${a.name === openAlbum}" data-album="${esc(a.name)}" style="--sleeve:${sleeveColor(a.name)}">
+      ${COVERS[a.name] ? `<img class="s-cover" src="${esc(COVERS[a.name].cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-cover');this.remove()">` : ""}
       <span class="s-year">${a.year ?? "—"}</span>
       <span class="s-name">${esc(a.name)}</span>
       <span class="s-count">${a.rows.length} sample</span>
@@ -384,7 +395,7 @@ function render() {
 
   const album = albums.find((a) => a.name === openAlbum);
   $("#tracks").innerHTML = album
-    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span></div>` +
+    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span>${COVERS[album.name] ? `<a class="cover-src" href="${esc(COVERS[album.name].mb)}" target="_blank" rel="noopener">kapak: cover art archive</a>` : ""}</div>` +
       album.rows.map((r) => `
         <button type="button" class="trow ${current?.id === r.id ? "active" : ""}" data-id="${r.id}">
           <span class="r-track">${esc(r.track)}</span>
@@ -409,14 +420,18 @@ q.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(render, 
 onlyVerified.addEventListener("change", render);
 withProducer.addEventListener("change", render);
 
-fetch("data/samples.json")
-  .then((r) => r.json())
-  .then((d) => {
+Promise.all([
+  fetch("data/samples.json").then((r) => r.json()),
+  fetch("data/covers.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+])
+  .then(([d, covers]) => {
     DATA = d;
+    COVERS = covers;
     const fromHash = DATA[+location.hash.slice(1)];
     if (fromHash) { openAlbum = fromHash.album; if (fromHash.producer) withProducer.checked = true; }
     render();
     window.Atlas?.init();
+    window.Footer?.build(DATA);
     if (fromHash) loadRecord(fromHash, { scroll: false });
   })
   .catch(() => { $("#tracks").innerHTML = `<p class="empty">veri yüklenemedi.</p>`; });

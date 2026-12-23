@@ -7,7 +7,7 @@
   <meta name="description" content="Sagopa Kajmer parçalarını ve kullandıkları orijinal şarkıları iki pikapta yan yana dinle. Albüm albüm, kaynaklı, gayriresmî hayran arşivi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
   </section>
 
   <!-- konsol: iki pikap + mikser -->
-  <section class="console" aria-label="pikaplar">
+  <section class="console" id="pikaplar" aria-label="pikaplar">
     <div class="deck" data-deck="a">
       <div class="deck-bar"><span class="deck-id">A</span><span class="deck-role">sagopa</span><span class="led" aria-hidden="true"></span></div>
       <div class="deck-art"></div>
@@ -108,15 +108,57 @@
   </section>
 
   <footer class="foot">
-    <p>gayriresmî hayran arşivi. sagopa kajmer ya da plak şirketleriyle bağlantısı yoktur; şarkı sözü, kapak ya da ses dosyası barındırmaz. dinleme youtube oynatıcısıyla yapılır.</p>
-    <p><b>doğrulandı</b> en az iki bağımsız kaynakta geçiyor. <b>iddia</b> tek bir hayran kaynağına dayanıyor. linkler otomatik eşleşti; yanlış eşleşme olabilir.</p>
-    <p><a id="issueLink" href="#" target="_blank" rel="noopener">eksik ya da yanlış bildir</a></p>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="./">iki pikap</a>
+        <p>sagopa kajmer'in parçalarında saklı orijinaller, iki pikapta yan yana.</p>
+      </div>
+      <nav class="foot-cols" aria-label="alt menü">
+        <div>
+          <h4>arşiv</h4>
+          <a href="#pikaplar">pikaplar</a>
+          <a href="#atlas">sesin coğrafyası</a>
+          <a href="#crate">kasa</a>
+          <a href="data/samples.json">veri (json)</a>
+        </div>
+        <div>
+          <h4>sagopa</h4>
+          <a href="https://www.youtube.com/@sagopakajmerrap" target="_blank" rel="noopener">resmî youtube kanalı</a>
+          <a href="https://melankolia.com.tr/" target="_blank" rel="noopener">melankolia</a>
+          <a href="https://open.spotify.com/search/Sagopa%20Kajmer" target="_blank" rel="noopener">spotify</a>
+          <a href="https://tr.wikipedia.org/wiki/Sagopa_Kajmer" target="_blank" rel="noopener">vikipedi</a>
+        </div>
+        <div>
+          <h4>kaynaklar</h4>
+          <a href="https://eksisozluk.com/sagopa-kajmerin-kullandigi-samplelar--5115222" target="_blank" rel="noopener">ekşi sözlük başlığı</a>
+          <a href="https://www.whosampled.com/Sagopa-Kajmer/" target="_blank" rel="noopener">whosampled</a>
+          <a href="https://musicbrainz.org/" target="_blank" rel="noopener">musicbrainz</a>
+          <a href="https://coverartarchive.org/" target="_blank" rel="noopener">cover art archive</a>
+        </div>
+        <div>
+          <h4>katkı</h4>
+          <a class="repo-link" href="#" target="_blank" rel="noopener">github</a>
+          <a id="issueLink" href="#" target="_blank" rel="noopener">eksik ya da yanlış bildir</a>
+          <a href="#crate" class="foot-note-link">nasıl doğrulanıyor?</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="wordmark" id="wordmark" aria-hidden="true"></div>
+
+    <div class="foot-bottom">
+      <span>© 2026 iki pikap · gayriresmî hayran arşivi</span>
+      <span class="foot-live"><i></i><span id="footStats">arşiv yükleniyor</span></span>
+      <span class="curator">— curated by <a href="https://github.com/emredoganer" target="_blank" rel="noopener">Emre Doğaner</a></span>
+    </div>
+    <p class="foot-legal">sagopa kajmer ya da plak şirketleriyle bağlantısı yoktur. şarkı sözü ya da ses dosyası barındırmaz; dinleme youtube oynatıcısıyla yapılır. <b>doğrulandı</b>: en az iki bağımsız kaynakta geçiyor. <b>iddia</b>: tek bir hayran kaynağına dayanıyor. linkler otomatik eşleşti; yanlış eşleşme olabilir.</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script src="deck.js"></script>
   <script src="map.js"></script>
+  <script src="footer.js"></script>
   <script src="app.js"></script>
   <script src="https://www.youtube.com/iframe_api"></script>
 </body>

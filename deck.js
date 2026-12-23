@@ -227,7 +227,6 @@ window.DeckSVG = (() => {
     <rect x="${V.x - 18}" y="${V.y - 92}" width="36" height="34" rx="6" fill="url(#${p}-tube)"/>
     ${[0, 1, 2, 3, 4, 5].map((i) => `<line x1="${V.x - 18}" y1="${V.y - 87 + i * 5}" x2="${V.x + 18}" y2="${V.y - 87 + i * 5}" stroke="#000" stroke-opacity=".22" stroke-width="1"/>`).join("")}
     <rect x="${V.x - 18}" y="${V.y - 66}" width="36" height="8" rx="2" fill="#1c1c1f"/>
-    ${ticks(V.x, V.y - 62, 0, 0, 0, 0, 0)}
     <!-- kardan -->
     <circle cx="${V.x}" cy="${V.y}" r="22" fill="url(#${p}-metal)"/>
     <circle cx="${V.x}" cy="${V.y}" r="16" fill="#202023"/>
