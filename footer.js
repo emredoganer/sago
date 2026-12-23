@@ -147,11 +147,23 @@ window.Footer = (() => {
 
   function figure(x, y, s = 0.9) {
     const t = `translate(${x - 70 * s} ${y - 328 * s}) scale(${s})`;
+    // ayaklar düz kesik bitiyor: kenar ışığı bacaklarda söner, önden bir tümsek ayakları örter
     return `<g class="fs-figure"><title>ufka bakan</title>
+      <defs>
+        <linearGradient id="fs-legfade" gradientUnits="userSpaceOnUse" x1="0" y1="${y - 120 * s}" x2="0" y2="${y - 20 * s}">
+          <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+        </linearGradient>
+        <mask id="fs-legmask" maskUnits="userSpaceOnUse" x="${x - 300}" y="${y - 520}" width="600" height="600">
+          <rect x="${x - 300}" y="${y - 520}" width="600" height="600" fill="url(#fs-legfade)"/>
+        </mask>
+      </defs>
       <ellipse cx="${x + 8}" cy="${y - 150 * s}" rx="${150 * s}" ry="${210 * s}" fill="url(#fs-figglow)"/>
-      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="7" filter="url(#fs-rimblur)" opacity=".8"/>
-      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="3.2"/>
+      <g mask="url(#fs-legmask)">
+        <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="7" filter="url(#fs-rimblur)" opacity=".8"/>
+        <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="3.2"/>
+      </g>
       <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="#030304"/>
+      <path d="M${x - 170} ${y + 4} C${x - 110} ${y - 14} ${x - 40} ${y - 20} ${x + 10} ${y - 18} S${x + 120} ${y - 8} ${x + 190} ${y + 2} L${x + 190} ${y + 80} L${x - 170} ${y + 80} Z" fill="#08080a"/>
     </g>`;
   }
 
