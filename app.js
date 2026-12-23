@@ -13,8 +13,9 @@ const ytSearch = (q) => "https://www.youtube.com/results?search_query=" + encode
 const ytm = (id) => "https://music.youtube.com/watch?v=" + id;
 const yt = (id) => "https://www.youtube.com/watch?v=" + id;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "kaynak"; } };
-const typeLabel = (t) => ({ "film dialogue": "film dublajı", "film müziği": "film müziği", "oyun müziği": "oyun müziği" }[t] || t || "");
+const typeLabel = (t) => ({ "film dialogue": "film diyaloğu", "film müziği": "film müziği", "oyun müziği": "oyun müziği" }[t] || t || "");
 const alsoOnText = (s) => (s || "").split(";").map((x) => x.trim()).filter(Boolean).join(" · ");
+const perfOf = (r) => (r.performer && r.performer !== "Sagopa Kajmer" ? r.performer : "");
 const recordById = (id) => DATA.find((r) => r.id === id) || null;
 function recordFromHash() {
   const h = location.hash.slice(1);
@@ -301,14 +302,14 @@ function palette(s) {
   return [papers[h % papers.length], inks[(h >> 3) % inks.length], accents[(h >> 5) % accents.length]];
 }
 
-function loadRecord(r, { scroll = true } = {}) {
+function loadRecord(r, { scroll = true, hash = true } = {}) {
   current = r;
   const qA = `Sagopa Kajmer ${r.track}`;
   const qB = `${r.artist} ${r.title}`;
 
   const A = decks.a, B = decks.b;
   A.title.textContent = r.track;
-  A.sub.textContent = [r.album, r.year, r.performer].filter(Boolean).join(" · ");
+  A.sub.textContent = [r.album, r.year, perfOf(r)].filter(Boolean).join(" · ");
   setLabel(A, r.album + r.track, ...palette(r.album));
   A.ext.innerHTML = linkSet(r.sagopaYt, qA,
     (r.instYt ? `<a href="${yt(r.instYt)}" target="_blank" rel="noopener">enstrümantal</a>` : "") +
@@ -327,7 +328,7 @@ function loadRecord(r, { scroll = true } = {}) {
   $("#lcdA").textContent = r.track;
   $("#lcdB").textContent = r.title;
   $("#lcdBArtist").textContent = [r.artist, r.origYear, typeLabel(r.type)].filter(Boolean).join(" · ");
-  const meta = [r.performer, r.alsoOn ? "ayrıca: " + alsoOnText(r.alsoOn) : "", typeLabel(r.type)].filter(Boolean);
+  const meta = [perfOf(r), r.alsoOn ? "ayrıca: " + alsoOnText(r.alsoOn) : ""].filter(Boolean);
   $("#lcdMetaRow").hidden = !meta.length;
   $("#lcdMeta").textContent = meta.join(" · ");
 
@@ -344,7 +345,7 @@ function loadRecord(r, { scroll = true } = {}) {
   $("#shareStatus").textContent = "";
 
   document.querySelectorAll(".trow").forEach((el) => el.classList.toggle("active", +el.dataset.id === r.id));
-  history.replaceState(null, "", "#" + r.id);
+  if (hash) history.replaceState(null, "", "#" + r.id);
   if (scroll) document.querySelector(".console").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -457,7 +458,7 @@ function render() {
     ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span><button type="button" class="suggest-link" data-suggest="${esc(album.name)}">eksik sample mı var?</button></div>` +
       album.rows.map((r) => `
         <div class="trow ${current?.id === r.id ? "active" : ""}" role="button" tabindex="0" data-id="${r.id}">
-          <span class="r-track">${esc(r.track)}${r.performer ? `<span class="r-perf">${esc(r.performer)}</span>` : ""}</span>
+          <span class="r-track">${esc(r.track)}${perfOf(r) ? `<span class="r-perf">${esc(perfOf(r))}</span>` : ""}</span>
           <span class="r-orig">${esc(r.artist)} – ${esc(r.title)}${r.origYear || r.type ? `<span class="r-meta">${[r.origYear, typeLabel(r.type)].filter(Boolean).join(" · ")}</span>` : ""}</span>
           <span class="r-side">
             <span class="tag ${r.verified ? "ok" : ""}">${r.verified ? "doğrulandı" : "iddia"}</span>
@@ -490,6 +491,10 @@ q.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(render, 
 onlyVerified.addEventListener("change", render);
 withProducer.addEventListener("change", render);
 typeFilter.addEventListener("change", render);
+function fillTypes() {
+  const types = [...new Set(DATA.map((r) => r.type).filter(Boolean))].sort((a, b) => typeLabel(a).localeCompare(typeLabel(b), "tr"));
+  typeFilter.innerHTML = `<option value="">hepsi</option>` + types.map((t) => `<option value="${esc(t)}">${esc(typeLabel(t))}</option>`).join("");
+}
 
 const copyTimers = new WeakMap();
 async function copyRecordLink(id, btn) {
@@ -532,11 +537,14 @@ Promise.all([
     DATA = d;
     EXTRA_ALBUMS = extra.filter((x) => !d.some((r) => r.album === x.name));
     const fromHash = recordFromHash();
-    if (fromHash) { openAlbum = fromHash.album; if (fromHash.producer) withProducer.checked = true; }
+    const start = fromHash || DATA[0];
+    openAlbum = start.album;
+    if (start.producer) withProducer.checked = true;
+    fillTypes();
     render();
     window.Atlas?.init();
     window.Footer?.build(DATA);
-    if (fromHash) loadRecord(fromHash, { scroll: false });
+    loadRecord(start, { scroll: false, hash: !!fromHash });
   })
   .catch(() => { $("#tracks").innerHTML = `<p class="empty">veri yüklenemedi.</p>`; });
 
