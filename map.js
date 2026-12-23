@@ -84,7 +84,7 @@ window.Atlas = (() => {
         const t = f.__n ? 0.22 + 0.78 * Math.sqrt(f.__n / max) : 0;
         this.style.fill = f.__n ? `rgba(255,181,71,${t.toFixed(3)})` : "";
         this.classList.toggle("has", !!f.__n);
-        this.classList.toggle("sel", a2 && window.FACET?.country === a2);
+        this.classList.toggle("sel", !!a2 && !!f.__n && window.FACET?.country === a2);
       });
     }
     const located = rows.filter((r) => r.country).length;
