@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>og görseli</title>
+<!-- Footer sahnesinden 1200×630 paylaşım görseli üretir.
+     Kullanım: repo kökünde `python3 -m http.server 8765`, sonra http://localhost:8765/tools/og.html
+     "png indir" düğmesi og.png dosyasını indirir; repo köküne koyun. -->
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  body { margin: 0; background: #0b0b0d; color: #ecebe7; font-family: Geist, sans-serif; }
+  #stage { position: fixed; left: -99999px; top: 0; width: 1400px; height: 620px; }
+  #stage .wordmark { width: 1400px; margin: 0; }
+  #stage .wordmark svg { width: 1400px; height: 620px; display: block; }
+  #stage .fs-card, #stage .fs-mic { display: none !important; }
+  canvas { display: block; width: 1200px; height: 630px; }
+  .bar { display: flex; gap: 12px; align-items: center; padding: 12px; font: 13px "Geist Mono", monospace; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #333; background: #17171a; color: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="stage"><div class="wordmark" id="wordmark"></div><span id="footStats"></span></div>
+<canvas id="og" width="1200" height="630"></canvas>
+<div class="bar"><button id="dl">png indir</button><span id="st">hazırlanıyor…</span></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="../map.js"></script>
+<script src="../footer.js"></script>
+<script>
+const PROPS = ["fill", "fill-opacity", "stroke", "stroke-opacity", "stroke-width", "stroke-dasharray", "stroke-linecap",
+  "opacity", "display", "visibility", "font-family", "font-size", "font-weight", "letter-spacing", "text-anchor", "mix-blend-mode"];
+
+// stil dosyasındaki kuralları SVG öğelerine satır içi yaz: <img> içindeki SVG dış CSS'i görmez
+function inline(svg) {
+  const clone = svg.cloneNode(true);
+  const src = svg.querySelectorAll("*"), dst = clone.querySelectorAll("*");
+  src.forEach((el, i) => {
+    const cs = getComputedStyle(el);
+    let s = "";
+    for (const p of PROPS) s += `${p}:${cs.getPropertyValue(p)};`;
+    s += "animation:none;transition:none;";
+    dst[i].setAttribute("style", s);
+  });
+  clone.setAttribute("width", 1400); clone.setAttribute("height", 620);
+  clone.querySelectorAll(".fs-mc, .fs-moon-hit, .fs-star .ring, .fs-meteor").forEach((n) => n.remove());
+  return new XMLSerializer().serializeToString(clone);
+}
+
+function load(url) {
+  return new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+}
+
+async function draw() {
+  const data = await fetch("../data/samples.json").then((r) => r.json());
+  await Footer.build(data);
+  await document.fonts.ready;
+  await new Promise((r) => setTimeout(r, 300));
+  const svg = document.querySelector("#stage svg");
+  const img = await load("data:image/svg+xml;charset=utf-8," + encodeURIComponent(inline(svg)));
+
+  const c = document.getElementById("og"), x = c.getContext("2d");
+  const k = 1200 / 1400, h = 620 * k, top = 630 - h + 44; // zeminden biraz kırpılır, yazıya yer açılır
+  // üstteki boşluk gökyüzünün en koyu rengiyle dolar; sahne alta oturur
+  const g = x.createLinearGradient(0, 0, 0, top + 40);
+  g.addColorStop(0, "#05060a"); g.addColorStop(1, "#070912");
+  x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
+  x.drawImage(img, 0, top, 1200, h);
+  const fade = x.createLinearGradient(0, top - 4, 0, top + 150);
+  [[0, 1], [.2, .72], [.45, .38], [.7, .13], [1, 0]].forEach(([o, v]) => fade.addColorStop(o, `rgba(5,6,10,${v})`));
+  x.fillStyle = fade; x.fillRect(0, top - 4, 1200, 154);
+
+  const rows = data.filter((r) => !r.producer);
+  const countries = new Set(rows.map((r) => r.country).filter(Boolean)).size;
+
+  x.textBaseline = "alphabetic";
+  x.fillStyle = "#ecebe7";
+  x.font = "800 76px Geist";
+  x.letterSpacing = "-3px";
+  x.fillText("iki pikap", 64, 104);
+  x.letterSpacing = "0px";
+  x.font = "400 24px Geist";
+  x.fillStyle = "rgba(236,235,231,.74)";
+  x.fillText("Sagopa Kajmer'in sample'ları, orijinalleriyle iki pikapta yan yana.", 67, 146);
+
+  x.font = "500 17px 'Geist Mono'";
+  x.letterSpacing = "1px";
+  x.fillStyle = "rgba(236,235,231,.62)";
+  const stat = `${rows.length} sample · ${countries} ülke`;
+  x.textAlign = "right";
+  x.fillText(stat, 1200 - 64, 66);
+  x.fillStyle = "#e8b25a";
+  x.fillText("emredoganer.github.io/sago", 1200 - 64, 610);
+  x.textAlign = "left";
+  x.letterSpacing = "0px";
+
+  document.getElementById("st").textContent = "hazır";
+  window.OG_READY = true;
+}
+
+document.getElementById("dl").onclick = () => {
+  const a = document.createElement("a");
+  a.download = "og.png";
+  a.href = document.getElementById("og").toDataURL("image/png");
+  a.click();
+};
+draw().catch((e) => { document.getElementById("st").textContent = "hata: " + e.message; console.error(e); });
+</script>
+</body>
+</html>
