@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; }
   font-size: clamp(120px, 19vw, 300px);
   line-height: 1;
   color: #8e2a2a;
-  opacity: .32;
+  opacity: .2;
   transform: translate(-42%, -48%) rotate(-7deg);
   white-space: nowrap;
   pointer-events: none;
@@ -74,6 +74,9 @@ body { overflow-x: hidden; }
 
 /* konsol */
 .console {
+  /* imza katmanının (z-index 0) önünde dursun */
+  position: relative;
+  z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px;
