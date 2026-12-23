@@ -3,6 +3,13 @@
 // ay, ışığı oluklarında dönen bir plaktır. yıldıza gel: ülke kartı; tıkla: kasa o ülkeye süzülür.
 window.Footer = (() => {
   const W = 1400, H = 620;
+  // dar ekranda sahne kırpılır (xMinYMax slice); yıldızlar ve ay görünen genişliğe sığdırılır
+  let VIEW = { span: 980, moon: [1236, 176, 74] };
+  function layoutFor(boxW) {
+    if (boxW >= 700) return { span: 980, moon: [1236, 176, 74], key: "wide" };
+    const vw = Math.min(W, boxW * (H / 340)); // 340px yükseklikte görünen svg genişliği
+    return { span: Math.max(300, vw - 300), moon: [vw - 92, 150, 56], key: "narrow" };
+  }
   const trName = new Intl.DisplayNames(["tr"], { type: "region" });
   const flag = (cc) => String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -103,7 +110,7 @@ window.Footer = (() => {
       const f = feats.find((f) => +f.id === ISO_NUM[cc]);
       if (!f) continue;
       const [lon, lat] = d3.geoCentroid(f);
-      pts.push({ cc, ...e, cont: contOf(cc), x: 110 + ((lon + 170) / 340) * 980, y: 74 + ((72 - lat) / 120) * 250 });
+      pts.push({ cc, ...e, cont: contOf(cc), x: 110 + ((lon + 170) / 340) * VIEW.span, y: 74 + ((72 - lat) / 120) * 250 });
     }
     relax(pts);
     const max = Math.max(1, ...pts.map((p) => p.n));
@@ -149,6 +156,18 @@ window.Footer = (() => {
   async function build(data) {
     const box = document.getElementById("wordmark");
     if (!box) return;
+    VIEW = layoutFor(box.clientWidth || innerWidth);
+    if (!build.bound) {
+      build.bound = true;
+      let t;
+      addEventListener("resize", () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const next = layoutFor(box.clientWidth || innerWidth);
+          if (next.key === "narrow" ? Math.abs(next.span - VIEW.span) > 40 : next.key !== VIEW.key) build(data);
+        }, 200);
+      });
+    }
     const rows = data.filter((r) => !r.producer);
     const { svg: skySvg, pts } = await sky(rows);
     document.getElementById("footStats").textContent =
@@ -191,7 +210,7 @@ window.Footer = (() => {
   <g class="fs-field">${starfield()}</g>
   <line class="fs-meteor" x1="0" y1="0" x2="120" y2="0" stroke="url(#fs-meteor)" stroke-width="1.3" stroke-linecap="round"/>
   ${skySvg}
-  ${moon(1236, 176, 74)}
+  ${moon(...VIEW.moon)}
 
   <path d="M0 418 C160 396 300 404 460 414 S760 398 920 404 S1220 392 1400 402 L1400 ${H} L0 ${H} Z" fill="#15151b"/>
   <rect y="380" width="${W}" height="60" fill="url(#fs-mist)"/>

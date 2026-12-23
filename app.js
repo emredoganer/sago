@@ -315,10 +315,10 @@ function loadRecord(r, { scroll = true } = {}) {
   $("#lcdB").textContent = r.title;
   $("#lcdBArtist").textContent = r.artist + (r.origYear ? " · " + r.origYear : "");
 
-  const issue = `${REPO}/issues/new?title=${encodeURIComponent("Düzeltme: " + r.track)}&body=${encodeURIComponent(`Kayıt #${r.id}\n${r.track} ← ${r.artist} – ${r.title}\n\nNe yanlış / eksik (link ekleyin):\n`)}`;
+  const issue = `${REPO}/issues/new?template=duzeltme.yml&title=${encodeURIComponent("[düzeltme] " + r.track)}&record=${encodeURIComponent(`#${r.id} · ${r.track} ← ${r.artist} – ${r.title}`)}`;
   $("#sources").innerHTML =
     `<span class="lbl">kaynaklar</span>` +
-    r.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join("") +
+    r.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}${r.sources.filter((v) => host(v) === host(u)).length > 1 ? ` ${r.sources.slice(0, i + 1).filter((v) => host(v) === host(u)).length}` : ""}</a>`).join("") +
     `<a href="${esc(issue)}" target="_blank" rel="noopener">yanlış mı? bildir</a>`;
 
   document.querySelectorAll(".trow").forEach((el) => el.classList.toggle("active", +el.dataset.id === r.id));
