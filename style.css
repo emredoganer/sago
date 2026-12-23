@@ -39,9 +39,8 @@ button { font: inherit; color: inherit; }
 .top-note { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 
 .intro {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 28px 24px 44px;
+  /* tam genişlik: imza ancak ekran kenarında kırpılır; içerik footer gibi iç boşlukla 1132px'e ortalanır */
+  padding: 28px max(24px, calc((100% - 1132px) / 2)) 44px;
   display: grid;
   position: relative;
 }
@@ -67,7 +66,7 @@ button { font: inherit; color: inherit; }
   user-select: none;
 }
 body { overflow-x: hidden; }
-/* imza dar ekranda yandan taşıyor; taşma sayfayı genişletip mobilde kaydırmayı bozmasın */
+/* imza yandan taşıyor; taşma sayfayı genişletip mobilde kaydırmayı bozmasın (kırpma ekran kenarında) */
 .intro { overflow-x: clip; }
 @media (max-width: 860px) {
   .signature { font-size: clamp(90px, 28vw, 180px); transform: translate(-50%, -70%) rotate(-7deg); }
