@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; }
   line-height: 1;
   color: #8e2a2a;
   opacity: .32;
-  transform: translate(-42%, -58%) rotate(-7deg);
+  transform: translate(-42%, -48%) rotate(-7deg);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -69,7 +69,7 @@ body { overflow-x: hidden; }
 /* imza yandan taşıyor; taşma sayfayı genişletip mobilde kaydırmayı bozmasın (kırpma ekran kenarında) */
 .intro { overflow-x: clip; }
 @media (max-width: 860px) {
-  .signature { font-size: clamp(90px, 28vw, 180px); transform: translate(-50%, -70%) rotate(-7deg); }
+  .signature { font-size: clamp(90px, 28vw, 180px); transform: translate(-50%, -58%) rotate(-7deg); }
 }
 
 /* konsol */
