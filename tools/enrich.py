@@ -3,7 +3,7 @@ import json, re, sys
 data_path, mb_path = sys.argv[1], sys.argv[2]
 d = json.load(open(data_path)); mb = json.load(open(mb_path))
 FAM = [  # (aile, anahtar sözcükler) — sıra önemli: ilk eşleşen kazanır
-  ("film & oyun müziği", ["soundtrack", "film score", "score", "video game", "game music", "cinematic"]),
+  ("film, dizi & oyun", ["soundtrack", "film score", "score", "video game", "game music", "cinematic"]),
   ("klasik", ["classical", "baroque", "romantic", "opera", "orchestral", "chamber", "piano", "contemporary classical", "minimalism", "neoclassical"]),
   ("new age & ambient", ["new age", "ambient", "meditation", "downtempo", "chillout", "relaxation"]),
   ("hip hop", ["hip hop", "hip-hop", "rap", "boom bap", "turntablism", "trip hop"]),
@@ -35,9 +35,9 @@ fixed = 0
 for x in d:
     x.pop("country", None); x.pop("genres", None)
     a = x.get("artist") or ""
-    # film/oyun müziği adları sanatçı yerine yazılmış olabilir
-    if re.search(r"soundtrack|ost\b|film müzi", a + " " + (x.get("title") or ""), re.I):
-        x["genres"] = ["film & oyun müziği"]
+    # film/oyun müziği ya da film/dizi diyaloğu: adlar sanatçı yerine yazılmış olabilir
+    if re.search(r"soundtrack|ost\b|film müzi|\((film|dizi)\b", a + " " + (x.get("title") or ""), re.I):
+        x["genres"] = ["film, dizi & oyun"]
     m = mb.get(main_artist(a)) or {}
     if m.get("country") and len(m["country"]) == 2 and m["country"] != "XW":
         x["country"] = m["country"]
