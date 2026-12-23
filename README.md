@@ -60,7 +60,13 @@ YouTube linkleri `tools/resolve.py` ve `tools/pick.py` ile otomatik eşleştiril
 
 ## Katkı
 
-Eksik ya da yanlış bir sample görürseniz [issue açın](https://github.com/emredoganer/sago/issues/new/choose). Kaynağı olmayan öneriler eklenmez. Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında.
+Proje açık kaynak; herkes katkı yapabilir. Kod bilmeden de olur:
+
+- Eksik ya da yanlış bir sample görürseniz [issue açın](https://github.com/emredoganer/sago/issues/new/choose). Kaynağı olmayan öneriler eklenmez.
+- Kod ya da veri değiştirmek isterseniz fork'layıp pull request gönderin.
+- Fikirler ve sorular için [Discussions](https://github.com/emredoganer/sago/discussions).
+
+Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında; herkesin uyduğu kurallar [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) dosyasında.
 
 ## Yerelde çalıştırma
 
@@ -84,6 +90,13 @@ Ardından http://localhost:8765 adresini açın. `main` dalına gelen her deği�
 ### Ay-plak
 
 Footer'daki ayın içindeki plak tutulup çevrilince tarayıcı bir scratch sesi üretir. Plak yeterince çevrilince küçük, görünür bir oynatıcı açılır ve bir scratch videosunun ilk birkaç saniyesi çalar. Video açılamazsa `assets/mic-check.mp3` dosyası çalınır; bu dosya henüz yok, hakkı sizde olan bir ses dosyasını bu adla ekleyebilirsiniz.
+
+## Lisans
+
+- Kod: [MIT](LICENSE)
+- Derlenmiş veri (`data/`): [CC BY 4.0](data/LICENSE.md). Kaynak göstererek dilediğiniz gibi kullanabilirsiniz.
+
+Şarkılar, kayıtlar ve kapaklar sahiplerine aittir; repoda bulunmazlar.
 
 ## Teşekkür
 

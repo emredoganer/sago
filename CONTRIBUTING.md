@@ -1,6 +1,6 @@
 # Katkı
 
-iki pikap bir hayran arşivi; ne kadar çok kulak, o kadar iyi arşiv. Katkı vermenin iki yolu var.
+iki pikap açık kaynak bir hayran arşivi; ne kadar çok kulak, o kadar iyi arşiv. Katkılarınız kod için [MIT](LICENSE), veri için [CC BY 4.0](data/LICENSE.md) lisansıyla yayınlanır. Katkı vermenin iki yolu var.
 
 ## 1. Issue açmak (önerilen)
 
@@ -16,7 +16,7 @@ Kod bilmeniz gerekmez. [Yeni issue](https://github.com/emredoganer/sago/issues/n
 3. Siteyi yerelde açıp değişikliği kontrol edin: `python3 -m http.server 8765`
 4. PR şablonundaki maddeleri işaretleyip gönderin.
 
-`main` dalı korumalı; değişiklikler PR ile, derleyenin onayıyla girer.
+`main` dalı korumalı: değişiklikler PR ile girer ve derleyen genellikle birkaç gün içinde inceler. İlk kez katkı veriyorsanız [good first issue](https://github.com/emredoganer/sago/labels/good%20first%20issue) etiketli işlere bakabilirsiniz.
 
 ## Kurallar
 
