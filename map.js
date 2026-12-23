@@ -62,6 +62,8 @@ window.Atlas = (() => {
       .on("pointermove", (e, f) => showTip(e, f))
       .on("pointerleave", () => tip.classList.remove("on"))
       .on("click", (e, f) => { const a2 = numToA2(f.id); if (a2 && (f.__n || window.FACET?.country === a2)) setFacet({ country: a2 }); });
+    // dünya ölçeğinde birkaç piksel kalan ülkeler tıklanabilir bir işaretle gösterilir
+    svg.append("g").attr("class", "markers");
     // Türkiye: Sagopa'nın evi, ince çerçeveyle işaretli
     const tr = features.find((f) => +f.id === 792);
     if (tr) svg.append("path").attr("d", path(tr)).attr("class", "home");
@@ -112,6 +114,24 @@ window.Atlas = (() => {
         this.classList.toggle("has", !!f.__n);
         this.classList.toggle("sel", !!a2 && !!f.__n && F.country === a2);
       });
+      const tiny = features.filter((f) => {
+        if (!f.__n) return false;
+        const b = path.bounds(f);
+        return (b[1][0] - b[0][0]) < 2.5 || (b[1][1] - b[0][1]) < 2.5;
+      });
+      svg.select(".markers").selectAll("circle").data(tiny, (f) => f.id).join("circle")
+        .attr("class", (f) => "marker" + (F.country === numToA2(f.id) ? " sel" : ""))
+        .attr("cx", (f) => path.centroid(f)[0])
+        .attr("cy", (f) => path.centroid(f)[1])
+        .attr("r", 3.4)
+        .style("fill", (f) => {
+          const t = 0.22 + 0.78 * Math.sqrt(f.__n / max);
+          const dim = F.country && F.country !== numToA2(f.id);
+          return `rgba(255,181,71,${(dim ? t * 0.35 : t).toFixed(3)})`;
+        })
+        .on("pointermove", (e, f) => showTip(e, f))
+        .on("pointerleave", () => tip.classList.remove("on"))
+        .on("click", (e, f) => { const a2 = numToA2(f.id); if (a2 && (f.__n || window.FACET?.country === a2)) setFacet({ country: a2 }); });
     }
     const located = rows.filter((r) => r.country).length;
     document.getElementById("mapNote").textContent = `${counts(rows).c.size} ülke · ${located}/${rows.length} sample'ın ülkesi biliniyor`;
