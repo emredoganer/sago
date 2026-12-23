@@ -1,5 +1,7 @@
 # iki pikap
 
+[![iki pikap: solda Sagopa Kajmer parçası, sağda orijinali, ortada crossfader](docs/ekran.jpg)](https://emredoganer.github.io/sago/)
+
 **Sagopa Kajmer'in parçalarında saklı orijinaller, iki pikapta yan yana.**
 
 → **https://emredoganer.github.io/sago/**
