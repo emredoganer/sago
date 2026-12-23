@@ -1,5 +1,5 @@
 // Ayrıntılı pikap çizimi (SVG). Her pikap kendi id önekiyle üretilir.
-// Koordinatlar: viewBox 0 0 640 480. Tabla merkezi (250,240), ton kolu pivotu (548,108).
+// Koordinatlar: viewBox 0 0 640 552. Tabla merkezi (250,240), ton kolu pivotu (548,108).
 window.DeckSVG = (() => {
   const PLATTER = { x: 250, y: 240 };
   const PIVOT = { x: 548, y: 108 };
@@ -52,7 +52,7 @@ window.DeckSVG = (() => {
   function build(p, side) {
     const P = PLATTER, V = PIVOT;
     return `
-<svg class="deck-svg" viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${side} pikabı">
+<svg class="deck-svg" viewBox="0 0 640 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${side} pikabı">
   <defs>
     <linearGradient id="${p}-plinth" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#232326"/><stop offset="1" stop-color="#141416"/>
@@ -102,10 +102,10 @@ window.DeckSVG = (() => {
   </defs>
 
   <!-- gövde -->
-  <rect x="2" y="2" width="636" height="476" rx="26" fill="url(#${p}-plinth)" stroke="#2e2e32"/>
-  <rect x="2" y="2" width="636" height="476" rx="26" filter="url(#${p}-noise)" fill="#fff"/>
+  <rect x="2" y="2" width="636" height="548" rx="26" fill="url(#${p}-plinth)" stroke="#2e2e32"/>
+  <rect x="2" y="2" width="636" height="548" rx="26" filter="url(#${p}-noise)" fill="#fff"/>
   <rect x="3" y="3" width="634" height="474" rx="25" fill="none" stroke="#fff" stroke-opacity=".05"/>
-  ${[[18, 18], [622, 18], [18, 462], [622, 462]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="url(#${p}-cap)"/><line x1="${x - 2}" y1="${y}" x2="${x + 2}" y2="${y}" stroke="#444" stroke-width=".8"/>`).join("")}
+  ${[[18, 18], [622, 18], [18, 534], [622, 534]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="url(#${p}-cap)"/><line x1="${x - 2}" y1="${y}" x2="${x + 2}" y2="${y}" stroke="#444" stroke-width=".8"/>`).join("")}
 
   <!-- tabla yuvası ve strobe halkası -->
   <circle cx="${P.x}" cy="${P.y}" r="216" fill="#0c0c0d"/>
@@ -140,12 +140,12 @@ window.DeckSVG = (() => {
 
   <!-- güç düğmesi ve hedef ışığı -->
   <g class="power">
-    <circle cx="40" cy="438" r="25" fill="#0d0d0e"/>
-    <circle cx="40" cy="438" r="21" fill="url(#${p}-metal)" filter="url(#${p}-shadow)"/>
-    ${knurl(40, 438, 21, 48)}
-    <circle cx="40" cy="438" r="14" fill="url(#${p}-brushed)"/>
-    <line class="power-ind" x1="40" y1="438" x2="40" y2="426" stroke="#1a1a1c" stroke-width="2.4" stroke-linecap="round"/>
-    <text x="40" y="408" text-anchor="middle" class="svg-tiny">güç</text>
+    <circle cx="40" cy="502" r="25" fill="#0d0d0e"/>
+    <circle cx="40" cy="502" r="21" fill="url(#${p}-metal)" filter="url(#${p}-shadow)"/>
+    ${knurl(40, 502, 21, 48)}
+    <circle cx="40" cy="502" r="14" fill="url(#${p}-brushed)"/>
+    <line class="power-ind" x1="40" y1="502" x2="40" y2="490" stroke="#1a1a1c" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="40" y="472" text-anchor="middle" class="svg-tiny">güç</text>
   </g>
   <g class="target">
     <rect x="22" y="22" width="30" height="30" rx="7" fill="#0d0d0e"/>
@@ -155,25 +155,25 @@ window.DeckSVG = (() => {
 
   <!-- start / stop -->
   <g class="ctl start" role="button" tabindex="0" aria-label="başlat / durdur">
-    <rect x="78" y="412" width="92" height="54" rx="9" fill="#0d0d0e"/>
-    <rect x="81" y="414" width="86" height="48" rx="7" fill="url(#${p}-metal-v)" filter="url(#${p}-shadow)"/>
-    <rect x="84" y="416" width="80" height="20" rx="5" fill="#fff" fill-opacity=".18"/>
-    <text x="124" y="445" text-anchor="middle" class="svg-btn">start · stop</text>
-    <circle class="run-led" cx="157" cy="425" r="3" fill="#3b2f1d"/>
+    <rect x="78" y="476" width="92" height="54" rx="9" fill="#0d0d0e"/>
+    <rect x="81" y="478" width="86" height="48" rx="7" fill="url(#${p}-metal-v)" filter="url(#${p}-shadow)"/>
+    <rect x="84" y="480" width="80" height="20" rx="5" fill="#fff" fill-opacity=".18"/>
+    <text x="124" y="509" text-anchor="middle" class="svg-btn">start · stop</text>
+    <circle class="run-led" cx="157" cy="489" r="3" fill="#3b2f1d"/>
   </g>
 
   <!-- 33 / 45 -->
   <g class="ctl rpm" data-rpm="33" role="button" tabindex="0" aria-label="33 devir">
-    <rect x="182" y="436" width="46" height="26" rx="6" fill="#0d0d0e"/>
-    <rect x="184" y="437" width="42" height="22" rx="5" fill="url(#${p}-metal-v)"/>
-    <text x="205" y="452" text-anchor="middle" class="svg-btn">33</text>
-    <rect class="rpm-led" x="197" y="430" width="16" height="2.4" rx="1.2" fill="#3b2f1d"/>
+    <rect x="182" y="500" width="46" height="26" rx="6" fill="#0d0d0e"/>
+    <rect x="184" y="501" width="42" height="22" rx="5" fill="url(#${p}-metal-v)"/>
+    <text x="205" y="516" text-anchor="middle" class="svg-btn">33</text>
+    <rect class="rpm-led" x="197" y="494" width="16" height="2.4" rx="1.2" fill="#3b2f1d"/>
   </g>
   <g class="ctl rpm" data-rpm="45" role="button" tabindex="0" aria-label="45 devir">
-    <rect x="234" y="436" width="46" height="26" rx="6" fill="#0d0d0e"/>
-    <rect x="236" y="437" width="42" height="22" rx="5" fill="url(#${p}-metal-v)"/>
-    <text x="257" y="452" text-anchor="middle" class="svg-btn">45</text>
-    <rect class="rpm-led" x="249" y="430" width="16" height="2.4" rx="1.2" fill="#3b2f1d"/>
+    <rect x="234" y="500" width="46" height="26" rx="6" fill="#0d0d0e"/>
+    <rect x="236" y="501" width="42" height="22" rx="5" fill="url(#${p}-metal-v)"/>
+    <text x="257" y="516" text-anchor="middle" class="svg-btn">45</text>
+    <rect class="rpm-led" x="249" y="494" width="16" height="2.4" rx="1.2" fill="#3b2f1d"/>
   </g>
 
   <!-- pitch -->

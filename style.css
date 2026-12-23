@@ -41,7 +41,7 @@ button { font: inherit; color: inherit; }
 .intro {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 72px 24px 44px;
+  padding: 28px 24px 44px;
   display: grid;
   position: relative;
 }
@@ -127,7 +127,7 @@ body { overflow-x: hidden; }
 .deck-svg .pitch-thumb:focus-visible rect { stroke: var(--amber); }
 .deck-svg .cue-lever, .deck-svg .cue-knob { transition: transform 200ms var(--ease-out); transform-box: view-box; transform-origin: 593px 244px; }
 .deck-svg .cue.down .cue-lever, .deck-svg .cue.down .cue-knob { transform: rotate(-35deg); }
-.deck-svg .power-ind { transform-box: view-box; transform-origin: 40px 438px; transition: transform 300ms var(--ease-in-out); transform: rotate(-60deg); }
+.deck-svg .power-ind { transform-box: view-box; transform-origin: 40px 502px; transition: transform 300ms var(--ease-in-out); transform: rotate(-60deg); }
 .deck.loaded .deck-svg .power-ind { transform: rotate(40deg); }
 .deck-svg .run-led, .deck-svg .rpm-led, .deck-svg .target-led { transition: fill 160ms ease; }
 .deck.playing .deck-svg .run-led { fill: #ffb547; filter: drop-shadow(0 0 3px #ffb547); }
