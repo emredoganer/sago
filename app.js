@@ -212,15 +212,19 @@ function tick(now) {
     if (!d.scratching) {
       d.vel += (target - d.vel) * Math.min(1, dt * (d.playing ? 2.2 : 1.4));
       d.angle += d.vel * dt;
+      if (!d.playing && Math.abs(d.vel) < 0.05) d.vel = 0; // durunca tabla tam dursun
     }
-    d.spin.style.transform = `rotate(${d.angle.toFixed(2)}deg)`;
+    // yalnızca değişince yaz: boşta her karede stil yazmak sayfayı sürekli yeniden çizdiriyordu
+    const rot = d.angle.toFixed(2);
+    if (rot !== d.rot) { d.rot = rot; d.spin.style.transform = `rotate(${rot}deg)`; }
 
     let arm = 0;
     if (d.id) {
       const t = d.ready ? d.player.getCurrentTime?.() || 0 : 0;
       const dur = d.ready ? d.player.getDuration?.() || 0 : 0;
       arm = 31 + (dur ? Math.min(1, t / dur) : 0) * 21;
-      d.time.textContent = fmt(t);
+      const txt = fmt(t);
+      if (txt !== d.timeTxt) { d.timeTxt = txt; d.time.textContent = txt; }
     }
     if (Math.abs(arm - d.armAngle) > 0.05) {
       d.armAngle = arm;
@@ -248,7 +252,10 @@ function vu(now) {
       const d = decks[ch];
       const lvl = d.playing ? gain[ch] * (0.62 + Math.random() * 0.38) : 0;
       const n = Math.round(lvl * 12);
-      meters[ch].forEach((seg, i) => seg.className = i < n ? (i >= 10 ? "on hot" : i >= 8 ? "on warm" : "on") : "");
+      meters[ch].forEach((seg, i) => {
+        const c = i < n ? (i >= 10 ? "on hot" : i >= 8 ? "on warm" : "on") : "";
+        if (seg.className !== c) seg.className = c;
+      });
     }
   }
   requestAnimationFrame(vu);
