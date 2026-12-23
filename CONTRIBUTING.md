@@ -21,6 +21,6 @@ Kod bilmeniz gerekmez. [Yeni issue](https://github.com/emredoganer/sago/issues/n
 ## Kurallar
 
 - **Kaynak şart.** Her kaydın en az bir kaynak linki olmalı. İki bağımsız kaynağı olan kayıt `doğrulandı`, tek kaynaklı kayıt `iddia` olarak işaretlenir.
-- **Ses, söz ve görsel yok.** Repoya ses dosyası, şarkı sözü ya da kapak görseli eklenmez. Dinleme resmî YouTube oynatıcısıyla yapılır.
+- **Ses, söz ve görsel yok.** Repoya ses dosyası, şarkı sözü ya da kapak görseli eklenmez. Dinleme resmî YouTube oynatıcısıyla yapılır. Raftaki kapaklar repoya kopyalanmaz, Deezer'dan bağlantıyla yüklenir.
 - **YouTube:** Mümkünse sanatçının resmî kanalındaki ya da "Topic" kanalındaki videoyu seçin. Video sitede oynatılabilir olmalı.
 - **Saygı:** Tartışmalarda kişilere değil, kayıtlara odaklanın. Hakaret, nefret söylemi ve taciz içeren mesajlar silinir.

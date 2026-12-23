@@ -8,13 +8,14 @@
 
 Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda kullanılan sample'ları albüm albüm, kaynaklarıyla toplayan gayriresmî bir hayran arşivi. Sol pikapta Sagopa'nın parçası, sağ pikapta orijinali çalar; crossfader ile ikisi arasında geçilir.
 
-> Bu site Sagopa Kajmer, Melankolia ya da herhangi bir plak şirketiyle bağlantılı değildir. Şarkı sözü, ses dosyası ya da kapak görseli barındırmaz. Parçalar resmî YouTube oynatıcısıyla dinlenir.
+> Bu site Sagopa Kajmer, Melankolia ya da herhangi bir plak şirketiyle bağlantılı değildir. Şarkı sözü, ses dosyası ya da kapak görseli barındırmaz. Parçalar resmî YouTube oynatıcısıyla dinlenir; raftaki kapaklar Deezer'dan bağlantıyla yüklenir.
 
 ## Neler var
 
 - **İki pikap:** Plağı sürükleyerek sarabilir, 33/45 devir ve pitch ile hızı değiştirebilir, crossfader ile iki parçayı karıştırabilirsiniz.
 - **Kasa:** Albümler plak kılıfı olarak dizili. Parça, yorumcu, sanatçı ya da şarkı adıyla arama yapılabilir. Her kaydın `#id` linki kopyalanıp X'te paylaşılabilir.
 - **Sesin coğrafyası:** Sample'ların hangi ülkelerden ve türlerden geldiği haritada görünür. Ülke ve tür birlikte seçilince ikisine birden uyanlar kalır.
+- **Raf:** Her bölme bir albüm, her sırt o albümde sample'lanan bir plak. Sırta tıklayınca plak orijinal kapağıyla öne gelir, oradan pikaplara konabilir.
 - **Gece manzarası:** Footer'daki gökyüzünde her yıldız bir ülkeyi gösterir, çizgiler aynı kıtadaki ülkeleri birleştirir. Aydaki plak tutulup çevrilince scratch sesi çıkar.
 
 ## Veri
@@ -22,6 +23,7 @@ Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda 
 | Dosya | İçerik |
 | --- | --- |
 | `data/samples.json` | Sitenin okuduğu liste |
+| `data/covers.json` | Orijinal plakların Deezer'daki kapak adresleri |
 | `data/raw-samples.json` | Tüm alanlarıyla ham araştırma verisi |
 | `data/discography.json` | Yayın tarihleriyle diskografi |
 | `data/albums.json` | Wikipedia diskografisinde olup henüz sample'ı bilinmeyen albümler; kasada boş kılıf olarak görünür |
@@ -83,6 +85,7 @@ Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında; herkesin uyduğu ku
 
 - `geo.py`: MusicBrainz'den sanatçıların ülkesini ve türünü çeker. Sunucuyu yormamak için istekler arasında 1,5 saniye bekler.
 - `enrich.py`: Bu bilgileri `samples.json` dosyasına yazar.
+- `covers.py`: Orijinal plakların kapaklarını Deezer'da bulur; sanatçı ve şarkı adı tutmayan sonucu almaz.
 - `notes.py`: `raw-samples.json` notlarındaki yorumcu ve diğer yayın bilgilerini `samples.json` dosyasına taşır.
 - `resolve.py`, `pick.py`, `official.py`, `fill_embed.py`: Parçaları YouTube videolarıyla eşleştirir ve videoların sitede oynatılıp oynatılamadığını kontrol eder.
 
