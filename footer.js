@@ -47,6 +47,8 @@ window.Footer = (() => {
     <circle cx="${cx}" cy="${cy}" r="${r * 2.4}" fill="url(#fs-moonhalo)"/>
     <circle cx="${cx}" cy="${cy}" r="${r * 1.18}" fill="url(#fs-moonhalo2)"/>
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fs-moondisc)"/>
+    <text class="fs-mc" x="${cx}" y="${cy + r + 26}" text-anchor="middle">basılı tut, çevir</text>
+    <circle class="fs-moon-hit" cx="${cx}" cy="${cy}" r="${r}" fill="transparent"/>
     <g class="fs-record" opacity=".28">
       <g fill="none" stroke="#8d8676" stroke-width=".5">${g}</g>
       <circle cx="${cx}" cy="${cy}" r="${f1(r * 0.93)}" fill="none" stroke="#8d8676" stroke-width="1.1"/>
@@ -214,6 +216,7 @@ window.Footer = (() => {
       card.style.left = Math.min(Math.max(x, 130), br.width - 130) + "px";
       card.style.top = y - 14 + "px";
     };
+    scratchMoon(box);
     box.querySelectorAll(".fs-star").forEach((g) => {
       g.addEventListener("mouseenter", () => show(g));
       g.addEventListener("focus", () => show(g));
@@ -223,6 +226,80 @@ window.Footer = (() => {
       g.addEventListener("click", go);
       g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
     });
+  }
+
+  // ay-plak: tut ve çevir. scratch sesi sentezlenir; yeterince çevrilince "dj mic check".
+  function scratchMoon(box) {
+    const moonG = box.querySelector(".fs-moon"), rec = moonG.querySelector(".fs-record"), hint = moonG.querySelector(".fs-mc");
+    const disc = moonG.querySelector(".fs-moon-hit");
+    const cx = +disc.getAttribute("cx"), cy = +disc.getAttribute("cy");
+    let rot = 0, last = null, lastT = 0, down = false, travel = 0, cooldown = 0;
+    let ac, osc, noise, bp, gain;
+
+    function audio() {
+      if (ac) return;
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      gain = ac.createGain(); gain.gain.value = 0;
+      bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 3.5;
+      osc = ac.createOscillator(); osc.type = "sawtooth"; osc.frequency.value = 200;
+      const nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = nb.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      noise = ac.createBufferSource(); noise.buffer = nb; noise.loop = true;
+      const ng = ac.createGain(); ng.gain.value = 0.35;
+      osc.connect(bp); noise.connect(ng).connect(bp); bp.connect(gain).connect(ac.destination);
+      osc.start(); noise.start();
+    }
+    const angle = (e) => {
+      const b = disc.getBoundingClientRect();
+      return Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2));
+    };
+    function micCheck() {
+      const now = performance.now();
+      if (now < cooldown) return;
+      cooldown = now + 7000;
+      hint.textContent = "dj mic check";
+      moonG.classList.add("mc");
+      setTimeout(() => { moonG.classList.remove("mc"); hint.textContent = "basılı tut, çevir"; }, 2400);
+      const clip = new Audio("assets/mic-check.mp3");
+      clip.play().catch(() => {
+        if (!("speechSynthesis" in window)) return;
+        const say = (t, rate, pitch) => { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = rate; u.pitch = pitch; speechSynthesis.speak(u); };
+        speechSynthesis.cancel();
+        say("D J", 1.6, 0.6); say("D J", 1.6, 0.6); say("mic check", 1.05, 0.5);
+      });
+    }
+    function move(e) {
+      const a = angle(e), t = performance.now();
+      if (last != null) {
+        let da = a - last;
+        if (da > Math.PI) da -= 2 * Math.PI;
+        if (da < -Math.PI) da += 2 * Math.PI;
+        const dt = Math.max(8, t - lastT), v = da / dt * 1000; // rad/s
+        rot += (da * 180) / Math.PI * (down ? 1 : 0.25);
+        rec.setAttribute("transform", `rotate(${rot.toFixed(2)} ${cx} ${cy})`);
+        if (down && ac) {
+          const s = Math.min(1, Math.abs(v) / 14);
+          const at = ac.currentTime;
+          osc.frequency.setTargetAtTime(140 + s * 620, at, 0.012);
+          bp.frequency.setTargetAtTime(500 + s * 2600, at, 0.012);
+          gain.gain.setTargetAtTime(s * 0.22, at, 0.01);
+          gain.gain.setTargetAtTime(0, at + 0.06, 0.03);
+          travel += Math.abs(da);
+          if (travel > Math.PI * 5) { travel = 0; micCheck(); }
+        }
+      }
+      last = a; lastT = t;
+    }
+    disc.addEventListener("pointerenter", () => moonG.classList.add("hover"));
+    disc.addEventListener("pointerleave", () => { moonG.classList.remove("hover"); if (!down) last = null; });
+    disc.addEventListener("pointermove", move);
+    disc.addEventListener("pointerdown", (e) => {
+      down = true; audio(); ac.resume(); try { disc.setPointerCapture(e.pointerId); } catch {}
+      moonG.classList.add("grab"); last = angle(e); lastT = performance.now();
+    });
+    const up = () => { down = false; moonG.classList.remove("grab"); travel = 0; gain && gain.gain.setTargetAtTime(0, ac.currentTime, 0.02); };
+    disc.addEventListener("pointerup", up);
+    disc.addEventListener("pointercancel", up);
   }
 
   return { build };

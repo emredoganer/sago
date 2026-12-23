@@ -27,3 +27,7 @@ Bu site Sagopa Kajmer ya da plak şirketleriyle bağlantılı değildir. Şarkı
 ## Linkler
 
 YouTube / YouTube Music linkleri `tools/resolve.py` (yt-dlp ile arama) ve `tools/pick.py` (en uygun sonucu seçme) ile otomatik eşleştirildi; Spotify linkleri arama linkidir. Yanlış eşleşme olabilir.
+
+## ay-plak
+
+Footer'daki ayın içindeki plağı fareyle tutup çevirince scratch sesi çıkar (tarayıcıda sentezlenir). Yeterince çevrilince "dj mic check" çalar. Hakkı sende olan bir ses dosyasını `assets/mic-check.mp3` olarak koyarsan o çalınır; dosya yoksa tarayıcının konuşma sesi kullanılır.

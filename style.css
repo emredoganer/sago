@@ -399,6 +399,13 @@ body { overflow-x: hidden; }
 .wordmark svg { display: block; width: 100%; height: auto; }
 @media (max-width: 700px) { .wordmark svg { height: 340px; } }
 .wordmark .fs-star, .wordmark .fs-figure, .wordmark g > title { pointer-events: auto; }
+.wordmark .fs-moon-hit { pointer-events: auto; cursor: grab; touch-action: none; }
+.fs-moon.grab .fs-moon-hit { cursor: grabbing; }
+.fs-mc { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; fill: #ecebe7; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.fs-moon.hover .fs-mc { opacity: .5; }
+.fs-moon.mc .fs-mc { opacity: 1; fill: var(--amber); font-size: 15px; }
+.fs-record { transition: opacity .2s; }
+.fs-moon.hover .fs-record, .fs-moon.grab .fs-record { opacity: .42; }
 .wordmark .fs-star { pointer-events: auto; cursor: pointer; outline: none; }
 .fs-field .tw { animation: fs-twinkle 5s ease-in-out infinite; }
 .fs-star { animation: fs-twinkle 5s ease-in-out infinite; }
