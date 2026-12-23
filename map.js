@@ -7,11 +7,28 @@ const ISO_NUM = {
   AF: 4, AZ: 31, AM: 51, GE: 268, HU: 348, CZ: 203, RO: 642, BG: 100, RS: 688, UA: 804, MX: 484, CU: 192,
   JM: 388, NZ: 554, CN: 156, KR: 410, SA: 682, IQ: 368, KZ: 398, UZ: 860, BA: 70, HR: 191, SI: 705, MK: 807,
   AL: 8, CY: 196, IS: 352, LU: 442, ZA: 710, NG: 566, SN: 686, KE: 404, ET: 231, CL: 152, CO: 170, PE: 604,
+  BH: 48,
   VE: 862, EE: 233, LV: 428, LT: 440, BY: 112, MD: 498, SK: 703, JO: 400, KW: 414, AE: 784, QA: 634, OM: 512,
   YE: 887, SD: 729, LY: 434, GH: 288, CM: 120, CD: 180, AO: 24, MZ: 508, MG: 450, BD: 50, LK: 144, NP: 524,
   TH: 764, VN: 704, ID: 360, PH: 608, MY: 458, MN: 496, KG: 417, TJ: 762, TM: 795, PS: 275,
 };
 const trName = new Intl.DisplayNames(["tr"], { type: "region" });
+
+// 110m atlasında olmayan küçük ülkeler (Bahreyn gibi) 50m'den eklenir; harita ve footer aynı listeyi kullanır.
+async function loadAtlasFeatures() {
+  const world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json());
+  const features = topojson.feature(world, world.objects.countries).features;
+  const have = new Set(features.map((f) => +f.id));
+  const missing = Object.values(ISO_NUM).filter((n) => !have.has(n));
+  if (!missing.length) return features;
+  try {
+    const world50 = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then((r) => r.json());
+    for (const f of topojson.feature(world50, world50.objects.countries).features) {
+      if (missing.includes(+f.id)) features.push(f);
+    }
+  } catch { /* 50m gelmezse harita 110m ile devam eder */ }
+  return features;
+}
 
 window.Atlas = (() => {
   let svg, path, features, tip, lastKey = null;
@@ -28,8 +45,7 @@ window.Atlas = (() => {
   async function init() {
     const box = document.getElementById("map");
     try {
-      const world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json());
-      features = topojson.feature(world, world.objects.countries).features.filter((f) => f.id !== "010");
+      features = (await loadAtlasFeatures()).filter((f) => f.id !== "010" && +f.id !== 10);
     } catch {
       box.innerHTML = `<p class="empty">harita yüklenemedi.</p>`;
       return;

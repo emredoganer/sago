@@ -3112,5 +3112,63 @@
  },
  "Ömer Faruk Tekbilek": {
   "query": "Ömer Faruk Tekbilek"
+ },
+ "Gila": {
+  "query": "Gila",
+  "mbid": "cd18c836-6574-4fb0-947a-8de6a09df9c0",
+  "name": "Gila",
+  "country": "DE",
+  "area": "Stuttgart",
+  "type": "Group",
+  "genres": [
+   "krautrock"
+  ],
+  "tags": [
+   "krautrock"
+  ]
+ },
+ "Redman": {
+  "query": "Redman",
+  "mbid": "1f1f6737-b930-46fc-8d25-110bb99f7490",
+  "name": "Redman",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "hip hop",
+   "boom bap",
+   "east coast hip hop",
+   "hardcore hip hop"
+  ],
+  "tags": [
+   "hip hop",
+   "boom bap",
+   "east coast hip hop",
+   "hardcore hip hop"
+  ]
+ },
+ "Talib Kweli": {
+  "query": "Talib Kweli",
+  "mbid": "bb3cbea2-5ad4-4917-bc84-8a1975d40315",
+  "name": "Talib Kweli",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "hip hop",
+   "conscious hip hop",
+   "east coast hip hop"
+  ],
+  "tags": [
+   "hip hop",
+   "conscious hip hop",
+   "east coast hip hop"
+  ]
+ },
+ "The East Flatbush Project": {
+  "query": "The East Flatbush Project"
+ },
+ "Farah Yousef": {
+  "query": "Farah Yousef"
  }
 }
