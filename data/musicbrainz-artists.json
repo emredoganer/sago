@@ -18,54 +18,170 @@
  },
  "Achim Reichel": {
   "query": "Achim Reichel",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "50cce89e-39db-4714-b72c-a53ca2568d97",
+  "name": "Achim Reichel",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Person",
+  "genres": [
+   "krautrock",
+   "progressive rock",
+   "ambient",
+   "experimental rock"
+  ],
+  "tags": [
+   "krautrock",
+   "progressive rock",
+   "1970s",
+   "1980s"
+  ]
  },
  "Aerosmith": {
   "query": "Aerosmith",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3d2b98e5-556f-4451-a3ff-c50ea18d57cb",
+  "name": "Aerosmith",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "hard rock",
+   "blues rock",
+   "rock",
+   "classic rock"
+  ],
+  "tags": [
+   "hard rock",
+   "blues rock",
+   "rock",
+   "classic rock"
+  ]
  },
  "Ahmed Gamal": {
   "query": "Ahmed Gamal",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "1389a8f2-9830-4b5c-8f64-45df93d32365",
+  "name": "Ahmed Gamal",
+  "country": null,
+  "area": null,
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Ahmet Koç": {
   "query": "Ahmet Koç",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "8cfb609d-c316-4dc4-aded-5061eabeba22",
+  "name": "Ahmet Koç",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Aikyo": {
   "query": "Aikyo"
  },
  "Al Di Meola": {
   "query": "Al Di Meola",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "09c0f334-f9de-4970-b9ee-ef799cd093be",
+  "name": "Al Di Meola",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "jazz",
+   "jazz fusion",
+   "flamenco",
+   "flamenco jazz"
+  ],
+  "tags": [
+   "jazz",
+   "jazz fusion",
+   "flamenco",
+   "flamenco jazz"
+  ]
  },
  "Alanis Morissette": {
   "query": "Alanis Morissette",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "4bdcee62-4902-4773-8cd1-e252e2e31225",
+  "name": "Alanis Morissette",
+  "country": "CA",
+  "area": "Canada",
+  "type": "Person",
+  "genres": [
+   "alternative rock",
+   "post-grunge",
+   "pop rock",
+   "singer-songwriter"
+  ],
+  "tags": [
+   "alternative rock",
+   "post-grunge",
+   "pop rock",
+   "singer-songwriter"
+  ]
  },
  "Ali Farka Touré": {
   "query": "Ali Farka Touré",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Altaf Raja": {
   "query": "Altaf Raja",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "da4d5045-6144-4d0b-98c0-dc9e1c6e3e90",
+  "name": "Altaf Raja",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "qawwali"
+  ],
+  "tags": [
+   "qawwali"
+  ]
  },
  "Amenophis": {
   "query": "Amenophis",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3d44298d-ce96-4f69-977b-4e7987e89783",
+  "name": "Amenophis",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "symphonic prog"
+  ],
+  "tags": [
+   "european",
+   "german",
+   "progressive rock",
+   "symphonic prog"
+  ]
  },
  "Amin Rostami": {
   "query": "Amin Rostami",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Amon Düül Iı": {
   "query": "Amon Düül Iı",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9d78c6da-a415-4e1d-a55d-5e37b3bbc65d",
+  "name": "Amon Düül II",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "krautrock",
+   "progressive rock",
+   "psychedelic rock",
+   "art rock"
+  ],
+  "tags": [
+   "krautrock",
+   "progressive rock",
+   "psychedelic rock",
+   "art rock"
+  ]
  },
  "Andreas Vollenweider": {
   "query": "Andreas Vollenweider",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Andres Fumero": {
   "query": "Andres Fumero",
@@ -73,42 +189,130 @@
  },
  "Ani Williams": {
   "query": "Ani Williams",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Anna Vissi": {
   "query": "Anna Vissi"
  },
  "Antonín Dvorák": {
   "query": "Antonín Dvorák",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "819eaeb2-8dd8-48a5-ad07-0bcd137985ef",
+  "name": "Antonín Dvořák",
+  "country": "CZ",
+  "area": "Czechia",
+  "type": "Person",
+  "genres": [
+   "classical",
+   "symphony",
+   "concerto",
+   "instrumental"
+  ],
+  "tags": [
+   "classical",
+   "czech",
+   "composer",
+   "european"
+  ]
  },
  "Anu Malik": {
   "query": "Anu Malik",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "627800e7-5cd3-413c-8b90-39e408575ca0",
+  "name": "Anu Malik",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "bollywood",
+   "indian",
+   "soundtrack"
+  ]
  },
  "Anup Jalota": {
   "query": "Anup Jalota",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0253f66a-d91d-4f32-9306-83e3e43ab79d",
+  "name": "Anup Jalota",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Anuradha Paudwal": {
   "query": "Anuradha Paudwal",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b59ebbbe-8e97-4681-b055-1923a83cc619",
+  "name": "Anuradha Paudwal",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "bhajan",
+   "filmi"
+  ],
+  "tags": [
+   "bhajan",
+   "filmi"
+  ]
  },
  "Aphrodite's Child": {
   "query": "Aphrodite's Child",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "51625f3d-adfa-4096-a7b9-113f5225cc58",
+  "name": "Aphrodite’s Child",
+  "country": "GR",
+  "area": "Greece",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "psychedelic pop",
+   "baroque pop",
+   "psychedelic rock"
+  ],
+  "tags": [
+   "progressive rock",
+   "psychedelic pop",
+   "baroque pop",
+   "psychedelic rock"
+  ]
  },
  "Apocalyptica": {
   "query": "Apocalyptica",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "788ad31c-bf0c-4a31-83f8-b8b130d79c76",
+  "name": "Apocalyptica",
+  "country": "FI",
+  "area": "Finland",
+  "type": "Group",
+  "genres": [
+   "symphonic metal",
+   "instrumental",
+   "metal",
+   "alternative metal"
+  ],
+  "tags": [
+   "symphonic metal",
+   "instrumental",
+   "metal",
+   "cello"
+  ]
  },
  "Ardavan Kamkar": {
   "query": "Ardavan Kamkar",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9cc43463-3da0-4cc6-9be7-87696b1f47aa",
+  "name": "Ardavan Kamkar",
+  "country": "IR",
+  "area": "Iran",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Armand Amar": {
   "query": "Armand Amar",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "e24fcdb1-425e-47ea-9fec-389296ee6bd9",
+  "name": "Armand Amar",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Ash Ra Tempel": {
   "query": "Ash Ra Tempel",
@@ -132,35 +336,93 @@
  },
  "Asha Bhosle": {
   "query": "Asha Bhosle",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Assala": {
-  "query": "Assala",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Assala"
  },
  "Assala Nasri": {
-  "query": "Assala Nasri",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Assala Nasri"
  },
  "Autumn Tears": {
   "query": "Autumn Tears",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "05448326-1439-4033-9cb7-8b2af073dab5",
+  "name": "Autumn Tears",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "Aylin Livaneli": {
   "query": "Aylin Livaneli",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "e0c6f23c-c2f7-4e7b-9e2d-c5b5d7c69ea7",
+  "name": "Aylin Livaneli",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Barclay James Harvest": {
   "query": "Barclay James Harvest",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3ab1e5df-cd3b-479e-a756-3f326cea5572",
+  "name": "Barclay James Harvest",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "art rock",
+   "pop rock",
+   "progressive pop"
+  ],
+  "tags": [
+   "progressive rock",
+   "art rock",
+   "pop rock",
+   "progressive pop"
+  ]
  },
  "Barış Manço": {
   "query": "Barış Manço",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "33736d61-e2a2-4070-88dd-ad2e173d174c",
+  "name": "Barış Manço",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "anatolian rock",
+   "folk rock",
+   "pop rock",
+   "progressive rock"
+  ],
+  "tags": [
+   "anatolian rock",
+   "turkish",
+   "folk rock",
+   "pop rock"
+  ]
  },
  "Beach House": {
   "query": "Beach House",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "d5cc67b8-1cc4-453b-96e8-44487acdebea",
+  "name": "Beach House",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "dream pop",
+   "indie pop",
+   "shoegaze",
+   "pop"
+  ],
+  "tags": [
+   "dream pop",
+   "indie pop",
+   "shoegaze",
+   "poggers"
+  ]
  },
  "Bergen": {
   "query": "Bergen",
@@ -179,63 +441,219 @@
  },
  "Bliss": {
   "query": "Bliss",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0f3fc559-32bd-4c1d-9735-fe00957de432",
+  "name": "Bliss",
+  "country": "DK",
+  "area": "Denmark",
+  "type": "Group",
+  "genres": [
+   "ambient",
+   "downtempo",
+   "electronica",
+   "lounge"
+  ],
+  "tags": [
+   "ambient",
+   "downtempo",
+   "electronica",
+   "lounge"
+  ]
  },
  "Blue Foundation": {
   "query": "Blue Foundation",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "455aca99-38f3-47cb-aa6b-820cf9de3c91",
+  "name": "Blue Foundation",
+  "country": "DK",
+  "area": "Denmark",
+  "type": "Group",
+  "genres": [
+   "electronic",
+   "trip hop"
+  ],
+  "tags": [
+   "electronic",
+   "trip hop"
+  ]
  },
  "Bob James": {
   "query": "Bob James",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f4d2fc5a-cacb-47c8-b096-ee73864b1aa8",
+  "name": "Bob James",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "contemporary jazz",
+   "jazz",
+   "jazz fusion",
+   "jazz-funk"
+  ],
+  "tags": [
+   "contemporary jazz",
+   "jazz",
+   "jazz fusion",
+   "jazz-funk"
+  ]
  },
  "Bonnie Tyler": {
   "query": "Bonnie Tyler",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0aa8294b-6332-4b65-b677-e3a1f8591d3b",
+  "name": "Bonnie Tyler",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [
+   "rock",
+   "pop",
+   "pop rock",
+   "aor"
+  ],
+  "tags": [
+   "rock",
+   "pop",
+   "pop rock",
+   "aor"
+  ]
  },
  "Buckethead": {
   "query": "Buckethead",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b5179744-f217-4455-9d8b-17b8d4fdeb93",
+  "name": "Buckethead",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "progressive metal",
+   "progressive rock",
+   "chillout",
+   "funk metal"
+  ],
+  "tags": [
+   "progressive metal",
+   "progressive rock",
+   "guitarist",
+   "chillout"
+  ]
  },
  "Buika": {
   "query": "Buika",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "349076a6-d2e3-4f84-a879-d3f01374a5bf",
+  "name": "Concha Buika",
+  "country": "ES",
+  "area": "Spain",
+  "type": "Person",
+  "genres": [
+   "jazz",
+   "soul"
+  ],
+  "tags": [
+   "jazz",
+   "soul",
+   "world"
+  ]
  },
  "Carlos Santana": {
   "query": "Carlos Santana",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f7fda030-0ba1-42e9-a385-3deebc939bc9",
+  "name": "Carlos Santana",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "blues rock",
+   "latin rock",
+   "pop rock",
+   "rock"
+  ],
+  "tags": [
+   "blues rock",
+   "latin rock",
+   "pop rock",
+   "rock"
+  ]
  },
  "Cecil Leuter": {
   "query": "Cecil Leuter",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Cengiz Coşkuner": {
   "query": "Cengiz Coşkuner",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "643005e2-ff72-46a9-9755-6db8bd65bd8d",
+  "name": "Cengiz Coşkuner",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Charles Aznavour": {
   "query": "Charles Aznavour",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Charles Dumont": {
   "query": "Charles Dumont",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Chris Spheeris": {
   "query": "Chris Spheeris",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Clannad": {
   "query": "Clannad",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "d45641da-371c-430e-8907-6086590ab282",
+  "name": "Clannad",
+  "country": "IE",
+  "area": "Ireland",
+  "type": "Group",
+  "genres": [
+   "celtic",
+   "folk",
+   "irish folk",
+   "celtic new age"
+  ],
+  "tags": [
+   "celtic",
+   "folk",
+   "irish folk",
+   "irish"
+  ]
  },
  "Cradle Of Filth": {
   "query": "Cradle Of Filth",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7e26cbe1-b8f5-4215-af82-e43d5f8ff308",
+  "name": "Cradle of Filth",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "symphonic black metal",
+   "black metal",
+   "gothic metal",
+   "metal"
+  ],
+  "tags": [
+   "symphonic black metal",
+   "black metal",
+   "gothic metal",
+   "extreme gothic metal"
+  ]
  },
  "Dave Grusin": {
   "query": "Dave Grusin",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7915b61a-da59-4e4e-83d3-bde7a24bd1ba",
+  "name": "Dave Grusin",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "jazz"
+  ],
+  "tags": [
+   "jazz",
+   "2008 universal fire victim",
+   "academy award winner",
+   "american"
+  ]
  },
  "David Darling": {
   "query": "David Darling",
@@ -258,7 +676,23 @@
  },
  "David Parsons": {
   "query": "David Parsons",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0a526a8b-724e-417b-afaa-ec38bcfc3103",
+  "name": "David Parsons",
+  "country": "NZ",
+  "area": "New Zealand",
+  "type": "Person",
+  "genres": [
+   "new age",
+   "ambient",
+   "electronic",
+   "space ambient"
+  ],
+  "tags": [
+   "new age",
+   "ambient",
+   "electronic",
+   "space ambient"
+  ]
  },
  "De Wolfe Music": {
   "query": "De Wolfe Music"
@@ -268,7 +702,23 @@
  },
  "Deep Purple": {
   "query": "Deep Purple",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "79491354-3d83-40e3-9d8e-7592d58d790a",
+  "name": "Deep Purple",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "hard rock",
+   "rock",
+   "heavy metal",
+   "progressive rock"
+  ],
+  "tags": [
+   "hard rock",
+   "rock",
+   "heavy metal",
+   "progressive rock"
+  ]
  },
  "Deepak Ram": {
   "query": "Deepak Ram",
@@ -282,7 +732,18 @@
  },
  "Demis Roussos": {
   "query": "Demis Roussos",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b3fa1a75-d947-4f32-9f5d-dc72d7438afa",
+  "name": "Demis Roussos",
+  "country": "GR",
+  "area": "Greece",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "classic pop and rock",
+   "european",
+   "auf wiederseh'n",
+   "goodbye my love"
+  ]
  },
  "Dilşah Gücüm": {
   "query": "Dilşah Gücüm",
@@ -312,201 +773,552 @@
  },
  "Dulce Pontes": {
   "query": "Dulce Pontes",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "69c045f9-2887-4400-a880-924e361b2e97",
+  "name": "Dulce Pontes",
+  "country": "PT",
+  "area": "Portugal",
+  "type": "Person",
+  "genres": [
+   "fado",
+   "pop"
+  ],
+  "tags": [
+   "fado",
+   "international",
+   "international fusion",
+   "mundo"
+  ]
  },
  "Dêante": {
   "query": "Dêante",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "c0786ab0-e74e-4c3d-b73f-28f5186fb92a",
+  "name": "DeAnté",
+  "country": null,
+  "area": null,
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "Elissa": {
   "query": "Elissa",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Eloy": {
   "query": "Eloy",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "bc154a90-890b-409e-b850-53ca299ab0d6",
+  "name": "Eloy",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "space rock",
+   "hard rock",
+   "symphonic prog"
+  ],
+  "tags": [
+   "progressive rock",
+   "space rock",
+   "hard rock",
+   "symphonic prog"
+  ]
  },
  "Emergency Broadcast System": {
   "query": "Emergency Broadcast System",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
+  "mbid": "09a34ceb-f278-4fab-a496-1406533bb902",
+  "name": "Emergency Broadcast System",
+  "country": null,
+  "area": null,
+  "type": null,
+  "genres": [],
+  "tags": []
  },
  "Emma Shapplin": {
   "query": "Emma Shapplin",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3833f2ca-9a93-4bbc-9759-e402d3945dd5",
+  "name": "Emma Shapplin",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "classical",
+   "electronic"
+  ],
+  "tags": [
+   "classical",
+   "electronic"
+  ]
  },
  "Empyrium": {
   "query": "Empyrium",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "2eba111c-f7b9-4119-811f-9753669072af",
+  "name": "Empyrium",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "dark folk",
+   "doom metal",
+   "neofolk",
+   "folk metal"
+  ],
+  "tags": [
+   "dark folk",
+   "doom metal",
+   "neofolk",
+   "folk metal"
+  ]
  },
  "Emrah": {
   "query": "Emrah",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ff6c7c4f-b7c8-4a9e-a04c-612386a4a7b0",
+  "name": "Emrah",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "turkish"
+  ]
  },
  "Enigma": {
   "query": "Enigma",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f1d1df24-91af-4d27-83a4-9b4ad29b37eb",
+  "name": "Enigma",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "new age",
+   "electronic",
+   "ambient",
+   "downtempo"
+  ],
+  "tags": [
+   "new age",
+   "electronic",
+   "ambient",
+   "downtempo"
+  ]
  },
  "Ensemble Galilei": {
   "query": "Ensemble Galilei",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "a99f72e3-9f55-417d-b54b-05f63316f010",
+  "name": "Ensemble Galilei",
+  "country": "IT",
+  "area": "Italy",
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "Enya": {
   "query": "Enya",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "4967c0a1-b9f3-465e-8440-4598fd9fc33c",
+  "name": "Enya",
+  "country": "IE",
+  "area": "Ireland",
+  "type": "Person",
+  "genres": [
+   "new age",
+   "celtic",
+   "celtic new age",
+   "folk"
+  ],
+  "tags": [
+   "new age",
+   "celtic",
+   "celtic new age",
+   "folk"
+  ]
  },
  "Eri Sugai": {
-  "query": "Eri Sugai",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Eri Sugai"
  },
  "Erica Jennings": {
   "query": "Erica Jennings",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "a4449ceb-5abd-4de6-8714-8947bc53bbbb",
+  "name": "Erica Jennings",
+  "country": "LT",
+  "area": "Lithuania",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Esam Abdelaziz": {
   "query": "Esam Abdelaziz"
  },
  "Etnica": {
   "query": "Etnica",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9abb82ae-4bbb-4460-bf56-0aff131ae963",
+  "name": "Etnica",
+  "country": "IT",
+  "area": "Italy",
+  "type": "Group",
+  "genres": [
+   "goa trance",
+   "psytrance"
+  ],
+  "tags": [
+   "goa trance",
+   "psytrance"
+  ]
  },
  "Evanthia Reboutsika": {
-  "query": "Evanthia Reboutsika",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Evanthia Reboutsika"
  },
  "Fadel Shaker": {
-  "query": "Fadel Shaker",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Fadel Shaker"
  },
  "Fadl Shaker": {
   "query": "Fadl Shaker"
  },
  "Fahir Atakoğlu": {
   "query": "Fahir Atakoğlu",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "484eccf6-4be8-4b80-b3bf-c2dd7dc33098",
+  "name": "Fahir Atakoğlu",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "composer",
+   "miniaturk",
+   "pianist",
+   "turkish"
+  ]
  },
  "Faith Evans": {
   "query": "Faith Evans",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ebcd0bad-75ef-4203-b7b3-7af38a9ef198",
+  "name": "Faith Evans",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "contemporary r&b",
+   "soul"
+  ],
+  "tags": [
+   "contemporary r&b",
+   "hip hop rnb and dance hall",
+   "soul"
+  ]
  },
  "Farid Farjad": {
   "query": "Farid Farjad",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "a5192436-eea7-44a8-af11-4c990c9294e4",
+  "name": "Farid Farjad",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Fauxliage": {
   "query": "Fauxliage",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "59bb7f64-6be8-4b36-9dfd-eb3358057fdf",
+  "name": "Fauxliage",
+  "country": "CA",
+  "area": "Canada",
+  "type": "Group",
+  "genres": [],
+  "tags": [
+   "bill leeb"
+  ]
  },
  "Ferdi Tayfur": {
   "query": "Ferdi Tayfur",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "8ed7d42f-1fae-4461-a41b-47fae9630bba",
+  "name": "Ferdi Tayfur",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "arabesk",
+   "fantezi"
+  ],
+  "tags": [
+   "arabesk",
+   "fantezi",
+   "turkish"
+  ]
  },
  "Forrest Gump (Film": {
-  "query": "Forrest Gump (Film",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Forrest Gump (Film"
  },
  "Francis Lai": {
   "query": "Francis Lai",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Frederic Chopin": {
-  "query": "Frederic Chopin",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Frederic Chopin"
  },
  "Frédéric Chopin (İdil Biret": {
   "query": "Frédéric Chopin (İdil Biret",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 502: Bad Gateway"
  },
  "George Winston": {
   "query": "George Winston",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "a6b93c3c-88bc-431c-a46c-155dee9371aa",
+  "name": "George Winston",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "new age",
+   "folk",
+   "jazz",
+   "modern classical"
+  ],
+  "tags": [
+   "new age",
+   "folk",
+   "jazz",
+   "modern classical"
+  ]
  },
  "Goran Karan": {
   "query": "Goran Karan",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "d6910003-f7f2-4e49-8edd-76879826310c",
+  "name": "Goran Karan",
+  "country": "HR",
+  "area": "Croatia",
+  "type": "Person",
+  "genres": [
+   "europop",
+   "pop"
+  ],
+  "tags": [
+   "europop",
+   "pop"
+  ]
  },
  "Govi": {
   "query": "Govi",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Graham Massey": {
   "query": "Graham Massey",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "6739352a-3f16-418b-ba43-6c41912badc5",
+  "name": "Graham Massey",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Gustavo Santaolalla": {
   "query": "Gustavo Santaolalla",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
+  "mbid": "3abc3eb1-7318-41d2-a52b-cbe14a14d8a0",
+  "name": "Gustavo Santaolalla",
+  "country": "AR",
+  "area": "Argentina",
+  "type": "Person",
+  "genres": [
+   "experimental",
+   "latin rock"
+  ],
+  "tags": [
+   "soundtrack",
+   "experimental",
+   "film",
+   "film score"
+  ]
  },
  "Gülay": {
   "query": "Gülay",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "863cf5d5-1667-49e4-996a-b2578108bb10",
+  "name": "Gülay",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Gürol Ağırbaş": {
   "query": "Gürol Ağırbaş",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "6fa4c16c-6443-4966-a702-806a59a49d15",
+  "name": "Gürol Ağırbaş",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "turkish"
+  ]
  },
  "Haggard": {
   "query": "Haggard",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
+  "mbid": "deb2448c-6fdf-4d31-921e-757630515dbd",
+  "name": "Merle Haggard",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "country",
+   "bakersfield sound",
+   "classic country",
+   "outlaw country"
+  ],
+  "tags": [
+   "country",
+   "2008 universal fire victim",
+   "american",
+   "bakersfield sound"
+  ]
  },
  "Hannsjörg Scheid": {
-  "query": "Hannsjörg Scheid",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Hannsjörg Scheid"
  },
  "Harp Music From The Celtic Northwest": {
-  "query": "Harp Music From The Celtic Northwest",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Harp Music From The Celtic Northwest"
  },
  "Harry Gregson-Williams": {
   "query": "Harry Gregson-Williams",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Hasan Cihat Örter": {
   "query": "Hasan Cihat Örter",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "HTTP Error 500: Internal Server Error"
  },
  "Hashim": {
   "query": "Hashim",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ec0337b1-95b3-47e9-b801-742e7db45b9a",
+  "name": "Hashim",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Hélène Ségara": {
   "query": "Hélène Ségara",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "1ab8df10-1094-4dd2-8102-4eda62c672b8",
+  "name": "Hélène Ségara",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "pop",
+   "chanson française"
+  ],
+  "tags": [
+   "pop",
+   "variété française",
+   "adult contemporary",
+   "ballade"
+  ]
  },
  "Hüseyin Hüsnü Bey": {
   "query": "Hüseyin Hüsnü Bey",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b0730c25-ecda-49f2-9858-fcab15bd19b7",
+  "name": "Hüseyin Hüsnü Bey",
+  "country": null,
+  "area": null,
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Ilham Al Madfai": {
   "query": "Ilham Al Madfai",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Immortal Technique": {
   "query": "Immortal Technique",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ef4db186-ff43-4708-a713-3ce1e05657a1",
+  "name": "Immortal Technique",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "hip hop",
+   "political hip hop",
+   "conscious hip hop",
+   "east coast hip hop"
+  ],
+  "tags": [
+   "hip hop",
+   "political hip hop",
+   "rapper",
+   "american"
+  ]
  },
  "Isabelle Ferron": {
   "query": "Isabelle Ferron",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b69e31bc-8f9b-4c5f-99b6-9c74eb8116f2",
+  "name": "Isabelle Ferron",
+  "country": null,
+  "area": null,
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Ismail Tunçbilek": {
   "query": "Ismail Tunçbilek",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "20396d40-20b9-46c4-9bd6-ece958c06a9e",
+  "name": "İsmail Tunçbilek",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Izel": {
   "query": "Izel",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "8e705103-b4bd-4219-8428-8d4cb2839e41",
+  "name": "İzel",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "pop",
+   "dance-pop",
+   "turkish pop"
+  ],
+  "tags": [
+   "pop",
+   "turkish",
+   "dance-pop",
+   "turkish pop"
+  ]
  },
  "Jagjit Singh": {
   "query": "Jagjit Singh",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ff7d390f-03be-40e4-9210-3e0f660966df",
+  "name": "Jagjit Singh",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "ghazal"
+  ],
+  "tags": [
+   "ghazal",
+   "ग़ज़ल"
+  ]
  },
  "Javed Akhtar": {
   "query": "Javed Akhtar",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Jean Ferrat": {
   "query": "Jean Ferrat",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3d29f1d0-fcf2-4346-9e67-c4eedc05d203",
+  "name": "Jean Ferrat",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "chanson française",
+   "chanson à texte",
+   "singer-songwriter"
+  ],
+  "tags": [
+   "chanson française",
+   "chanson à texte",
+   "french",
+   "protest song"
+  ]
  },
  "Jean François Michael": {
   "query": "Jean François Michael",
@@ -520,43 +1332,141 @@
  },
  "Jean-Patrick Capdevielle": {
   "query": "Jean-Patrick Capdevielle",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "e8efb9dc-3936-42de-bc0a-906b5aceb498",
+  "name": "Jean‐Patrick Capdevielle",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Jeane Manson": {
   "query": "Jeane Manson",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "e97435b4-b923-47f9-a877-0f7b2eae1cf7",
+  "name": "Jeane Manson",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "chanson française",
+   "pop"
+  ],
+  "tags": [
+   "chanson française",
+   "pop"
+  ]
  },
  "Joe Dolan ?- Lady In Blue": {
-  "query": "Joe Dolan ?- Lady In Blue",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Joe Dolan ?- Lady In Blue"
  },
  "Johannes Brahms": {
   "query": "Johannes Brahms",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "c70d12a2-24fe-4f83-a6e6-57d84f8efb51",
+  "name": "Johannes Brahms",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Person",
+  "genres": [
+   "classical",
+   "romantic classical",
+   "art song",
+   "concerto"
+  ],
+  "tags": [
+   "classical",
+   "composer",
+   "german",
+   "romantic classical"
+  ]
  },
  "John Williams": {
   "query": "John Williams",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "53b106e7-0cc6-42cc-ac95-ed8d30a3a98e",
+  "name": "John Williams",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "classical",
+   "orchestral",
+   "contemporary classical",
+   "modern classical"
+  ],
+  "tags": [
+   "soundtrack",
+   "classical",
+   "composer",
+   "film composer"
+  ]
  },
  "José Basso": {
   "query": "José Basso",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "4c7c7c22-d36d-43a1-a5fd-4e16246eabad",
+  "name": "José Basso",
+  "country": "AR",
+  "area": "Argentina",
+  "type": "Person",
+  "genres": [
+   "tango"
+  ],
+  "tags": [
+   "tango"
+  ]
  },
  "Julee Cruise": {
   "query": "Julee Cruise",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3b7865df-3c91-48dd-9126-a71e0dfe7f8d",
+  "name": "Julee Cruise",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "dream pop"
+  ],
+  "tags": [
+   "dream pop"
+  ]
  },
  "Jérôme Coullet": {
   "query": "Jérôme Coullet",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "066d1fb8-cd83-4212-a157-507ab34913c3",
+  "name": "Jérôme Coullet",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Karunesh": {
   "query": "Karunesh",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "bf35e4fb-d6d9-42aa-a60e-822960444c6e",
+  "name": "Karunesh",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Person",
+  "genres": [
+   "new age"
+  ],
+  "tags": [
+   "new age"
+  ]
  },
  "Kashmir": {
   "query": "Kashmir",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "cd08ab5e-a823-4985-975d-3a3438b9b5d5",
+  "name": "Kashmir",
+  "country": "DK",
+  "area": "Denmark",
+  "type": "Group",
+  "genres": [
+   "alternative rock",
+   "indie rock"
+  ],
+  "tags": [
+   "alternative rock",
+   "danish",
+   "indie rock"
+  ]
  },
  "Kate Price": {
   "query": "Kate Price",
@@ -574,43 +1484,141 @@
  },
  "Kayak": {
   "query": "Kayak",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7379ad7c-8973-446d-9d9b-c18e91d7437a",
+  "name": "Kayak",
+  "country": "NL",
+  "area": "Netherlands",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "crossover prog",
+   "art rock",
+   "pop rock"
+  ],
+  "tags": [
+   "progressive rock",
+   "crossover prog",
+   "dutch",
+   "art rock"
+  ]
  },
  "Kibariye": {
   "query": "Kibariye",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "c5300d54-6d2f-4b03-8d16-c8c350597660",
+  "name": "Kibariye",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "arabesk"
+  ],
+  "tags": [
+   "arabesk",
+   "turkish"
+  ]
  },
  "King Crimson": {
   "query": "King Crimson",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b38225b8-8e5f-42aa-bcdc-7bae5b5bdab3",
+  "name": "King Crimson",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "art rock",
+   "experimental rock",
+   "free improvisation"
+  ],
+  "tags": [
+   "progressive rock",
+   "art rock",
+   "experimental rock",
+   "free improvisation"
+  ]
  },
  "Kishore Kumar": {
   "query": "Kishore Kumar",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "793b8f58-80ab-49b3-b5ae-d94034dab10c",
+  "name": "Kishore Kumar",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "filmi"
+  ],
+  "tags": [
+   "filmi",
+   "hindi",
+   "actor-singer",
+   "asian"
+  ]
  },
  "Kitaro": {
   "query": "Kitaro",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "5fb43ab0-142f-4dfc-b9e7-61f22b388df0",
+  "name": "Kitaro",
+  "country": "JP",
+  "area": "Japan",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Kostas Pavlidis": {
-  "query": "Kostas Pavlidis",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Kostas Pavlidis"
  },
  "Krys Mach": {
   "query": "Krys Mach",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7f0fc526-cf34-4394-a69e-5a75edaeff82",
+  "name": "Krys Mach",
+  "country": null,
+  "area": null,
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Kumar Sanu": {
   "query": "Kumar Sanu",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9c58542d-d049-4f3b-a6e1-ff75d87472eb",
+  "name": "Kumar Sanu",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "filmi"
+  ],
+  "tags": [
+   "asian",
+   "filmi",
+   "indian"
+  ]
  },
  "Kâmuran Akkor": {
   "query": "Kâmuran Akkor",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ecf63c96-653b-4db6-aa40-03e095dd3ee4",
+  "name": "Kamuran Akkor",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "turkish"
+  ]
  },
  "Kâzım Koyuncu": {
   "query": "Kâzım Koyuncu",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f7ef62fd-2b8a-4227-8a65-a455782a13ef",
+  "name": "Kâzım Koyuncu",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "rock"
+  ],
+  "tags": [
+   "rock",
+   "turkish"
+  ]
  },
  "Lacrimas Profundere": {
   "query": "Lacrimas Profundere",
@@ -644,27 +1652,70 @@
   ]
  },
  "Le Grand Orchestre De Paul Mauriat ?- Love Story": {
-  "query": "Le Grand Orchestre De Paul Mauriat ?- Love Story",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Le Grand Orchestre De Paul Mauriat ?- Love Story"
  },
  "Lisa Gerrard": {
   "query": "Lisa Gerrard",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "cd645207-1664-46af-9953-264e9ae54089",
+  "name": "Lisa Gerrard",
+  "country": "AU",
+  "area": "Australia",
+  "type": "Person",
+  "genres": [
+   "ambient",
+   "choral symphony",
+   "dark wave",
+   "modern classical"
+  ],
+  "tags": [
+   "ambient",
+   "chamber music",
+   "choral symphony",
+   "dark wave"
+  ]
  },
  "Makis Soulis": {
   "query": "Makis Soulis",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "bc7e70b1-fef1-4b61-b718-ff576f439a40",
+  "name": "Makis Soulis",
+  "country": null,
+  "area": null,
+  "type": null,
+  "genres": [],
+  "tags": []
  },
  "Manuel Göttsching": {
   "query": "Manuel Göttsching",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "00e3ab6b-4c4f-4ed6-991f-461a0ffa01b3",
+  "name": "Manuel Göttsching",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Person",
+  "genres": [
+   "krautrock",
+   "berlin school",
+   "progressive electronic",
+   "progressive rock"
+  ],
+  "tags": [
+   "krautrock",
+   "berlin school",
+   "kosmische musik",
+   "progressive electronic"
+  ]
  },
  "Marcel Khalife": {
   "query": "Marcel Khalife"
  },
  "Masahiko Sato": {
   "query": "Masahiko Sato",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "2d492012-408a-4a85-8894-4faa43613bc5",
+  "name": "Masahiko Sato Trio",
+  "country": null,
+  "area": null,
+  "type": null,
+  "genres": [],
+  "tags": []
  },
  "Matt Darey": {
   "query": "Matt Darey",
@@ -700,39 +1751,140 @@
  },
  "Mecano": {
   "query": "Mecano",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3be5dee4-5fa6-45a5-97c2-98914580bafa",
+  "name": "Mecano",
+  "country": "ES",
+  "area": "Spain",
+  "type": "Group",
+  "genres": [
+   "pop",
+   "synth-pop"
+  ],
+  "tags": [
+   "pop",
+   "synth-pop"
+  ]
  },
  "Michael Nyman Orchestra": {
   "query": "Michael Nyman Orchestra",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "07bed729-a8f2-4eef-8417-529278f4541e",
+  "name": "Michael Nyman Orchestra",
+  "country": null,
+  "area": null,
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "Michael Schenker Group": {
   "query": "Michael Schenker Group",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "db005731-6c46-4e7d-83e3-21f80189884a",
+  "name": "Michael Schenker Group",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "hard rock",
+   "heavy metal"
+  ],
+  "tags": [
+   "hard rock",
+   "heavy metal"
+  ]
  },
  "Michael White": {
   "query": "Michael White",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "69c60861-f0c9-463f-9b8d-fde6336afd8e",
+  "name": "Michael White",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "jazz"
+  ],
+  "tags": [
+   "2008 universal fire victim",
+   "jazz"
+  ]
  },
  "Mike Oldfield": {
   "query": "Mike Oldfield",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "a1684a49-feaa-4150-b758-d9412fc59f12",
+  "name": "Mike Oldfield",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [
+   "progressive rock",
+   "new age",
+   "electronic",
+   "ambient"
+  ],
+  "tags": [
+   "progressive rock",
+   "new age",
+   "electronic",
+   "ambient"
+  ]
  },
  "Mikey Dread": {
   "query": "Mikey Dread",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "85fcc6c7-4b54-40dd-bd0e-0df68309acea",
+  "name": "Mikey Dread",
+  "country": "JM",
+  "area": "Jamaica",
+  "type": "Person",
+  "genres": [
+   "dub",
+   "reggae"
+  ],
+  "tags": [
+   "classic pop and rock",
+   "dub",
+   "reggae"
+  ]
  },
  "Mireille Mathieu": {
   "query": "Mireille Mathieu",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0c321fba-7d1d-4d48-b99a-1e4811970d26",
+  "name": "Mireille Mathieu",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "schlager"
+  ],
+  "tags": [
+   "french",
+   "schlager",
+   "european",
+   "french singer"
+  ]
  },
  "Mission 2 Mars": {
   "query": "Mission 2 Mars",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "e04aed7b-fb61-4c3b-8d2a-162a08459d5b",
+  "name": "Mission 2 Mars",
+  "country": null,
+  "area": null,
+  "type": null,
+  "genres": [],
+  "tags": []
  },
  "Mohsen Namjoo": {
   "query": "Mohsen Namjoo",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "2c310708-c4ed-4dec-9d10-ce08ed46be8b",
+  "name": "Mohsen Namjoo",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "persian pop"
+  ],
+  "tags": [
+   "iranian pop singers",
+   "persian",
+   "persian pop"
+  ]
  },
  "Morcheeba": {
   "query": "Morcheeba",
@@ -792,27 +1944,59 @@
  },
  "Muazzez Abacı": {
   "query": "Muazzez Abacı",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "035ded70-85ee-4b23-b9c1-39b5d6516655",
+  "name": "Muazzez Abacı",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "turkish classical"
+  ],
+  "tags": [
+   "turkish",
+   "turkish classical"
+  ]
  },
  "Mukesh": {
   "query": "Mukesh",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "bc396309-3a20-4520-9431-1444142d1051",
+  "name": "Mukesh",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "filmi"
+  ],
+  "tags": [
+   "bollywood",
+   "filmi",
+   "hindi"
+  ]
  },
  "Nagat El Saghira": {
-  "query": "Nagat El Saghira",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Nagat El Saghira"
  },
  "Najwa Karam": {
   "query": "Najwa Karam",
   "error": "HTTP Error 503: Service Temporarily Unavailable"
  },
  "Nancy Ajram": {
-  "query": "Nancy Ajram",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Nancy Ajram"
  },
  "Natacha": {
   "query": "Natacha",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "5b86eefc-f3b2-4b91-8161-c505869fb17f",
+  "name": "Natacha Atlas",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "arabic",
+   "world",
+   "arabic pop",
+   "belgian"
+  ]
  },
  "Nelly Makdessi": {
   "query": "Nelly Makdessi"
@@ -857,20 +2041,40 @@
   ]
  },
  "Noriyuki Asakura": {
-  "query": "Noriyuki Asakura",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Noriyuki Asakura"
  },
  "Nur Yoldaş": {
   "query": "Nur Yoldaş",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b92c53d4-a116-4757-97d9-b26fe163ecea",
+  "name": "Nur Yoldaş",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Ofra Haza": {
-  "query": "Ofra Haza",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Ofra Haza"
  },
  "Okay Temiz": {
   "query": "Okay Temiz",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "80b374a8-171a-415e-92a4-21043ec64e08",
+  "name": "Okay Temiz",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "free jazz",
+   "jazz",
+   "jazz fusion",
+   "anatolian rock"
+  ],
+  "tags": [
+   "free jazz",
+   "jazz",
+   "jazz fusion",
+   "anatolian rock"
+  ]
  },
  "Oliver Shanti": {
   "query": "Oliver Shanti",
@@ -884,7 +2088,18 @@
  },
  "Orhan Gencebay": {
   "query": "Orhan Gencebay",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9e758958-7b3d-4112-aa1f-dd0cecb59971",
+  "name": "Orhan Gencebay",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "arabesk"
+  ],
+  "tags": [
+   "turkish",
+   "arabesk"
+  ]
  },
  "Orhan Hakalmaz": {
   "query": "Orhan Hakalmaz",
@@ -900,19 +2115,71 @@
  },
  "Orphaned Land": {
   "query": "Orphaned Land",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "3877a6a1-093c-4478-b5a6-58a99a1338db",
+  "name": "Orphaned Land",
+  "country": "IL",
+  "area": "Israel",
+  "type": "Group",
+  "genres": [
+   "progressive metal",
+   "folk metal",
+   "metal",
+   "death-doom metal"
+  ],
+  "tags": [
+   "oriental metal",
+   "progressive metal",
+   "folk metal",
+   "metal"
+  ]
  },
  "Ottmar Liebert": {
   "query": "Ottmar Liebert",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "40476880-65b5-4bf3-a8f7-16f168e5815c",
+  "name": "Ottmar Liebert",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "flamenco",
+   "folk"
+  ],
+  "tags": [
+   "flamenco",
+   "folk"
+  ]
  },
  "Ozan Çolakoğlu": {
   "query": "Ozan Çolakoğlu",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7e413f70-a0a4-4bdf-ad09-ee51d1df3e6b",
+  "name": "Ozan Çolakoğlu",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "turkish"
+  ]
  },
  "Paco De Lucia": {
   "query": "Paco De Lucia",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7bc8dd01-35ea-4b18-a64d-3a364dc76a52",
+  "name": "Paco de Lucía",
+  "country": "ES",
+  "area": "Spain",
+  "type": "Person",
+  "genres": [
+   "flamenco",
+   "flamenco jazz",
+   "jazz",
+   "latin jazz"
+  ],
+  "tags": [
+   "flamenco",
+   "flamenco jazz",
+   "flamenco nuevo",
+   "jazz"
+  ]
  },
  "Paolo Castelluccia": {
   "query": "Paolo Castelluccia",
@@ -926,7 +2193,22 @@
  },
  "Pascal Comelade": {
   "query": "Pascal Comelade",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0ac4c20f-e12e-47c2-89cf-d29558b60b40",
+  "name": "Pascal Comelade",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "alternative rock",
+   "electronic",
+   "rock"
+  ],
+  "tags": [
+   "alternative rock",
+   "electronic",
+   "rock",
+   "avantgarde"
+  ]
  },
  "Paul Harlyn": {
   "query": "Paul Harlyn",
@@ -934,7 +2216,18 @@
  },
  "Paul Mauriat": {
   "query": "Paul Mauriat",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "87496c04-c857-4bd5-b86b-345129a1be63",
+  "name": "Paul Mauriat",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "easy listening"
+  ],
+  "tags": [
+   "conductor",
+   "easy listening"
+  ]
  },
  "Paul Schwartz": {
   "query": "Paul Schwartz",
@@ -942,11 +2235,43 @@
  },
  "Phil Thornton": {
   "query": "Phil Thornton",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "8d29f646-d487-402b-8090-04fd8f0aa6e3",
+  "name": "Phil Thornton",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [
+   "ambient",
+   "electronic",
+   "new age",
+   "progressive electronic"
+  ],
+  "tags": [
+   "ambient",
+   "electronic",
+   "new age",
+   "progressive electronic"
+  ]
  },
  "Pieter Nooten": {
   "query": "Pieter Nooten",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "d624920a-a527-4b10-9879-046943f395a8",
+  "name": "Pieter Nooten",
+  "country": "NL",
+  "area": "Netherlands",
+  "type": "Person",
+  "genres": [
+   "ambient",
+   "dark wave",
+   "electronic",
+   "experimental"
+  ],
+  "tags": [
+   "ambient",
+   "dark wave",
+   "electronic",
+   "experimental"
+  ]
  },
  "Pilgrimage": {
   "query": "Pilgrimage",
@@ -960,7 +2285,23 @@
  },
  "Pink Floyd": {
   "query": "Pink Floyd",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "83d91898-7763-47d7-b03b-b92132375c47",
+  "name": "Pink Floyd",
+  "country": "GB",
+  "area": "England",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "psychedelic rock",
+   "rock",
+   "art rock"
+  ],
+  "tags": [
+   "progressive rock",
+   "psychedelic rock",
+   "rock",
+   "art rock"
+  ]
  },
  "Popular Koto Melodies Of Japan": {
   "query": "Popular Koto Melodies Of Japan"
@@ -974,11 +2315,28 @@
  },
  "Rabih Abou-Khalil": {
   "query": "Rabih Abou-Khalil",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "4644d754-bdef-4323-9854-9e82acbdaa79",
+  "name": "Rabih Abou‐Khalil",
+  "country": "LB",
+  "area": "Lebanon",
+  "type": "Person",
+  "genres": [
+   "jazz"
+  ],
+  "tags": [
+   "jazz",
+   "jazz and blues"
+  ]
  },
  "Rayan": {
   "query": "Rayan",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
+  "mbid": "a13613c9-4e8b-405d-9a0f-a64075c5c27f",
+  "name": "Rayan",
+  "country": "IT",
+  "area": "Italy",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Richard Clayderman": {
   "query": "Richard Clayderman",
@@ -1000,11 +2358,29 @@
  },
  "Robert Rodriguez": {
   "query": "Robert Rodriguez",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "d3883e2f-691d-48eb-92a6-770c1dcd98d9",
+  "name": "Robert Rodriguez",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Romeo": {
   "query": "Romeo",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "d82e9822-521a-4e20-bb22-9e944374cd40",
+  "name": "Max Romeo",
+  "country": "JM",
+  "area": "Jamaica",
+  "type": "Person",
+  "genres": [
+   "reggae",
+   "roots reggae"
+  ],
+  "tags": [
+   "reggae",
+   "roots reggae"
+  ]
  },
  "Ruth Copeland": {
   "query": "Ruth Copeland",
@@ -1047,50 +2423,146 @@
  },
  "Secret Garden": {
   "query": "Secret Garden",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "4ac60dc3-8e50-4c70-be0e-4a4a1298f7ba",
+  "name": "Secret Garden",
+  "country": "NO",
+  "area": "Norway",
+  "type": "Group",
+  "genres": [
+   "folk",
+   "celtic new age",
+   "neoclassical new age",
+   "new age"
+  ],
+  "tags": [
+   "norwegian",
+   "folk",
+   "celtic new age",
+   "eurovision"
+  ]
  },
  "Sema": {
   "query": "Sema",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "97567148-e5fb-4f7c-b7bf-3c582690c32a",
+  "name": "Sema",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Sensual Orchestra": {
   "query": "Sensual Orchestra",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "1d63c23c-7403-451f-aa1a-6da2d83e913d",
+  "name": "Sensual Orchestra",
+  "country": null,
+  "area": null,
+  "type": "Orchestra",
+  "genres": [],
+  "tags": []
  },
  "Serge Gainsbourg": {
   "query": "Serge Gainsbourg",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b21ef19b-c6aa-4775-90d3-3cc3e067ce6d",
+  "name": "Serge Gainsbourg",
+  "country": "FR",
+  "area": "France",
+  "type": "Person",
+  "genres": [
+   "reggae",
+   "jazz",
+   "chanson française",
+   "rock"
+  ],
+  "tags": [
+   "chanson",
+   "french",
+   "french pop",
+   "reggae"
+  ]
  },
  "Serious Danger": {
   "query": "Serious Danger",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "945dba0d-0b7c-446b-8962-58c90adc25a4",
+  "name": "Serious Danger",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Serpil Benay": {
-  "query": "Serpil Benay",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Serpil Benay"
  },
  "Sezen Aksu": {
   "query": "Sezen Aksu",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "635e2a34-a566-47c4-b61d-fa5d203856aa",
+  "name": "Sezen Aksu",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "sezen aksu",
+   "turkish"
+  ]
  },
  "Shadmehr Aghili": {
   "query": "Shadmehr Aghili",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "694a5a6a-e3ed-4837-9a9d-895aaafdc023",
+  "name": "Shadmehr Aghili",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "persian pop",
+   "dance",
+   "rock"
+  ],
+  "tags": [
+   "persian pop",
+   "dance",
+   "iranian pop singers",
+   "rock"
+  ]
  },
  "Shashi Kiran": {
   "query": "Shashi Kiran"
  },
  "Sheila Chandra": {
   "query": "Sheila Chandra",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "115bdd7a-8a62-4564-9368-251879248e47",
+  "name": "Sheila Chandra",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Person",
+  "genres": [
+   "ambient",
+   "drone",
+   "new age"
+  ],
+  "tags": [
+   "ambient",
+   "drone",
+   "new age"
+  ]
  },
  "Silent Hill 2": {
-  "query": "Silent Hill 2",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Silent Hill 2"
  },
  "Sina Vodjani": {
   "query": "Sina Vodjani",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "295b17ef-024e-4753-b5e2-853022f42c6f",
+  "name": "Sina Vodjani",
+  "country": "IR",
+  "area": "Iran",
+  "type": "Person",
+  "genres": [
+   "new age"
+  ],
+  "tags": [
+   "new age"
+  ]
  },
  "Sirius": {
   "query": "Sirius",
@@ -1098,7 +2570,21 @@
  },
  "Sonu Nigam": {
   "query": "Sonu Nigam",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "93622908-0806-4173-94c1-9e42597af011",
+  "name": "Sonu Nigam",
+  "country": "IN",
+  "area": "India",
+  "type": "Person",
+  "genres": [
+   "filmi",
+   "pop rock"
+  ],
+  "tags": [
+   "bollywood",
+   "carnatic music",
+   "desi",
+   "filmi"
+  ]
  },
  "Sophie B. Hawkins": {
   "query": "Sophie B. Hawkins",
@@ -1106,31 +2592,131 @@
  },
  "Sopor Aeternus": {
   "query": "Sopor Aeternus",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "4ed743bb-1323-4ba8-b33f-322f4ecda526",
+  "name": "Sopor Aeternus & The Ensemble of Shadows",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "dark wave",
+   "neofolk"
+  ],
+  "tags": [
+   "dark wave",
+   "darkwave",
+   "neoclassical darkwave",
+   "neofolk"
+  ]
  },
  "Sound Effects": {
   "query": "Sound Effects",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f34c10e9-275a-4507-a502-3accaf90ebe7",
+  "name": "BBC Sound Effects Library",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": null,
+  "genres": [],
+  "tags": []
  },
  "Sting": {
   "query": "Sting",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7944ed53-2a58-4035-9b93-140a71e41c34",
+  "name": "Sting",
+  "country": "GB",
+  "area": "England",
+  "type": "Person",
+  "genres": [
+   "pop",
+   "pop rock",
+   "rock",
+   "jazz pop"
+  ],
+  "tags": [
+   "pop",
+   "pop rock",
+   "rock",
+   "jazz pop"
+  ]
  },
  "Sultana": {
   "query": "Sultana",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
+  "mbid": "b3adc16a-abdb-4668-9b05-baabbf942db6",
+  "name": "Tash Sultana",
+  "country": "AU",
+  "area": "Melbourne",
+  "type": "Person",
+  "genres": [
+   "singer-songwriter",
+   "indie pop",
+   "indie rock",
+   "reggae"
+  ],
+  "tags": [
+   "looping",
+   "singer-songwriter",
+   "indie pop",
+   "indie rock"
+  ]
  },
  "Supermax": {
   "query": "Supermax",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f1a95860-cd59-4ed7-8a9e-eacb8845ccf3",
+  "name": "Supermax",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Group",
+  "genres": [
+   "disco",
+   "electro-disco",
+   "funk",
+   "reggae"
+  ],
+  "tags": [
+   "disco",
+   "electro-disco",
+   "funk",
+   "reggae"
+  ]
  },
  "Suzanne Ciani": {
   "query": "Suzanne Ciani",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "2ce96399-f6da-439f-af3a-f319ebe2074c",
+  "name": "Suzanne Ciani",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "electronic",
+   "new age",
+   "instrumental",
+   "new wave"
+  ],
+  "tags": [
+   "electronic",
+   "new age",
+   "instrumental",
+   "new wave"
+  ]
  },
  "System Of A Down": {
   "query": "System Of A Down",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "cc0b7089-c08d-4c10-b6b0-873582c17fd6",
+  "name": "System of a Down",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "alternative metal",
+   "alternative rock",
+   "nu metal",
+   "heavy metal"
+  ],
+  "tags": [
+   "alternative metal",
+   "alternative rock",
+   "nu metal",
+   "heavy metal"
+  ]
  },
  "Tauseef Akhtar": {
   "query": "Tauseef Akhtar",
@@ -1138,7 +2724,23 @@
  },
  "The Alan Parsons Project": {
   "query": "The Alan Parsons Project",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "f98711e5-06f7-43ed-8239-da0f61a9c460",
+  "name": "The Alan Parsons Project",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "progressive rock",
+   "art rock",
+   "soft rock",
+   "classic rock"
+  ],
+  "tags": [
+   "progressive rock",
+   "art rock",
+   "soft rock",
+   "classic rock"
+  ]
  },
  "The Cranberries": {
   "query": "The Cranberries",
@@ -1162,42 +2764,142 @@
  },
  "The Drifters": {
   "query": "The Drifters",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9e2d3f58-0653-4007-bcb7-1746fcdd9363",
+  "name": "The Drifters",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "doo-wop",
+   "pop",
+   "r&b",
+   "soul"
+  ],
+  "tags": [
+   "doo-wop",
+   "pop",
+   "r&b",
+   "soul"
+  ]
  },
  "The Itch": {
   "query": "The Itch",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "ffd9b907-89a6-4087-9790-ebb270c4a898",
+  "name": "The Itch",
+  "country": "SE",
+  "area": "Sweden",
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "The Pretty Things": {
   "query": "The Pretty Things",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "07deede6-db1d-4ede-b19e-5d46df592841",
+  "name": "The Pretty Things",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "garage rock",
+   "psychedelic rock",
+   "rock",
+   "british rhythm & blues"
+  ],
+  "tags": [
+   "garage rock",
+   "psychedelic rock",
+   "rock",
+   "british"
+  ]
  },
  "The Rippingtons": {
   "query": "The Rippingtons",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7b1388d3-9511-4625-8433-77c0d157f4bb",
+  "name": "The Rippingtons",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "smooth jazz",
+   "contemporary jazz",
+   "jazz",
+   "jazz fusion"
+  ],
+  "tags": [
+   "smooth jazz",
+   "contemporary jazz",
+   "jazz",
+   "jazz fusion"
+  ]
  },
  "The Temprees": {
   "query": "The Temprees",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b66eabe3-ed6a-406b-821f-70b395cf791e",
+  "name": "The Temprees",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "Thirteen Senses": {
   "query": "Thirteen Senses",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "c860af48-e9c1-49cd-b441-8d18e9f522f2",
+  "name": "Thirteen Senses",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [],
+  "tags": [
+   "rock and indie"
+  ]
  },
  "This Mortal Coil": {
   "query": "This Mortal Coil",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "60ef8ddb-7676-4056-a357-9a8c228d03a6",
+  "name": "This Mortal Coil",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "dream pop",
+   "ethereal wave",
+   "gothic rock",
+   "rock"
+  ],
+  "tags": [
+   "dream pop",
+   "ethereal wave",
+   "gothic rock",
+   "rock"
+  ]
  },
  "Tom Barabas": {
   "query": "Tom Barabas",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "b680492b-1c40-4a57-845e-4d1e57f2f0f5",
+  "name": "Tom Barabas",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "new age"
+  ],
+  "tags": [
+   "new age"
+  ]
  },
  "Ustad Nishat Khan Ensemble Gilles Binchois": {
   "query": "Ustad Nishat Khan Ensemble Gilles Binchois"
  },
  "Vas": {
   "query": "Vas",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "e2db12dd-bffb-4e79-bfd8-be9baa527c84",
+  "name": "Vas",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [],
+  "tags": []
  },
  "Waed": {
   "query": "Waed",
@@ -1211,18 +2913,56 @@
  },
  "Walter Werzowa": {
   "query": "Walter Werzowa",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "80b409c9-8274-415b-9228-0e1be8c662a2",
+  "name": "Walter Werzowa",
+  "country": "AT",
+  "area": "Austria",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Warda Al Jazeria": {
   "query": "Warda Al Jazeria"
  },
  "Womack": {
   "query": "Womack",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "48e78462-2f0b-4a1a-9fa4-0585e2991e80",
+  "name": "Bobby Womack",
+  "country": "US",
+  "area": "United States",
+  "type": "Person",
+  "genres": [
+   "soul",
+   "funk",
+   "r&b",
+   "southern soul"
+  ],
+  "tags": [
+   "soul",
+   "funk",
+   "r&b",
+   "2008 universal fire victim"
+  ]
  },
  "Wu-Tang Clan": {
   "query": "Wu-Tang Clan",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "0febdcf7-4e1f-4661-9493-b40427de2c13",
+  "name": "Wu‐Tang Clan",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "hip hop",
+   "boom bap",
+   "east coast hip hop",
+   "hardcore hip hop"
+  ],
+  "tags": [
+   "hip hop",
+   "boom bap",
+   "east coast hip hop",
+   "hardcore hip hop"
+  ]
  },
  "Yanni": {
   "query": "Yanni",
@@ -1246,7 +2986,19 @@
  },
  "Yedi Karanfil": {
   "query": "Yedi Karanfil",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "c0adeafc-9f9c-42f2-89ff-d7180007c456",
+  "name": "Yedi Karanfil",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Orchestra",
+  "genres": [
+   "arabesk",
+   "easy listening"
+  ],
+  "tags": [
+   "arabesk",
+   "easy listening"
+  ]
  },
  "Yngwie Malmsteen": {
   "query": "Yngwie Malmsteen",
@@ -1270,30 +3022,95 @@
  },
  "Yuki": {
   "query": "Yuki",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "c45f4716-448b-42ef-8e56-1d711672077b",
+  "name": "YUKI",
+  "country": "JP",
+  "area": "Japan",
+  "type": "Person",
+  "genres": [
+   "j-pop",
+   "singer-songwriter"
+  ],
+  "tags": [
+   "j-pop",
+   "singer-songwriter"
+  ]
  },
  "Yıldırım Gürses": {
   "query": "Yıldırım Gürses",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "363c34d6-316a-48cf-abe4-3a66a8eac3fe",
+  "name": "Yıldırım Gürses",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": []
  },
  "Zeki Müren": {
   "query": "Zeki Müren",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "9fcda3ab-a467-4ea9-8569-ae975de0f473",
+  "name": "Zeki Müren",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "turkish classical"
+  ],
+  "tags": [
+   "turkish",
+   "turkish classical"
+  ]
  },
  "Zulya": {
   "query": "Zulya",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "8df84e50-d6fc-42b8-afbe-7c502bf79dd8",
+  "name": "Zulya",
+  "country": "AU",
+  "area": "Australia",
+  "type": "Person",
+  "genres": [
+   "contemporary folk"
+  ],
+  "tags": [
+   "contemporary folk",
+   "russian music",
+   "tartar music",
+   "world music"
+  ]
  },
  "Zülfü Livaneli": {
   "query": "Zülfü Livaneli",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "8fc03fdd-6b12-4c52-b4af-2b8a6a49051e",
+  "name": "Zülfü Livaneli",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [],
+  "tags": [
+   "turkish"
+  ]
  },
  "t.A.T.u.": {
   "query": "t.A.T.u.",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "mbid": "7c20f558-d664-42bd-b6f1-81acf9dbb72d",
+  "name": "t.A.T.u.",
+  "country": "RU",
+  "area": "Russia",
+  "type": "Group",
+  "genres": [
+   "pop",
+   "pop rock",
+   "dance",
+   "dance-pop"
+  ],
+  "tags": [
+   "russian",
+   "pop",
+   "pop rock",
+   "dance"
+  ]
  },
  "Ömer Faruk Tekbilek": {
-  "query": "Ömer Faruk Tekbilek",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
+  "query": "Ömer Faruk Tekbilek"
  }
 }
