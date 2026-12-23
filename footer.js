@@ -249,7 +249,7 @@ window.Footer = (() => {
 
   // mic check kesiti: resmî bir videonun o saniyesi, görünür küçük bir youtube kartında çalar.
   // id boşken tarayıcının konuşma sesi kullanılır.
-  const MIC = { id: "IZSKD6DPmf4", start: 0, dur: 7 };
+  const MIC = { id: "IZSKD6DPmf4", start: 0 }; // shorts baştan sona çalar
   let micPlayer = null;
   function playMicClip(box) {
     if (!MIC.id || !window.YT?.Player) return false;
@@ -257,15 +257,15 @@ window.Footer = (() => {
     if (!card) {
       card = document.createElement("div");
       card.className = "fs-mic";
-      card.innerHTML = `<div id="fsMicPlayer"></div><span>sagopa scratch'liyor</span>`;
+      card.innerHTML = `<div id="fsMicPlayer"></div><span>sagopa scratch'liyor</span><button class="fs-mic-x" type="button" aria-label="kapat">×</button>`;
+      card.querySelector(".fs-mic-x").addEventListener("click", () => { micPlayer?.pauseVideo(); card.classList.remove("on"); });
       box.appendChild(card);
     }
     card.classList.add("on");
-    const go = () => { micPlayer.seekTo(MIC.start, true); micPlayer.setVolume(100); micPlayer.playVideo();
-      setTimeout(() => { micPlayer.pauseVideo(); card.classList.remove("on"); }, MIC.dur * 1000); };
+    const go = () => { micPlayer.seekTo(MIC.start, true); micPlayer.setVolume(100); micPlayer.playVideo(); };
     if (micPlayer) go();
     else micPlayer = new YT.Player("fsMicPlayer", { host: "https://www.youtube-nocookie.com", width: 200, height: 200, videoId: MIC.id,
-      playerVars: { start: Math.floor(MIC.start), controls: 0, playsinline: 1, rel: 0 }, events: { onReady: go } });
+      playerVars: { start: Math.floor(MIC.start), controls: 0, playsinline: 1, rel: 0 }, events: { onReady: go, onStateChange: (e) => { if (e.data === 0) card.classList.remove("on"); } } });
     return true;
   }
 
