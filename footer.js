@@ -145,10 +145,12 @@ window.Footer = (() => {
     return { svg: `<g class="fs-lines">${lines}</g><g class="fs-cnames">${names}</g><g class="fs-stars">${stars}</g>`, pts };
   }
 
-  function figure(x, y, s = 0.8) {
+  function figure(x, y, s = 0.9) {
     const t = `translate(${x - 70 * s} ${y - 328 * s}) scale(${s})`;
     return `<g class="fs-figure"><title>ufka bakan</title>
-      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="3"/>
+      <ellipse cx="${x + 8}" cy="${y - 150 * s}" rx="${150 * s}" ry="${210 * s}" fill="url(#fs-figglow)"/>
+      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="7" filter="url(#fs-rimblur)" opacity=".8"/>
+      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="3.2"/>
       <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="#030304"/>
     </g>`;
   }
@@ -198,7 +200,9 @@ window.Footer = (() => {
     <radialGradient id="fs-labelshade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#6b4a1f" stop-opacity=".35"/></radialGradient>
     <radialGradient id="fs-starglow"><stop offset="0" stop-color="#ffe7bd" stop-opacity=".5"/><stop offset=".35" stop-color="#ffb547" stop-opacity=".14"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
     <linearGradient id="fs-spike"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="fs-rim" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#ffb547" stop-opacity="0"/><stop offset="1" stop-color="#ffcf8a" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="fs-rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb547" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="1"/></linearGradient>
+    <radialGradient id="fs-figglow"><stop offset="0" stop-color="#ffb547" stop-opacity=".28"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".1"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+    <filter id="fs-rimblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
     <linearGradient id="fs-meteor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
     <linearGradient id="fs-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2420" stop-opacity="0"/><stop offset="1" stop-color="#2a2420" stop-opacity=".35"/></linearGradient>
     <linearGradient id="fs-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="#0b0b0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
