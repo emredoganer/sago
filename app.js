@@ -1,5 +1,5 @@
 // iki pikap: A pikabında sagopa parçası, B pikabında orijinal. veri data/samples.json'dan gelir.
-const REPO = "https://github.com/emredoganer/sagopa-samples";
+const REPO = "https://github.com/emredoganer/sago";
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
