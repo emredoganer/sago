@@ -22,6 +22,7 @@ Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda 
 | `data/samples.json` | Sitenin okuduğu liste |
 | `data/raw-samples.json` | Tüm alanlarıyla ham araştırma verisi |
 | `data/discography.json` | Yayın tarihleriyle diskografi |
+| `data/albums.json` | Wikipedia diskografisinde olup henüz sample'ı bilinmeyen albümler; kasada boş kılıf olarak görünür |
 | `data/musicbrainz-artists.json` | MusicBrainz'den sanatçı ülkesi ve türleri |
 | `data/country-overrides.json` | MusicBrainz'de bulunmayan ya da yanlış eşleşen sanatçıların elle girilen ülkeleri |
 
@@ -44,7 +45,7 @@ Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda 
 Her kayıt iki etiketten birini taşır:
 
 - **doğrulandı:** En az iki bağımsız kaynak aynı eşleşmeyi veriyor.
-- **iddia:** Tek bir hayran kaynağına dayanıyor; yanlış olabilir.
+- **iddia:** Tek bir kaynağa ya da birbirini tekrar eden hayran listelerine dayanıyor; yanlış olabilir.
 
 Başlıca kaynaklar:
 
@@ -61,7 +62,7 @@ YouTube linkleri `tools/resolve.py` ve `tools/pick.py` ile otomatik eşleştiril
 
 Proje açık kaynak; herkes katkı yapabilir. Kod bilmeden de olur:
 
-- Eksik ya da yanlış bir sample görürseniz [issue açın](https://github.com/emredoganer/sago/issues/new/choose). Kaynağı olmayan öneriler eklenmez.
+- Sitede albümü açıp **sample öner** düğmesine basın; form doldurulmuş bir issue açar. Ya da doğrudan [issue açın](https://github.com/emredoganer/sago/issues/new/choose). Kaynağı olmayan öneriler eklenmez.
 - Kod ya da veri değiştirmek isterseniz fork'layıp pull request gönderin.
 - Fikirler ve sorular için [Discussions](https://github.com/emredoganer/sago/discussions).
 

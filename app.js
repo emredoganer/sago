@@ -379,8 +379,13 @@ function visible(useFacet = true) {
     (!s || fold(`${r.track} ${r.artist} ${r.title} ${r.album}`).includes(s)));
 }
 
+// Wikipedia diskografisinde olup henüz sample'ı bilinmeyen albümler (data/albums.json)
+let EXTRA_ALBUMS = [];
+const filtering = () => q.value.trim() || onlyVerified.checked || Object.keys(window.FACET || {}).length;
+
 function albumsOf(rows) {
   const m = new Map();
+  if (!filtering()) for (const x of EXTRA_ALBUMS) m.set(x.name, { name: x.name, year: x.year, type: x.type, rows: [] });
   for (const r of rows) {
     if (!m.has(r.album)) m.set(r.album, { name: r.album, year: r.year, rows: [] });
     const a = m.get(r.album);
@@ -402,15 +407,25 @@ function render() {
   if (!albums.some((a) => a.name === openAlbum)) openAlbum = albums[0]?.name ?? null;
 
   $("#sleeves").innerHTML = albums.map((a) => `
-    <button type="button" class="sleeve" role="tab" aria-selected="${a.name === openAlbum}" data-album="${esc(a.name)}" style="--sleeve:${sleeveColor(a.name)}">
+    <button type="button" class="sleeve${a.rows.length ? "" : " empty-sleeve"}" role="tab" aria-selected="${a.name === openAlbum}" data-album="${esc(a.name)}" style="--sleeve:${sleeveColor(a.name)}">
       <span class="s-year">${a.year ?? "—"}</span>
       <span class="s-name">${esc(a.name)}</span>
       <span class="s-count">${a.rows.length} sample</span>
     </button>`).join("");
 
   const album = albums.find((a) => a.name === openAlbum);
-  $("#tracks").innerHTML = album
-    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span></div>` +
+  $("#tracks").innerHTML = album && !album.rows.length
+    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${esc(album.type || "")}</span></div>
+       <div class="no-samples">
+         <p class="ns-title">bu albümde henüz bilinen bir sample yok.</p>
+         <p class="ns-text">bir şey duyduysan sen ekle: kaynağıyla birlikte bize ilet ya da doğrudan pull request aç.</p>
+         <div class="ns-actions">
+           <button type="button" class="btn primary" data-suggest="${esc(album.name)}">sample öner</button>
+           <a class="btn" href="${REPO}/edit/main/data/samples.json" target="_blank" rel="noopener">pull request aç</a>
+         </div>
+       </div>`
+    : album
+    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span><button type="button" class="suggest-link" data-suggest="${esc(album.name)}">eksik sample mı var?</button></div>` +
       album.rows.map((r) => `
         <button type="button" class="trow ${current?.id === r.id ? "active" : ""}" data-id="${r.id}">
           <span class="r-track">${esc(r.track)}</span>
@@ -435,10 +450,13 @@ q.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(render, 
 onlyVerified.addEventListener("change", render);
 withProducer.addEventListener("change", render);
 
-fetch("data/samples.json")
-  .then((r) => r.json())
-  .then((d) => {
+Promise.all([
+  fetch("data/samples.json").then((r) => r.json()),
+  fetch("data/albums.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+])
+  .then(([d, extra]) => {
     DATA = d;
+    EXTRA_ALBUMS = extra.filter((x) => !d.some((r) => r.album === x.name));
     const fromHash = DATA[+location.hash.slice(1)];
     if (fromHash) { openAlbum = fromHash.album; if (fromHash.producer) withProducer.checked = true; }
     render();
@@ -447,3 +465,44 @@ fetch("data/samples.json")
     if (fromHash) loadRecord(fromHash, { scroll: false });
   })
   .catch(() => { $("#tracks").innerHTML = `<p class="empty">veri yüklenemedi.</p>`; });
+
+// ---------- sample öner ----------
+// FORM_ENDPOINT boşsa öneri, doldurulmuş bir GitHub issue olarak açılır.
+// Formspree gibi bir servisin adresi yazılırsa öneri doğrudan derleyene gider.
+const FORM_ENDPOINT = "";
+const dlg = $("#suggest");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-suggest]");
+  if (!b) return;
+  dlg.querySelector("form").reset();
+  dlg.querySelector("[name=album]").value = b.dataset.suggest;
+  dlg.querySelector(".sg-status").textContent = "";
+  dlg.showModal();
+});
+dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+dlg.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  if (f.website) return; // bot tuzağı
+  const st = dlg.querySelector(".sg-status");
+  if (FORM_ENDPOINT) {
+    st.textContent = "gönderiliyor…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(f) });
+      if (!r.ok) throw new Error(r.status);
+      st.textContent = "teşekkürler, ulaştı. kontrol edip ekleyeceğim.";
+      e.target.reset();
+      return;
+    } catch { st.textContent = "gönderilemedi; github üzerinden açılıyor…"; }
+  }
+  const u = new URL(`${REPO}/issues/new`);
+  u.searchParams.set("template", "yeni-sample.yml");
+  u.searchParams.set("title", `[sample] ${f.track || f.album} ← ${f.original}`);
+  u.searchParams.set("sagopa", `${f.album} — ${f.track}`);
+  u.searchParams.set("original", f.original);
+  u.searchParams.set("sources", f.sources);
+  if (f.note) u.searchParams.set("timestamps", f.note);
+  window.open(u, "_blank", "noopener");
+  dlg.close();
+});

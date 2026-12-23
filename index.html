@@ -132,6 +132,19 @@
     <div class="tracks" id="tracks"></div>
   </section>
 
+  <dialog class="suggest" id="suggest" aria-labelledby="sgTitle">
+    <form method="dialog">
+      <div class="sg-head"><h3 id="sgTitle">sample öner</h3><button type="button" class="sg-x" data-close aria-label="kapat">×</button></div>
+      <label>albüm<input name="album" required></label>
+      <label>sagopa parçası<input name="track" required placeholder="parçanın adı"></label>
+      <label>orijinal<input name="original" required placeholder="sanatçı — şarkı"></label>
+      <label>kaynak<textarea name="sources" required rows="3" placeholder="youtube, ekşi sözlük, whosampled… her satıra bir link"></textarea></label>
+      <label>not <span>(isteğe bağlı)</span><input name="note" placeholder="ör. sagopa 0:12 · orijinal 1:05"></label>
+      <input class="sg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="sg-foot"><span class="sg-status" role="status"></span><button class="btn primary" type="submit">gönder</button></div>
+    </form>
+  </dialog>
+
   <footer class="foot">
     <div class="foot-bottom">
       <span>© 2026 iki pikap · gayriresmî hayran arşivi</span>
@@ -175,7 +188,7 @@
 
     <div class="wordmark" id="wordmark" aria-hidden="true"></div>
 
-    <p class="foot-legal">sagopa kajmer ya da plak şirketleriyle bağlantısı yoktur. şarkı sözü ya da ses dosyası barındırmaz; dinleme youtube oynatıcısıyla yapılır. <b>doğrulandı</b>: en az iki bağımsız kaynakta geçiyor. <b>iddia</b>: tek bir hayran kaynağına dayanıyor. linkler otomatik eşleşti; yanlış eşleşme olabilir.</p>
+    <p class="foot-legal">sagopa kajmer ya da plak şirketleriyle bağlantısı yoktur. şarkı sözü ya da ses dosyası barındırmaz; dinleme youtube oynatıcısıyla yapılır. <b>doğrulandı</b>: en az iki bağımsız kaynakta geçiyor. <b>iddia</b>: tek kaynağa ya da birbirini tekrar eden hayran listelerine dayanıyor. linkler otomatik eşleşti; yanlış eşleşme olabilir.</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
