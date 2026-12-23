@@ -428,6 +428,10 @@ body { overflow-x: hidden; }
   4% { transform: translate(720px, 150px) rotate(18deg); opacity: 0; }
   100% { transform: translate(720px, 150px) rotate(18deg); opacity: 0; }
 }
+.fs-mic { position: absolute; right: 7%; top: 8%; z-index: 4; display: grid; gap: 6px; justify-items: center; padding: 8px; border-radius: 16px; background: rgba(16,16,19,.92); border: 1px solid #2a2a30; opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .25s, transform .25s; pointer-events: none; }
+.fs-mic.on { opacity: 1; transform: none; }
+.fs-mic iframe { display: block; width: 200px; height: 200px; border-radius: 10px; }
+.fs-mic span { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--amber); }
 .fs-card { position: absolute; transform: translate(-50%, -100%); display: grid; gap: 3px; min-width: 180px; max-width: 260px;
   padding: 10px 12px; background: rgba(16,16,19,.92); border: 1px solid #2a2a30; border-radius: 10px; backdrop-filter: blur(6px);
   font-size: 13px; color: var(--muted); pointer-events: none; z-index: 3; }

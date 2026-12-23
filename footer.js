@@ -228,6 +228,28 @@ window.Footer = (() => {
     });
   }
 
+  // mic check kesiti: resmî bir videonun o saniyesi, görünür küçük bir youtube kartında çalar.
+  // id boşken tarayıcının konuşma sesi kullanılır.
+  const MIC = { id: "", start: 0, dur: 2.6 };
+  let micPlayer = null;
+  function playMicClip(box) {
+    if (!MIC.id || !window.YT?.Player) return false;
+    let card = box.querySelector(".fs-mic");
+    if (!card) {
+      card = document.createElement("div");
+      card.className = "fs-mic";
+      card.innerHTML = `<div id="fsMicPlayer"></div><span>dj mic check</span>`;
+      box.appendChild(card);
+    }
+    card.classList.add("on");
+    const go = () => { micPlayer.seekTo(MIC.start, true); micPlayer.setVolume(100); micPlayer.playVideo();
+      setTimeout(() => { micPlayer.pauseVideo(); card.classList.remove("on"); }, MIC.dur * 1000); };
+    if (micPlayer) go();
+    else micPlayer = new YT.Player("fsMicPlayer", { host: "https://www.youtube-nocookie.com", width: 200, height: 200, videoId: MIC.id,
+      playerVars: { start: Math.floor(MIC.start), controls: 0, playsinline: 1, rel: 0 }, events: { onReady: go } });
+    return true;
+  }
+
   // ay-plak: tut ve çevir. scratch sesi sentezlenir; yeterince çevrilince "dj mic check".
   function scratchMoon(box) {
     const moonG = box.querySelector(".fs-moon"), rec = moonG.querySelector(".fs-record"), hint = moonG.querySelector(".fs-mc");
@@ -260,6 +282,7 @@ window.Footer = (() => {
       hint.textContent = "dj mic check";
       moonG.classList.add("mc");
       setTimeout(() => { moonG.classList.remove("mc"); hint.textContent = "basılı tut, çevir"; }, 2400);
+      if (playMicClip(box)) return;
       const clip = new Audio("assets/mic-check.mp3");
       clip.play().catch(() => {
         if (!("speechSynthesis" in window)) return;
