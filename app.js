@@ -13,6 +13,19 @@ const ytSearch = (q) => "https://www.youtube.com/results?search_query=" + encode
 const ytm = (id) => "https://music.youtube.com/watch?v=" + id;
 const yt = (id) => "https://www.youtube.com/watch?v=" + id;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return "kaynak"; } };
+const typeLabel = (t) => ({ "film dialogue": "film dublajı", "film müziği": "film müziği", "oyun müziği": "oyun müziği" }[t] || t || "");
+const alsoOnText = (s) => (s || "").split(";").map((x) => x.trim()).filter(Boolean).join(" · ");
+const recordById = (id) => DATA.find((r) => r.id === id) || null;
+function recordFromHash() {
+  const h = location.hash.slice(1);
+  return /^\d+$/.test(h) ? recordById(+h) : null;
+}
+function recordUrl(r) {
+  return location.href.split("#")[0] + "#" + r.id;
+}
+function shareText(r) {
+  return `${r.track} ← ${r.artist} – ${r.title}`;
+}
 
 $("#issueLink").href = REPO + "/issues/new";
 document.querySelectorAll(".repo-link").forEach((l) => (l.href = REPO));
@@ -295,14 +308,14 @@ function loadRecord(r, { scroll = true } = {}) {
 
   const A = decks.a, B = decks.b;
   A.title.textContent = r.track;
-  A.sub.textContent = `${r.album}${r.year ? " · " + r.year : ""}`;
+  A.sub.textContent = [r.album, r.year, r.performer].filter(Boolean).join(" · ");
   setLabel(A, r.album + r.track, ...palette(r.album));
   A.ext.innerHTML = linkSet(r.sagopaYt, qA,
     (r.instYt ? `<a href="${yt(r.instYt)}" target="_blank" rel="noopener">enstrümantal</a>` : "") +
     (r.official ? `<span class="official">resmî kanal</span>` : ""));
 
   B.title.textContent = r.title;
-  B.sub.textContent = r.artist + (r.origYear ? " · " + r.origYear : "");
+  B.sub.textContent = [r.artist, r.origYear, typeLabel(r.type)].filter(Boolean).join(" · ");
   setLabel(B, r.artist + r.title, ...palette(r.artist));
   B.ext.innerHTML = linkSet(r.origYt, qB);
 
@@ -313,13 +326,22 @@ function loadRecord(r, { scroll = true } = {}) {
   $("#lcdAlbum").textContent = `${r.album}${r.year ? " · " + r.year : ""}`;
   $("#lcdA").textContent = r.track;
   $("#lcdB").textContent = r.title;
-  $("#lcdBArtist").textContent = r.artist + (r.origYear ? " · " + r.origYear : "");
+  $("#lcdBArtist").textContent = [r.artist, r.origYear, typeLabel(r.type)].filter(Boolean).join(" · ");
+  const meta = [r.performer, r.alsoOn ? "ayrıca: " + alsoOnText(r.alsoOn) : "", typeLabel(r.type)].filter(Boolean);
+  $("#lcdMetaRow").hidden = !meta.length;
+  $("#lcdMeta").textContent = meta.join(" · ");
 
   const issue = `${REPO}/issues/new?template=duzeltme.yml&title=${encodeURIComponent("[düzeltme] " + r.track)}&record=${encodeURIComponent(`#${r.id} · ${r.track} ← ${r.artist} – ${r.title}`)}`;
   $("#sources").innerHTML =
     `<span class="lbl">kaynaklar</span>` +
     r.sources.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}${r.sources.filter((v) => host(v) === host(u)).length > 1 ? ` ${r.sources.slice(0, i + 1).filter((v) => host(v) === host(u)).length}` : ""}</a>`).join("") +
     `<a href="${esc(issue)}" target="_blank" rel="noopener">yanlış mı? bildir</a>`;
+
+  const url = recordUrl(r);
+  $("#shareRow").hidden = false;
+  $("#copyLink").dataset.id = r.id;
+  $("#shareX").href = "https://x.com/intent/tweet?text=" + encodeURIComponent(shareText(r)) + "&url=" + encodeURIComponent(url);
+  $("#shareStatus").textContent = "";
 
   document.querySelectorAll(".trow").forEach((el) => el.classList.toggle("active", +el.dataset.id === r.id));
   history.replaceState(null, "", "#" + r.id);
@@ -328,7 +350,7 @@ function loadRecord(r, { scroll = true } = {}) {
 
 /* ---------- kasa ---------- */
 
-const q = $("#q"), onlyVerified = $("#onlyVerified"), withProducer = $("#withProducer");
+const q = $("#q"), onlyVerified = $("#onlyVerified"), withProducer = $("#withProducer"), typeFilter = $("#typeFilter");
 
 // harita/tür seçimi
 window.FACET = {};
@@ -360,8 +382,14 @@ function chipsHtml() {
 document.addEventListener("click", (e) => {
   const c = e.target.closest("[data-clear]");
   if (c) return clearFacet(c.dataset.clear);
+  const copy = e.target.closest("[data-copy]");
+  if (copy) {
+    e.preventDefault();
+    e.stopPropagation();
+    return copyRecordLink(+copy.dataset.copy, copy);
+  }
   const h = e.target.closest(".hit-row");
-  if (h) return loadRecord(DATA[h.dataset.id]);
+  if (h) return loadRecord(recordById(+h.dataset.id));
   const b = e.target.closest(".bar, .gchip");
   if (!b) return;
   if (b.dataset.country) setFacet({ country: b.dataset.country });
@@ -376,12 +404,13 @@ function visible(useFacet = true) {
     (!useFacet || !F.genre || (r.genres || []).includes(F.genre)) &&
     (!onlyVerified.checked || r.verified) &&
     (withProducer.checked || !r.producer) &&
-    (!s || fold(`${r.track} ${r.artist} ${r.title} ${r.album}`).includes(s)));
+    (!typeFilter.value || r.type === typeFilter.value) &&
+    (!s || fold(`${r.track} ${r.performer || ""} ${r.artist} ${r.title} ${r.album} ${r.alsoOn || ""} ${r.origYear || ""} ${typeLabel(r.type)}`).includes(s)));
 }
 
 // Wikipedia diskografisinde olup henüz sample'ı bilinmeyen albümler (data/albums.json)
 let EXTRA_ALBUMS = [];
-const filtering = () => q.value.trim() || onlyVerified.checked || Object.keys(window.FACET || {}).length;
+const filtering = () => q.value.trim() || onlyVerified.checked || typeFilter.value || Object.keys(window.FACET || {}).length;
 
 function albumsOf(rows) {
   const m = new Map();
@@ -427,11 +456,14 @@ function render() {
     : album
     ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span><button type="button" class="suggest-link" data-suggest="${esc(album.name)}">eksik sample mı var?</button></div>` +
       album.rows.map((r) => `
-        <button type="button" class="trow ${current?.id === r.id ? "active" : ""}" data-id="${r.id}">
-          <span class="r-track">${esc(r.track)}</span>
-          <span class="r-orig">${esc(r.artist)} – ${esc(r.title)}</span>
-          <span class="tag ${r.verified ? "ok" : ""}">${r.verified ? "doğrulandı" : "iddia"}</span>
-        </button>`).join("")
+        <div class="trow ${current?.id === r.id ? "active" : ""}" role="button" tabindex="0" data-id="${r.id}">
+          <span class="r-track">${esc(r.track)}${r.performer ? `<span class="r-perf">${esc(r.performer)}</span>` : ""}</span>
+          <span class="r-orig">${esc(r.artist)} – ${esc(r.title)}${r.origYear || r.type ? `<span class="r-meta">${[r.origYear, typeLabel(r.type)].filter(Boolean).join(" · ")}</span>` : ""}</span>
+          <span class="r-side">
+            <span class="tag ${r.verified ? "ok" : ""}">${r.verified ? "doğrulandı" : "iddia"}</span>
+            <button type="button" class="row-copy" data-copy="${r.id}" aria-label="linki kopyala">link</button>
+          </span>
+        </div>`).join("")
     : `<p class="empty">bu aramayla eşleşen sample yok.</p>`;
 }
 
@@ -442,13 +474,46 @@ $("#sleeves").addEventListener("click", (e) => {
   render();
 });
 $("#tracks").addEventListener("click", (e) => {
+  if (e.target.closest("[data-copy]")) return;
   const b = e.target.closest(".trow");
-  if (b) loadRecord(DATA[b.dataset.id]);
+  if (b) loadRecord(recordById(+b.dataset.id));
+});
+$("#tracks").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const b = e.target.closest(".trow");
+  if (!b || e.target.closest("[data-copy]")) return;
+  e.preventDefault();
+  loadRecord(recordById(+b.dataset.id));
 });
 let deb;
 q.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(render, 120); });
 onlyVerified.addEventListener("change", render);
 withProducer.addEventListener("change", render);
+typeFilter.addEventListener("change", render);
+
+async function copyRecordLink(id, btn) {
+  const r = recordById(id);
+  if (!r) return;
+  const url = recordUrl(r);
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  const status = $("#shareStatus");
+  if (status && current?.id === id) status.textContent = "kopyalandı";
+  if (btn) {
+    const prev = btn.textContent;
+    btn.textContent = "kopyalandı";
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  }
+}
+$("#copyLink").addEventListener("click", () => copyRecordLink(+$("#copyLink").dataset.id, $("#copyLink")));
 
 Promise.all([
   fetch("data/samples.json").then((r) => r.json()),
@@ -457,7 +522,7 @@ Promise.all([
   .then(([d, extra]) => {
     DATA = d;
     EXTRA_ALBUMS = extra.filter((x) => !d.some((r) => r.album === x.name));
-    const fromHash = DATA[+location.hash.slice(1)];
+    const fromHash = recordFromHash();
     if (fromHash) { openAlbum = fromHash.album; if (fromHash.producer) withProducer.checked = true; }
     render();
     window.Atlas?.init();
@@ -465,6 +530,15 @@ Promise.all([
     if (fromHash) loadRecord(fromHash, { scroll: false });
   })
   .catch(() => { $("#tracks").innerHTML = `<p class="empty">veri yüklenemedi.</p>`; });
+
+window.addEventListener("hashchange", () => {
+  const r = recordFromHash();
+  if (!r) return;
+  openAlbum = r.album;
+  if (r.producer) withProducer.checked = true;
+  render();
+  loadRecord(r);
+});
 
 // ---------- sample öner ----------
 // FORM_ENDPOINT boşsa öneri, doldurulmuş bir GitHub issue olarak açılır.

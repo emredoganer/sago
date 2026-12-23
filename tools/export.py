@@ -16,6 +16,8 @@ for i,x in enumerate(d):
         origYear=x.get('original_year'), type=x.get('type') if x.get('type')!='unspecified' else None,
         verified=x['confidence']=='verified',
         producer='producer' in notes.lower(),
+        performer=(re.search(r'Performer:\s*([^|]*)', notes).group(1).strip() or None) if re.search(r'Performer:\s*([^|]*)', notes) else None,
+        alsoOn=(re.search(r'Also on:\s*([^|]*)', notes).group(1).strip() or None) if re.search(r'Also on:\s*([^|]*)', notes) else None,
         ytOriginal=yid(x.get('original_url')), originalUrl=x.get('original_url'),
         video=x.get('source_video'), sources=src))
 json.dump(out,open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':'))
