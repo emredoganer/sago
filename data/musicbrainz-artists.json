@@ -3170,5 +3170,133 @@
  },
  "Farah Yousef": {
   "query": "Farah Yousef"
+ },
+ "Amélie (Film": {
+  "query": "Amélie (Film"
+ },
+ "Elektra Records": {
+  "query": "Elektra Records"
+ },
+ "Holland's Opus": {
+  "query": "Holland's Opus"
+ },
+ "Osiris": {
+  "query": "Osiris",
+  "mbid": "d096fb46-bbb5-4c89-9265-67e51f4fb8f7",
+  "name": "Osiris",
+  "country": "BH",
+  "area": "Bahrain",
+  "type": "Group",
+  "genres": [
+   "progressive rock"
+  ],
+  "tags": [
+   "progressive rock",
+   "neo-prog"
+  ]
+ },
+ "Storm Of The Century": {
+  "query": "Storm Of The Century"
+ },
+ "Frank Borell": {
+  "query": "Frank Borell",
+  "mbid": "2a042c2e-d56d-464b-8719-373ae153a3f3",
+  "name": "Frank Borell",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Person",
+  "genres": [],
+  "tags": []
+ },
+ "Joe Dolan": {
+  "query": "Joe Dolan",
+  "mbid": "df681a33-b0e7-4888-b451-cc4e5cf37d33",
+  "name": "Joe Dolan",
+  "country": "IE",
+  "area": "Ireland",
+  "type": "Person",
+  "genres": [
+   "ballad",
+   "pop"
+  ],
+  "tags": [
+   "ballad",
+   "pop"
+  ]
+ },
+ "Melendiz": {
+  "query": "Melendiz",
+  "mbid": "33675290-cf3c-47a4-b7cc-486618bf74c6",
+  "name": "Melendiz",
+  "country": "DE",
+  "area": "Germany",
+  "type": "Person",
+  "genres": [
+   "hip hop"
+  ],
+  "tags": [
+   "german",
+   "hip hop",
+   "one-hit wonder"
+  ]
+ },
+ "The Pharcyde": {
+  "query": "The Pharcyde",
+  "mbid": "d7134426-a937-43bf-bc54-f10ad8102ed9",
+  "name": "The Pharcyde",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "hip hop",
+   "alternative hip hop",
+   "west coast hip hop"
+  ],
+  "tags": [
+   "hip hop",
+   "alternative hip hop",
+   "west coast hip hop"
+  ]
+ },
+ "The Ranjahz": {
+  "query": "The Ranjahz"
+ },
+ "The Real Tuesday Weld": {
+  "query": "The Real Tuesday Weld",
+  "mbid": "df33b7ec-1293-473b-b582-29d2c2514cc6",
+  "name": "The Real Tuesday Weld",
+  "country": "GB",
+  "area": "United Kingdom",
+  "type": "Group",
+  "genres": [
+   "electronic",
+   "electronica",
+   "indie pop",
+   "pop"
+  ],
+  "tags": [
+   "electronic",
+   "electronica",
+   "indie pop",
+   "pop"
+  ]
+ },
+ "Özdemir Erdoğan": {
+  "query": "Özdemir Erdoğan",
+  "mbid": "092c62fe-6850-4c53-bf7c-9a48f150f3cf",
+  "name": "Özdemir Erdoğan",
+  "country": "TR",
+  "area": "Türkiye",
+  "type": "Person",
+  "genres": [
+   "jazz",
+   "turkish classical",
+   "turkish folk"
+  ],
+  "tags": [
+   "jazz",
+   "turkish classical",
+   "turkish folk"
+  ]
  }
 }
