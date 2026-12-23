@@ -35,26 +35,28 @@ window.Footer = (() => {
   }
 
   function moon(cx, cy, r) {
-    // önce ay: parlak krem disk. plak, içinde lekeler gibi duran piksellerden oluşur;
-    // pikseller oluk halkalarına göre yoğunlaşır ve yavaşça döner.
-    const R = rnd(29), c = 4.2, cells = [];
-    const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
-    for (let gy = -r; gy < r; gy += c) for (let gx = -r; gx < r; gx += c) {
-      const d = Math.hypot(gx + c / 2, gy + c / 2);
-      if (d > r * 0.9 || d < r * 0.1) continue;
-      const i = Math.round(gx / c), j = Math.round(gy / c);
-      const blob = (hash(i >> 1, j >> 1) * 0.6 + hash(i, j) * 0.4);
-      const groove = Math.sin(d * 0.62) * 0.5 + 0.5;
-      const edge = 1 - Math.max(0, (d - r * 0.7) / (r * 0.16));
-      if (blob * 0.6 + groove * 0.4 > 0.47 + (1 - edge) * 0.3) cells.push(`<rect x="${f1(cx + gx)}" y="${f1(cy + gy)}" width="${c}" height="${c}" opacity="${(0.55 + R() * 0.35).toFixed(2)}"/>`);
+    // önce ay: parlak krem disk. içinde çok soluk bir plak: oluklar, parça araları, etiket, göbek.
+    let g = "";
+    const gaps = [0.52, 0.63, 0.75, 0.86];
+    for (let k = r * 0.4; k < r * 0.93; k += 1.6) {
+      if (gaps.some((x) => Math.abs(k / r - x) < 0.012)) continue;
+      g += `<circle cx="${cx}" cy="${cy}" r="${f1(k)}" stroke-opacity="${(0.35 + (Math.sin(k * 2.3) * 0.5 + 0.5) * 0.45).toFixed(2)}"/>`;
     }
     return `
   <g class="fs-moon"><title>dolunay, içinde bir plak</title>
     <circle cx="${cx}" cy="${cy}" r="${r * 2.4}" fill="url(#fs-moonhalo)"/>
     <circle cx="${cx}" cy="${cy}" r="${r * 1.18}" fill="url(#fs-moonhalo2)"/>
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fs-moondisc)"/>
-    <g class="fs-moon-spin" style="transform-origin:${cx}px ${cy}px" fill="#d8d4c8">${cells.join("")}</g>
-    <circle cx="${cx}" cy="${cy}" r="1.8" fill="#cfcabd"/>
+    <g class="fs-record" opacity=".28">
+      <g fill="none" stroke="#8d8676" stroke-width=".5">${g}</g>
+      <circle cx="${cx}" cy="${cy}" r="${f1(r * 0.93)}" fill="none" stroke="#8d8676" stroke-width="1.1"/>
+      <circle cx="${cx}" cy="${cy}" r="${f1(r * 0.36)}" fill="#a49c8a" fill-opacity=".35" stroke="#8d8676" stroke-width=".8"/>
+      <circle cx="${cx}" cy="${cy}" r="${f1(r * 0.3)}" fill="none" stroke="#8d8676" stroke-width=".5"/>
+      <g class="fs-moon-spin" style="transform-origin:${cx}px ${cy}px">
+        <path d="M${f1(cx - r * 0.2)} ${f1(cy - r * 0.08)} a${f1(r * 0.21)} ${f1(r * 0.21)} 0 0 1 ${f1(r * 0.24)} ${f1(-r * 0.12)}" fill="none" stroke="#6f6858" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <circle cx="${cx}" cy="${cy}" r="2.4" fill="#6f6858"/>
+    </g>
   </g>`;
   }
 
