@@ -132,7 +132,7 @@ window.Footer = (() => {
     const stars = pts.sort((a, b) => a.n - b.n).map((p, i) => {
       const spikes = p.n / max > 0.45
         ? `<path d="M${f1(p.x - p.s * 7)} ${f1(p.y)} H${f1(p.x + p.s * 7)} M${f1(p.x)} ${f1(p.y - p.s * 7)} V${f1(p.y + p.s * 7)}" stroke="url(#fs-spike)" stroke-width=".8"/>` : "";
-      return `<g class="fs-star${p.cc === "TR" ? " home" : ""}" data-cc="${p.cc}" tabindex="0" role="button" aria-label="${esc(trName.of(p.cc))}, ${p.n} sample" style="animation-delay:-${f1((i * 0.83) % 5)}s">
+      return `<g class="fs-star${p.cc === "TR" ? " home" : ""}" data-cc="${p.cc}" tabindex="0" role="button" aria-label="${esc((window.regionName ? window.regionName(p.cc) : trName.of(p.cc)))}, ${p.n} sample" style="animation-delay:-${f1((i * 0.83) % 5)}s">
         <circle class="hit" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.s + 12)}" fill="transparent"/>
         <circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.s * 5)}" fill="url(#fs-starglow)"/>
         ${spikes}
@@ -243,7 +243,7 @@ window.Footer = (() => {
     const show = (g) => {
       const p = byCc[g.dataset.cc];
       const top = [...p.artists].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a]) => esc(a)).join(" · ");
-      card.innerHTML = `<b>${flag(p.cc)} ${esc(trName.of(p.cc).toLocaleLowerCase("tr"))}</b><span>${p.n} sample${p.cont ? ` · ${p.cont}` : ""}</span><em>${top}</em><small>tıkla: kasada göster</small>`;
+      card.innerHTML = `<b>${flag(p.cc)} ${esc((window.regionName ? window.regionName(p.cc) : trName.of(p.cc)).toLocaleLowerCase("tr"))}</b><span>${p.n} sample${p.cont ? ` · ${p.cont}` : ""}</span><em>${top}</em><small>tıkla: kasada göster</small>`;
       card.classList.add("on");
       const br = box.getBoundingClientRect(), sr = g.querySelector(".core").getBoundingClientRect();
       const x = sr.left - br.left + sr.width / 2, y = sr.top - br.top;

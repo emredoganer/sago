@@ -382,7 +382,7 @@ function clearFacet(k) {
 const flagOf = (cc) => String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 function chipsHtml() {
   const F = window.FACET, out = [];
-  if (F.country) out.push(`<span class="chip">${flagOf(F.country)} ${esc(trRegion.of(F.country).toLocaleLowerCase("tr"))}<button type="button" data-clear="country" aria-label="ülke filtresini kaldır">×</button></span>`);
+  if (F.country) out.push(`<span class="chip">${flagOf(F.country)} ${esc((window.regionName ? window.regionName(F.country) : trRegion.of(F.country)).toLocaleLowerCase("tr"))}<button type="button" data-clear="country" aria-label="ülke filtresini kaldır">×</button></span>`);
   if (F.genre) out.push(`<span class="chip">${esc(F.genre)}<button type="button" data-clear="genre" aria-label="tür filtresini kaldır">×</button></span>`);
   if (out.length > 1) out.push(`<button type="button" class="chip-clear" data-clear="all">hepsini temizle</button>`);
   return out.join("");
@@ -396,6 +396,9 @@ document.addEventListener("click", (e) => {
     e.stopPropagation();
     return copyRecordLink(+copy.dataset.copy, copy);
   }
+  // dar ekranda gizli kalan ülke/sample satırlarını aç
+  const more = e.target.closest("[data-more]");
+  if (more) { more.parentElement.classList.add("open"); more.remove(); return; }
   const h = e.target.closest(".hit-row");
   if (h) return loadRecord(recordById(+h.dataset.id));
   const b = e.target.closest(".bar, .gchip");

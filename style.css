@@ -291,6 +291,12 @@ body { overflow-x: hidden; }
 .h-orig { color: var(--muted); font-size: 12px; line-height: 1.4; }
 .atlas-side .muted, .genre-row .muted { color: var(--muted); font-size: 13px; padding: 6px; }
 .atlas-src { margin-top: 10px; color: var(--dim); font-size: 12px; }
+.more-toggle, .map-pick { display: none; }
+.nm-short { display: none; }
+.map-pick { margin: 0; min-height: 20px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.map-pick b { color: var(--ink); font-weight: 500; }
+.map-pick span { font-family: var(--mono); font-size: 12px; color: var(--amber); }
+@media (max-width: 700px) { .nm-full.has-short { display: none; } .nm-short { display: inline; } }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 11px; border-radius: 999px; background: rgba(255,181,71,.1); border: 1px solid rgba(255,181,71,.45); color: var(--amber); font-size: 13px; }
 .chip button { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 0; background: transparent; color: var(--amber); font-size: 15px; line-height: 1; cursor: pointer; }
@@ -612,12 +618,25 @@ button:active, .sleeve:active, .gchip:active, .chip button:active { transform: s
   .ext a, .mixer-links a, .share-btn, .row-copy { display: inline-flex; align-items: center; min-height: 32px; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
   #xfader { height: 28px; background: linear-gradient(#050506, #050506) center / 100% 6px no-repeat; box-shadow: none; }
 
-  /* türler tek satırda yana kayar */
+  /* türler alt alta sarılır: hepsi görünür, kaydırma gerekmez */
   .genre-row { display: grid; gap: 8px; }
-  .gchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; scroll-snap-type: x proximity; mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .gchips::-webkit-scrollbar { display: none; }
-  .gchip { flex: none; scroll-snap-align: start; }
-  .atlas-side { max-height: 320px; }
+  .gchip { padding: 6px 11px; }
+
+  /* ülkeler: iç kaydırma yok; sayılı etiketler, rengin koyuluğu sample sayısını gösterir.
+     ilk 12'si görünür, gerisi "tüm ülkeler" ile açılır */
+  .atlas-side { max-height: none; padding: 14px 12px 12px; }
+  .atlas-side .bars { overflow: visible; }
+  .bars:has(.bar) { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bar { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px;
+         background: rgba(255,181,71, calc(.03 + .2 * var(--p, 0))); }
+  .bar .bar-track { display: none; }
+  .bar-n { color: var(--amber); opacity: .85; }
+  .bars:not(.open) > .more { display: none; }
+  .more-toggle { display: block; flex-basis: 100%; text-align: left; margin: 6px 2px 0; padding: 6px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px;
+                 text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; cursor: pointer; }
+
+  /* haritada dokunulan ülke: ipucu kutusu yerine haritanın altında sabit satır */
+  .map-pick { display: block; }
 
   /* kasa: daha küçük kılıflar, sarılan başlık */
   .sleeves { grid-auto-columns: 42%; }

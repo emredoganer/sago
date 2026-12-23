@@ -13,6 +13,12 @@ const ISO_NUM = {
   TH: 764, VN: 704, ID: 360, PH: 608, MY: 458, MN: 496, KG: 417, TJ: 762, TM: 795, PS: 275,
 };
 const trName = new Intl.DisplayNames(["tr"], { type: "region" });
+// Intl adı çok uzun kalanlar
+const NAME_FIX = { HK: "Hong Kong" };
+const nameOf = (a2) => NAME_FIX[a2] || trName.of(a2);
+window.regionName = nameOf; // kasa etiketi ve footer da aynı adı kullansın
+// dar ekranda ülke etiketlerinde kısa ad
+const SHORT = { US: "ABD", AE: "BAE", BA: "Bosna-Hersek", CD: "Kongo DC" };
 
 // Atlasta Fransız Guyanası Fransa'nın parçası olarak geliyor; üstüne gelince "Fransa" yazmasın diye ayrı,
 // verisiz bir ülke olarak ayrılır (yıldız konumu da Avrupa'da kalır).
@@ -89,7 +95,9 @@ window.Atlas = (() => {
   function showTip(e, f) {
     const a2 = numToA2(f.id);
     const n = f.__n || 0;
-    const name = a2 ? trName.of(a2) : f.properties.name;
+    // dokunmatikte ipucu kutusu parmağın altında kalıp takılıyor; bilgi haritanın altındaki satırda
+    if (e.pointerType === "touch") return;
+    const name = a2 ? nameOf(a2) : f.properties.name;
     tip.innerHTML = `<b>${name}</b>${n ? `<span>${n} sample</span><em>${(f.__artists || []).slice(0, 3).join(", ")}</em>` : `<span>sample yok</span>`}`;
     const r = document.getElementById("map").getBoundingClientRect();
     tip.style.left = `${e.clientX - r.left + 14}px`;
@@ -160,25 +168,39 @@ window.Atlas = (() => {
     // içerik yalnız seçim değişince canlanır (yazarken süzmede değil)
     const side = document.getElementById("countryBars");
     const key = JSON.stringify(F);
-    if (key !== lastKey) { side.classList.remove("swap"); void side.offsetWidth; side.classList.add("swap"); lastKey = key; }
+    if (key !== lastKey) { side.classList.remove("swap", "open"); void side.offsetWidth; side.classList.add("swap"); lastKey = key; }
+    // dar ekranda ilk 12 öğe görünür, gerisi düğmeyle açılır
+    const SHOW = 12;
+    const more = (i) => (i >= SHOW ? " more" : "");
+    const toggle = (n, label) => n > SHOW ? `<button type="button" class="more-toggle" data-more>${label} (${n})</button>` : "";
+
+    // haritanın altındaki satır (dar ekran): seçili ülke ya da yönerge
+    const pick = document.getElementById("mapPick");
+    if (pick) {
+      const n = F.country ? c.get(F.country) || 0 : 0;
+      const who = F.country && artistsBy.get(F.country) ? [...artistsBy.get(F.country)].slice(0, 3).join(", ") : "";
+      pick.innerHTML = F.country
+        ? `<b>${flagOf(F.country)} ${escH(nameOf(F.country))}</b> · <span>${n} sample</span>${who ? ` · ${escH(who)}` : ""}`
+        : "haritada bir ülkeye dokun ya da aşağıdan seç";
+    }
     if (F.country || F.genre) {
       document.getElementById("sideTitle").textContent = "eşleşen sample'lar";
       document.getElementById("sideCount").textContent = hits.length;
-      side.innerHTML = hits.length ? hits.slice(0, 80).map((r) => `
-        <button type="button" class="hit-row" data-id="${r.id}" title="pikaplara yükle">
+      side.innerHTML = hits.length ? hits.slice(0, 80).map((r, i) => `
+        <button type="button" class="hit-row${more(i)}" data-id="${r.id}" title="pikaplara yükle">
           <span class="h-track">${escH(r.track)}</span>
           <span class="h-orig">${r.country ? flagOf(r.country) + " " : ""}${escH(r.artist)} – ${escH(r.title)}</span>
-        </button>`).join("") : `<p class="muted">bu seçimde sample yok.</p>`;
+        </button>`).join("") + toggle(Math.min(80, hits.length), "tüm sample'lar") : `<p class="muted">bu seçimde sample yok.</p>`;
     } else {
       document.getElementById("sideTitle").textContent = "ülkeler";
       document.getElementById("sideCount").textContent = c.size || "";
-      const bar = (k, n, mx) => `
-        <button type="button" class="bar" data-country="${k}">
-          <span class="bar-name">${flagOf(k)} ${trName.of(k)}</span><span class="bar-n">${n}</span>
+      const bar = (k, n, mx, i) => `
+        <button type="button" class="bar${more(i)}" data-country="${k}" style="--p:${(n / mx).toFixed(3)}">
+          <span class="bar-name">${flagOf(k)} <span class="nm-full${SHORT[k] ? " has-short" : ""}">${nameOf(k)}</span>${SHORT[k] ? `<span class="nm-short">${SHORT[k]}</span>` : ""}</span><span class="bar-n">${n}</span>
           <span class="bar-track"><span class="bar-fill" style="width:${((n / mx) * 100).toFixed(1)}%"></span></span>
         </button>`;
       const cs = [...c.entries()].sort((a, b) => b[1] - a[1]);
-      side.innerHTML = cs.length ? cs.map(([k, n]) => bar(k, n, cs[0][1])).join("") : `<p class="muted">ülke bilgisi henüz yok</p>`;
+      side.innerHTML = cs.length ? cs.map(([k, n], i) => bar(k, n, cs[0][1], i)).join("") + toggle(cs.length, "tüm ülkeler") : `<p class="muted">ülke bilgisi henüz yok</p>`;
     }
   }
 
