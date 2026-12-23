@@ -256,6 +256,8 @@ body { overflow-x: hidden; }
 .map .country.has { cursor: pointer; }
 .map .country.has:hover { stroke: var(--ink); stroke-width: 1; }
 .map .country.sel { stroke: var(--ink); stroke-width: 1.4; }
+.map .marker { cursor: pointer; stroke: #0f0f11; stroke-width: .6; }
+.map .marker.sel { stroke: var(--ink); stroke-width: 1.2; }
 .map .home { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; pointer-events: none; }
 .map-tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity .15s; background: rgba(16,16,19,.94); border: 1px solid #2a2a30; border-radius: 10px; padding: 8px 10px; font-size: 12px; display: grid; gap: 2px; max-width: 240px; z-index: 2; }
 .map-tip.on { opacity: 1; }
