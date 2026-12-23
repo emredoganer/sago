@@ -395,7 +395,7 @@ body { overflow-x: hidden; }
 .fs-star.home .ring { opacity: .45; stroke: #ffb547; stroke-dasharray: none; }
 .fs-lines line { stroke: #c9d3f2; stroke-opacity: .26; stroke-width: .8; }
 .fs-cnames text { font-family: var(--mono); font-size: 9px; letter-spacing: .42em; fill: #c9d3f2; fill-opacity: .22; text-transform: uppercase; }
-.fs-moon-spin { animation: fs-spin 18s linear infinite; }
+.fs-moon-spin { animation: fs-spin 60s linear infinite; }
 .fs-moon-sheen { animation: fs-sheen 9s ease-in-out infinite alternate; }
 @keyframes fs-spin { to { transform: rotate(360deg); } }
 @keyframes fs-sheen { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }

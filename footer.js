@@ -35,30 +35,26 @@ window.Footer = (() => {
   }
 
   function moon(cx, cy, r) {
-    let grooves = "";
-    for (let k = r * 0.4; k < r - 1.5; k += 1.7) {
-      const o = 0.05 + (Math.sin(k * 1.9) * 0.5 + 0.5) * 0.07;
-      grooves += `<circle cx="${cx}" cy="${cy}" r="${f1(k)}" fill="none" stroke="#e8e3d6" stroke-opacity="${o.toFixed(3)}" stroke-width=".55"/>`;
+    // önce ay: parlak krem disk. plak, içinde lekeler gibi duran piksellerden oluşur;
+    // pikseller oluk halkalarına göre yoğunlaşır ve yavaşça döner.
+    const R = rnd(29), c = 4.2, cells = [];
+    const hash = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
+    for (let gy = -r; gy < r; gy += c) for (let gx = -r; gx < r; gx += c) {
+      const d = Math.hypot(gx + c / 2, gy + c / 2);
+      if (d > r * 0.9 || d < r * 0.1) continue;
+      const i = Math.round(gx / c), j = Math.round(gy / c);
+      const blob = (hash(i >> 1, j >> 1) * 0.6 + hash(i, j) * 0.4);
+      const groove = Math.sin(d * 0.62) * 0.5 + 0.5;
+      const edge = 1 - Math.max(0, (d - r * 0.7) / (r * 0.16));
+      if (blob * 0.6 + groove * 0.4 > 0.47 + (1 - edge) * 0.3) cells.push(`<rect x="${f1(cx + gx)}" y="${f1(cy + gy)}" width="${c}" height="${c}" opacity="${(0.55 + R() * 0.35).toFixed(2)}"/>`);
     }
     return `
-  <g class="fs-moon"><title>gece yarısı plağı</title>
-    <circle cx="${cx}" cy="${cy}" r="${r * 2.2}" fill="url(#fs-moonhalo)"/>
-    <circle cx="${cx}" cy="${cy}" r="${r * 1.35}" fill="url(#fs-moonhalo2)"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fs-vinyl)"/>
-    ${grooves}
-    <g class="fs-moon-sheen" style="transform-origin:${cx}px ${cy}px">
-      <path d="M${cx} ${cy} L${f1(cx + r * Math.cos(-1.2))} ${f1(cy + r * Math.sin(-1.2))} A${r} ${r} 0 0 1 ${f1(cx + r * Math.cos(-0.55))} ${f1(cy + r * Math.sin(-0.55))} Z" fill="url(#fs-sheen)"/>
-      <path d="M${cx} ${cy} L${f1(cx + r * Math.cos(1.94))} ${f1(cy + r * Math.sin(1.94))} A${r} ${r} 0 0 1 ${f1(cx + r * Math.cos(2.59))} ${f1(cy + r * Math.sin(2.59))} Z" fill="url(#fs-sheen)" opacity=".55"/>
-    </g>
-    <g class="fs-moon-spin" style="transform-origin:${cx}px ${cy}px">
-      <circle cx="${cx}" cy="${cy}" r="${r * 0.36}" fill="#f1e6cc"/>
-      <circle cx="${cx}" cy="${cy}" r="${r * 0.36}" fill="none" stroke="#b9925a" stroke-opacity=".5" stroke-width="1"/>
-      <circle cx="${cx}" cy="${cy}" r="${r * 0.27}" fill="none" stroke="#b9925a" stroke-opacity=".25" stroke-width=".6"/>
-      <path d="M${cx + r * 0.1} ${cy - r * 0.2} a${r * 0.22} ${r * 0.22} 0 0 1 ${r * 0.12} ${r * 0.14}" fill="none" stroke="#9c7440" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
-      <circle cx="${cx}" cy="${cy}" r="${r * 0.36}" fill="url(#fs-labelshade)"/>
-    </g>
-    <circle cx="${cx}" cy="${cy}" r="3" fill="#0b0b0c"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f4ecda" stroke-opacity=".55" stroke-width="1.2"/>
+  <g class="fs-moon"><title>dolunay, içinde bir plak</title>
+    <circle cx="${cx}" cy="${cy}" r="${r * 2.4}" fill="url(#fs-moonhalo)"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 1.18}" fill="url(#fs-moonhalo2)"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fs-moondisc)"/>
+    <g class="fs-moon-spin" style="transform-origin:${cx}px ${cy}px" fill="#d8d4c8">${cells.join("")}</g>
+    <circle cx="${cx}" cy="${cy}" r="1.8" fill="#cfcabd"/>
   </g>`;
   }
 
@@ -171,8 +167,9 @@ window.Footer = (() => {
     </linearGradient>
     <linearGradient id="fs-topfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
     <mask id="fs-mwmask"><rect width="${W}" height="440" fill="url(#fs-band)"/><rect width="${W}" height="190" fill="url(#fs-topfade)"/></mask>
-    <radialGradient id="fs-moonhalo"><stop offset="0" stop-color="#f6ead0" stop-opacity=".22"/><stop offset=".4" stop-color="#f6ead0" stop-opacity=".07"/><stop offset="1" stop-color="#f6ead0" stop-opacity="0"/></radialGradient>
-    <radialGradient id="fs-moonhalo2"><stop offset=".7" stop-color="#fff6e0" stop-opacity=".25"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fs-moonhalo"><stop offset=".3" stop-color="#f4f1e8" stop-opacity=".16"/><stop offset=".6" stop-color="#f4f1e8" stop-opacity=".05"/><stop offset="1" stop-color="#f4f1e8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fs-moondisc" cx=".46" cy=".44" r=".6"><stop offset="0" stop-color="#f7f5ef"/><stop offset=".85" stop-color="#efece3"/><stop offset="1" stop-color="#e4e0d4"/></radialGradient>
+    <radialGradient id="fs-moonhalo2"><stop offset=".82" stop-color="#fbf8ef" stop-opacity=".35"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
     <radialGradient id="fs-vinyl" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#3a3a40"/><stop offset=".6" stop-color="#1d1d22"/><stop offset="1" stop-color="#111114"/></radialGradient>
     <radialGradient id="fs-sheen" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></radialGradient>
     <radialGradient id="fs-labelshade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#6b4a1f" stop-opacity=".35"/></radialGradient>
@@ -189,8 +186,8 @@ window.Footer = (() => {
   <g mask="url(#fs-mwmask)" opacity=".24"><rect width="${W}" height="440" filter="url(#fs-mwf)"/></g>
   <g class="fs-field">${starfield()}</g>
   <line class="fs-meteor" x1="0" y1="0" x2="120" y2="0" stroke="url(#fs-meteor)" stroke-width="1.3" stroke-linecap="round"/>
-  ${moon(1236, 176, 74)}
   ${skySvg}
+  ${moon(1236, 176, 74)}
 
   <path d="M0 418 C160 396 300 404 460 414 S760 398 920 404 S1220 392 1400 402 L1400 ${H} L0 ${H} Z" fill="#15151b"/>
   <rect y="380" width="${W}" height="60" fill="url(#fs-mist)"/>
