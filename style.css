@@ -67,6 +67,8 @@ button { font: inherit; color: inherit; }
   user-select: none;
 }
 body { overflow-x: hidden; }
+/* imza dar ekranda yandan taşıyor; taşma sayfayı genişletip mobilde kaydırmayı bozmasın */
+.intro { overflow-x: clip; }
 @media (max-width: 860px) {
   .signature { font-size: clamp(90px, 28vw, 180px); transform: translate(-50%, -70%) rotate(-7deg); }
 }
@@ -623,4 +625,9 @@ button:active, .sleeve:active, .gchip:active, .chip button:active { transform: s
   /* footer: linkler dokunmaya uygun */
   .foot-cols a { display: block; padding: 5px 0; }
   .suggest form { padding: 18px; }
+}
+
+/* dokunmatik ekranda plak ve ay dikey kaydırmayı yutmasın: dikey sürükleme sayfayı kaydırır, yatay sürükleme scratch yapar */
+@media (pointer: coarse) {
+  .deck-svg .platter-hit, .wordmark .fs-moon-hit { touch-action: pan-y; }
 }
