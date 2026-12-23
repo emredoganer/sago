@@ -394,7 +394,8 @@ function albumsOf(rows) {
 function render() {
   const rows = visible();
   window.Atlas?.update(visible(false), rows);
-  $("#atlasChips").innerHTML = $("#crateChips").innerHTML = chipsHtml();
+  const ch = chipsHtml();
+  if (ch !== $("#atlasChips").innerHTML) $("#atlasChips").innerHTML = $("#crateChips").innerHTML = ch;
   const albums = albumsOf(rows);
   const base = DATA.filter((r) => withProducer.checked || !r.producer);
   $("#stats").textContent = `${base.length} sample · ${base.filter((r) => r.verified).length} doğrulanmış`;

@@ -201,7 +201,7 @@ window.Footer = (() => {
   ${figure(178, 552)}
   <rect width="${W}" height="${H}" fill="url(#fs-fade)" pointer-events="none"/>
 </svg>
-<div class="fs-card" hidden></div>`;
+<div class="fs-card" aria-hidden="true"></div>`;
 
     // yıldız kartı
     const card = box.querySelector(".fs-card");
@@ -210,7 +210,7 @@ window.Footer = (() => {
       const p = byCc[g.dataset.cc];
       const top = [...p.artists].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a]) => esc(a)).join(" · ");
       card.innerHTML = `<b>${flag(p.cc)} ${esc(trName.of(p.cc).toLocaleLowerCase("tr"))}</b><span>${p.n} sample${p.cont ? ` · ${p.cont}` : ""}</span><em>${top}</em><small>tıkla: kasada göster</small>`;
-      card.hidden = false;
+      card.classList.add("on");
       const br = box.getBoundingClientRect(), sr = g.querySelector(".core").getBoundingClientRect();
       const x = sr.left - br.left + sr.width / 2, y = sr.top - br.top;
       card.style.left = Math.min(Math.max(x, 130), br.width - 130) + "px";
@@ -220,8 +220,8 @@ window.Footer = (() => {
     box.querySelectorAll(".fs-star").forEach((g) => {
       g.addEventListener("mouseenter", () => show(g));
       g.addEventListener("focus", () => show(g));
-      g.addEventListener("mouseleave", () => (card.hidden = true));
-      g.addEventListener("blur", () => (card.hidden = true));
+      g.addEventListener("mouseleave", () => card.classList.remove("on"));
+      g.addEventListener("blur", () => card.classList.remove("on"));
       const go = () => window.setFacet?.({ country: g.dataset.cc });
       g.addEventListener("click", go);
       g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));

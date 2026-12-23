@@ -14,7 +14,7 @@ const ISO_NUM = {
 const trName = new Intl.DisplayNames(["tr"], { type: "region" });
 
 window.Atlas = (() => {
-  let svg, path, features, tip;
+  let svg, path, features, tip, lastKey = null;
 
   function counts(rows) {
     const c = new Map(), g = new Map();
@@ -107,8 +107,11 @@ window.Atlas = (() => {
       ? gs.map(([k, n]) => `<button type="button" class="gchip ${F.genre === k ? "sel" : ""}" data-genre="${escH(k)}" aria-pressed="${F.genre === k}">${escH(k)}<span>${n}</span></button>`).join("")
       : `<span class="muted">tür bilgisi henüz yok</span>`;
 
-    // yan panel: seçim yoksa ülkeler; seçim varsa eşleşen sample'lar
+    // yan panel: seçim yoksa ülkeler; seçim varsa eşleşen sample'lar.
+    // içerik yalnız seçim değişince canlanır (yazarken süzmede değil)
     const side = document.getElementById("countryBars");
+    const key = JSON.stringify(F);
+    if (key !== lastKey) { side.classList.remove("swap"); void side.offsetWidth; side.classList.add("swap"); lastKey = key; }
     if (F.country || F.genre) {
       document.getElementById("sideTitle").textContent = "eşleşen sample'lar";
       document.getElementById("sideCount").textContent = hits.length;
