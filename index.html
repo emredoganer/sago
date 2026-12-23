@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sample defteri · sagopa kajmer</title>
+  <meta name="description" content="Sagopa Kajmer şarkılarında kullanılan sample'ların albüm albüm, kaynaklı, gayriresmî hayran arşivi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-head">
+    <p class="kicker">gayriresmî hayran arşivi</p>
+    <h1>sample defteri</h1>
+    <p class="sub">sagopa kajmer'in şarkılarında duyulan orijinaller, albüm albüm.</p>
+    <p class="stats" id="stats"></p>
+  </header>
+
+  <section class="controls" aria-label="arama ve filtre">
+    <input id="q" type="search" placeholder="parça, sanatçı ya da şarkı ara…" autocomplete="off">
+    <label><input type="checkbox" id="onlyVerified"> sadece doğrulanmış</label>
+    <label><input type="checkbox" id="withProducer"> prodüktörlükleri de göster</label>
+  </section>
+
+  <nav class="toc" aria-label="albümler">
+    <h2>içindekiler</h2>
+    <ol id="toc"></ol>
+  </nav>
+
+  <main id="albums"></main>
+
+  <footer class="page-foot">
+    <p>bu site sagopa kajmer ya da plak şirketleriyle bağlantılı değildir. şarkı sözü, kapak ya da ses dosyası barındırmaz; yalnızca kaynakları gösterilen sample bilgilerini derler.</p>
+    <p><strong>doğrulandı</strong>: en az iki bağımsız kaynakta geçiyor. <strong>iddia</strong>: tek bir hayran kaynağına dayanıyor, kulakla teyit edilmedi.</p>
+    <p>eksik ya da yanlış mı? <a id="issueLink" href="#" target="_blank" rel="noopener">github'da bildir</a>.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
