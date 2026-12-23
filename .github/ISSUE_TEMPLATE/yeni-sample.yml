@@ -1,0 +1,38 @@
+name: Yeni sample
+description: Arşivde olmayan bir sample öner
+title: "[sample] Parça adı ← Orijinal"
+labels: ["yeni sample"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Teşekkürler! Kaynağı olmayan öneriler eklenmiyor. Kaynak, sample'ı bulan ya da doğrulayan bir sayfadır: Ekşi Sözlük entry'si, WhoSampled, YouTube videosu, forum mesajı gibi.
+  - type: input
+    id: sagopa
+    attributes:
+      label: Sagopa parçası
+      description: Parça ve albüm
+      placeholder: "Bir Pesimistin Gözyaşları — Didaktik Kitaplar"
+    validations:
+      required: true
+  - type: input
+    id: original
+    attributes:
+      label: Orijinal parça
+      description: Sanatçı ve parça adı
+      placeholder: "Krys Mach — ..."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Kaynaklar
+      description: Her satıra bir link. İki bağımsız kaynak varsa kayıt "doğrulandı" olarak girer.
+    validations:
+      required: true
+  - type: input
+    id: timestamps
+    attributes:
+      label: Zaman damgası (isteğe bağlı)
+      description: Sample'ın iki parçada da duyulduğu yer
+      placeholder: "Sagopa 0:12 · orijinal 1:05"

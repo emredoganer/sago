@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Site hatası ya da öneri
+    url: https://github.com/emredoganer/sago/discussions
+    about: Arayüzle ilgili hata ve fikirler için tartışma açın.
+  - name: Güvenlik sorunu
+    url: https://github.com/emredoganer/sago/security/advisories/new
+    about: Güvenlik açıklarını herkese açık issue yerine buradan özel olarak bildirin.

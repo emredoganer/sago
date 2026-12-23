@@ -1,0 +1,31 @@
+name: Düzeltme
+description: Yanlış eşleşme, kırık link, yanlış ülke ya da tür
+title: "[düzeltme] "
+labels: ["düzeltme"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Ne yanlış?
+      options:
+        - Sample yanlış (bu parçada bu sample yok)
+        - YouTube videosu yanlış ya da açılmıyor
+        - Ülke ya da tür yanlış
+        - Albüm, yıl ya da parça adı yanlış
+        - Başka bir şey
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Hangi kayıt?
+      description: Sagopa parçası ve orijinal
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Doğrusu ne?
+      description: Mümkünse bir kaynak linkiyle
+    validations:
+      required: true
