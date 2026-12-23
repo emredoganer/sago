@@ -230,7 +230,7 @@ window.Footer = (() => {
 
   // mic check kesiti: resmî bir videonun o saniyesi, görünür küçük bir youtube kartında çalar.
   // id boşken tarayıcının konuşma sesi kullanılır.
-  const MIC = { id: "", start: 0, dur: 2.6 };
+  const MIC = { id: "IZSKD6DPmf4", start: 0, dur: 7 };
   let micPlayer = null;
   function playMicClip(box) {
     if (!MIC.id || !window.YT?.Player) return false;
@@ -238,7 +238,7 @@ window.Footer = (() => {
     if (!card) {
       card = document.createElement("div");
       card.className = "fs-mic";
-      card.innerHTML = `<div id="fsMicPlayer"></div><span>dj mic check</span>`;
+      card.innerHTML = `<div id="fsMicPlayer"></div><span>sagopa scratch'liyor</span>`;
       box.appendChild(card);
     }
     card.classList.add("on");
