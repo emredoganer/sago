@@ -67,17 +67,20 @@
   addEventListener("error", (e) => add(`ERROR ${e.message} ${e.filename?.split("/").pop()}:${e.lineno}`));
 
   // her karede: kaydırma sıçraması ve sayfa yüksekliği
-  let lastY = scrollY, lastH = 0, lastW = 0, quiet = 0;
-  const frame = () => {
+  let lastY = scrollY, lastH = 0, lastW = 0, quiet = 0, lastT = performance.now(), slow = 0, frames = 0, fpsT = performance.now(), fps = 0;
+  const frame = (now) => {
+    const gap = now - lastT; lastT = now; frames++;
+    if (now - fpsT > 1000) { fps = Math.round(frames * 1000 / (now - fpsT)); frames = 0; fpsT = now; }
+    if (gap > 60 && document.visibilityState === "visible") { slow++; add(`yavaş kare ${Math.round(gap)}ms sy=${Math.round(scrollY)}`); }
     const y = scrollY, de = document.documentElement, h = de.scrollHeight, w = de.scrollWidth;
     const dy = y - lastY;
-    if (Math.abs(dy) > 200) add(`JUMP ${Math.round(lastY)}→${Math.round(y)} (${dy > 0 ? "+" : ""}${Math.round(dy)}) ${touching ? "parmak ekranda" : "parmak yok"}`);
+    if (Math.abs(dy) > 200) add(`JUMP ${Math.round(lastY)}→${Math.round(y)} (${dy > 0 ? "+" : ""}${Math.round(dy)}, ${Math.round(gap)}ms) ${touching ? "parmak ekranda" : "parmak yok"}`);
     if (lastH && Math.abs(h - lastH) > 2) add(`height ${lastH}→${h}`);
     if (lastW && w !== lastW) add(`scrollWidth ${lastW}→${w} (ekran ${innerWidth})`);
     if (dy !== 0) quiet = 0;
     else if (++quiet === 30 && !touching) add(`dur sy=${Math.round(y)}/${h - innerHeight} ${name(document.elementFromPoint(innerWidth / 2, innerHeight / 2))}`);
     lastY = y; lastH = h; lastW = w;
-    head.textContent = `debug · sy=${Math.round(y)} / ${h - innerHeight} · ${innerWidth}x${innerHeight} · sw=${w}`;
+    head.textContent = `debug · ${fps}fps · yavaş ${slow} · sy=${Math.round(y)} / ${h - innerHeight} · ${innerWidth}x${innerHeight} · sw=${w}`;
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
