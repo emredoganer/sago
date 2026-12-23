@@ -99,7 +99,7 @@ window.Footer = (() => {
         const f = feats.find((f) => +f.id === ISO_NUM[cc]);
         if (!f) continue;
         const [lon, lat] = d3.geoCentroid(f);
-        pts.push({ cc, n, x: 120 + ((lon + 180) / 360) * (W - 360), y: 50 + ((75 - lat) / 135) * 290 });
+        pts.push({ cc, n, x: 120 + ((lon + 180) / 360) * (W - 360), y: 70 + ((75 - lat) / 135) * 250 });
       }
       const max = Math.max(1, ...pts.map((p) => p.n));
       const links = new Set();
@@ -134,10 +134,10 @@ window.Footer = (() => {
 
     const sky = await constellation(byCountry);
     box.innerHTML = `
-<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ufka bakan bir figür; gökyüzünde sample alınan ülkeler">
+<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMax slice" role="img" aria-label="ufka bakan bir figür; gökyüzünde sample alınan ülkeler">
   <defs>
     <linearGradient id="fs-sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#08080a"/><stop offset=".62" stop-color="#121014"/><stop offset=".78" stop-color="#1f1812"/><stop offset="1" stop-color="#0b0b0c"/>
+      <stop offset="0" stop-color="#0b0b0c"/><stop offset=".3" stop-color="#0b0b0c"/><stop offset=".62" stop-color="#121014"/><stop offset=".78" stop-color="#1f1812"/><stop offset="1" stop-color="#0b0b0c"/>
     </linearGradient>
     <radialGradient id="fs-horizon" cx=".66" cy=".7" r=".5">
       <stop offset="0" stop-color="#ffb547" stop-opacity=".16"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/>
@@ -146,7 +146,7 @@ window.Footer = (() => {
     <radialGradient id="fs-labelshade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
     <radialGradient id="fs-starglow"><stop offset="0" stop-color="#ffb547" stop-opacity=".45"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
     <linearGradient id="fs-road" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#26252a"/><stop offset="1" stop-color="#26252a" stop-opacity="0"/></linearGradient>
-    <linearGradient id="fs-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".8" stop-color="#0b0b0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+    <linearGradient id="fs-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".84" stop-color="#0b0b0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
   </defs>
 
   <rect width="${W}" height="${H}" fill="url(#fs-sky)"/>
@@ -154,7 +154,6 @@ window.Footer = (() => {
   <g class="fs-bgstars">${stars(3, 160)}</g>
   ${moonRecord(1240, 104, 58)}
   <g class="fs-constellation">${sky}</g>
-  <text x="24" y="30" class="fs-caption">gökyüzü: sample alınan ülkeler, haritadaki yerlerinde</text>
 
   <path d="M0 430 Q180 402 400 420 T820 410 T1180 402 T1400 412 L1400 ${H} L0 ${H} Z" fill="#131216"/>
   ${glassRooms(612, 418)}
