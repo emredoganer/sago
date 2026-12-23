@@ -101,10 +101,9 @@ window.Footer = (() => {
       e.n++; e.artists.set(r.artist, (e.artists.get(r.artist) || 0) + 1);
       by.set(r.country, e);
     }
-    let world;
-    try { world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json()); }
+    let feats;
+    try { feats = await loadAtlasFeatures(); }
     catch { return { svg: "", pts: [] }; }
-    const feats = topojson.feature(world, world.objects.countries).features;
     const pts = [];
     for (const [cc, e] of by) {
       const f = feats.find((f) => +f.id === ISO_NUM[cc]);

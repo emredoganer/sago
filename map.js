@@ -14,6 +14,22 @@ const ISO_NUM = {
 };
 const trName = new Intl.DisplayNames(["tr"], { type: "region" });
 
+// 110m atlasında olmayan küçük ülkeler (Bahreyn gibi) 50m'den eklenir; harita ve footer aynı listeyi kullanır.
+async function loadAtlasFeatures() {
+  const world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json());
+  const features = topojson.feature(world, world.objects.countries).features;
+  const have = new Set(features.map((f) => +f.id));
+  const missing = Object.values(ISO_NUM).filter((n) => !have.has(n));
+  if (!missing.length) return features;
+  try {
+    const world50 = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json").then((r) => r.json());
+    for (const f of topojson.feature(world50, world50.objects.countries).features) {
+      if (missing.includes(+f.id)) features.push(f);
+    }
+  } catch { /* 50m gelmezse harita 110m ile devam eder */ }
+  return features;
+}
+
 window.Atlas = (() => {
   let svg, path, features, tip, lastKey = null;
 
@@ -29,8 +45,7 @@ window.Atlas = (() => {
   async function init() {
     const box = document.getElementById("map");
     try {
-      const world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json());
-      features = topojson.feature(world, world.objects.countries).features.filter((f) => f.id !== "010");
+      features = (await loadAtlasFeatures()).filter((f) => f.id !== "010" && +f.id !== 10);
     } catch {
       box.innerHTML = `<p class="empty">harita yüklenemedi.</p>`;
       return;
