@@ -13,7 +13,7 @@ Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda 
 ## Neler var
 
 - **İki pikap:** Plağı sürükleyerek sarabilir, 33/45 devir ve pitch ile hızı değiştirebilir, crossfader ile iki parçayı karıştırabilirsiniz.
-- **Kasa:** Albümler plak kılıfı olarak dizili. Parça, sanatçı ya da şarkı adıyla arama yapılabilir.
+- **Kasa:** Albümler plak kılıfı olarak dizili. Parça, yorumcu, sanatçı ya da şarkı adıyla arama yapılabilir. Her kaydın `#id` linki kopyalanıp X'te paylaşılabilir.
 - **Sesin coğrafyası:** Sample'ların hangi ülkelerden ve türlerden geldiği haritada görünür. Ülke ve tür birlikte seçilince ikisine birden uyanlar kalır.
 - **Gece manzarası:** Footer'daki gökyüzünde her yıldız bir ülkeyi gösterir, çizgiler aynı kıtadaki ülkeleri birleştirir. Aydaki plak tutulup çevrilince scratch sesi çıkar.
 
@@ -28,12 +28,16 @@ Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda 
 | `data/musicbrainz-artists.json` | MusicBrainz'den sanatçı ülkesi ve türleri |
 | `data/country-overrides.json` | MusicBrainz'de bulunmayan ya da yanlış eşleşen sanatçıların elle girilen ülkeleri |
 
+`performer` parçayı seslendiren kişiyi, `alsoOn` aynı parçanın geçtiği diğer yayınları gösterir. `origYear` yalnızca kaynakta yılı belli olan orijinallerde doludur.
+
 `samples.json` içindeki bir kayıt:
 
 ```json
 {
   "album": "Single (1998)", "year": 1998,
   "track": "İnkâr Boşuna (Yaşam Denen Komedi)",
+  "performer": "Silahsız Kuvvet Feat. Ceza",
+  "alsoOn": "Sözlerim Silahım (2001)",
   "artist": "Haggard", "title": "Cantus Firmus In A-Minor", "origYear": 1997,
   "verified": true, "producer": false,
   "sources": ["https://eksisozluk.com/entry/…", "https://www.whosampled.com/sample/…"],
@@ -53,8 +57,11 @@ Başlıca kaynaklar:
 
 - Ekşi Sözlük'teki [sagopa kajmer'in kullandığı samplelar](https://eksisozluk.com/sagopa-kajmerin-kullandigi-samplelar--5115222) başlığı
 - WhoSampled
+- Nefretli Şirin – Sample Serisi (YouTube)
 - YouTube'daki sample derleme videoları
 - eski forum listeleri
+
+X'te gördüğün bir sample için kasada parça ya da yorumcu adını ara, kaydı aç, **linki kopyala** ile `#id` bağlantısını yanıta yapıştır.
 
 Ülke ve tür bilgisi MusicBrainz'den geliyor. MusicBrainz'de bulunamayan sanatçıların ülkesi Wikipedia ve sanatçı sayfalarından elle eklendi; bu kayıtlarda `countrySource: "elle"` yazar.
 
@@ -76,6 +83,7 @@ Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında; herkesin uyduğu ku
 
 - `geo.py`: MusicBrainz'den sanatçıların ülkesini ve türünü çeker. Sunucuyu yormamak için istekler arasında 1,5 saniye bekler.
 - `enrich.py`: Bu bilgileri `samples.json` dosyasına yazar.
+- `notes.py`: `raw-samples.json` notlarındaki yorumcu ve diğer yayın bilgilerini `samples.json` dosyasına taşır.
 - `resolve.py`, `pick.py`, `official.py`, `fill_embed.py`: Parçaları YouTube videolarıyla eşleştirir ve videoların sitede oynatılıp oynatılamadığını kontrol eder.
 
 ## Lisans

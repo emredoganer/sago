@@ -67,6 +67,12 @@
         <div class="lcd-row"><span class="lcd-k">albüm</span><span class="lcd-v" id="lcdAlbum">—</span></div>
         <div class="lcd-row"><span class="lcd-k">a · sagopa</span><span class="lcd-v" id="lcdA">parça seçilmedi</span></div>
         <div class="lcd-row"><span class="lcd-k">b · orijinal</span><span class="lcd-v" id="lcdB">—</span><span class="lcd-s" id="lcdBArtist"></span></div>
+        <div class="lcd-row" id="lcdMetaRow" hidden><span class="lcd-k">kayıt</span><span class="lcd-s" id="lcdMeta"></span></div>
+      </div>
+      <div class="share-row" id="shareRow" hidden>
+        <button type="button" class="share-btn" id="copyLink" data-label="linki kopyala">linki kopyala</button>
+        <a class="share-btn" id="shareX" target="_blank" rel="noopener">X'te paylaş</a>
+        <span class="share-status" id="shareStatus" role="status"></span>
       </div>
       <div class="xfader">
         <div class="xf-scale"><span>A</span><span>B</span></div>
@@ -123,9 +129,14 @@
   <section class="crate" id="crate">
     <div class="crate-head">
       <h2>kasa</h2>
-      <input id="q" type="search" placeholder="parça, sanatçı, şarkı ara" autocomplete="off">
+      <input id="q" type="search" placeholder="parça, yorumcu, sanatçı, şarkı ara" autocomplete="off">
       <label><input type="checkbox" id="onlyVerified"> doğrulanmış</label>
       <label><input type="checkbox" id="withProducer"> prodüktörlükler</label>
+      <label class="type-filter">kaynak türü
+        <select id="typeFilter">
+          <option value="">hepsi</option>
+        </select>
+      </label>
       <div class="chips" id="crateChips"></div>
     </div>
     <div class="sleeves" id="sleeves" role="tablist" aria-label="albümler"></div>
