@@ -1,8 +1,8 @@
-# sample defteri
+# iki pikap
 
 Sagopa Kajmer şarkılarında kullanılan sample'ların albüm albüm, kaynaklı, gayriresmî hayran arşivi.
 
-Site düz HTML/CSS/JS'tir; derleme adımı yoktur. GitHub Pages doğrudan `main` dalının kökünden yayınlar.
+Solda Sagopa parçası, sağda orijinali çalan iki pikaplı bir arayüz. Plak sürüklenerek sarılır, crossfader ile iki parça arasında geçilir. Site düz HTML/CSS/JS'tir; derleme adımı yoktur. GitHub Pages doğrudan `main` dalının kökünden yayınlar.
 
 ## Veri
 
@@ -23,3 +23,7 @@ python3 -m http.server 8765
 ```
 
 Bu site Sagopa Kajmer ya da plak şirketleriyle bağlantılı değildir. Şarkı sözü, kapak ya da ses dosyası barındırmaz.
+
+## Linkler
+
+YouTube / YouTube Music linkleri `tools/resolve.py` (yt-dlp ile arama) ve `tools/pick.py` (en uygun sonucu seçme) ile otomatik eşleştirildi; Spotify linkleri arama linkidir. Yanlış eşleşme olabilir.
