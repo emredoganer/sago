@@ -88,10 +88,6 @@ Ardından http://localhost:8765 adresini açın. `main` dalına gelen her deği�
 - `enrich.py`: Bu bilgileri `samples.json` dosyasına yazar.
 - `resolve.py`, `pick.py`, `official.py`, `fill_embed.py`: Parçaları YouTube videolarıyla eşleştirir ve videoların sitede oynatılıp oynatılamadığını kontrol eder.
 
-### Ay-plak
-
-Footer'daki ayın içindeki plak tutulup çevrilince tarayıcı bir scratch sesi üretir. Plak yeterince çevrilince küçük, görünür bir oynatıcı açılır ve bir scratch videosunun ilk birkaç saniyesi çalar. Video açılamazsa `assets/mic-check.mp3` dosyası çalınır; bu dosya henüz yok, hakkı sizde olan bir ses dosyasını bu adla ekleyebilirsiniz.
-
 ## Lisans
 
 - Kod: [MIT](LICENSE)
