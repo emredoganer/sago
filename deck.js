@@ -104,7 +104,7 @@ window.DeckSVG = (() => {
   <!-- gövde -->
   <rect x="2" y="2" width="636" height="548" rx="26" fill="url(#${p}-plinth)" stroke="#2e2e32"/>
   <rect x="2" y="2" width="636" height="548" rx="26" filter="url(#${p}-noise)" fill="#fff"/>
-  <rect x="3" y="3" width="634" height="474" rx="25" fill="none" stroke="#fff" stroke-opacity=".05"/>
+  <rect x="3" y="3" width="634" height="546" rx="25" fill="none" stroke="#fff" stroke-opacity=".05"/>
   ${[[18, 18], [622, 18], [18, 534], [622, 534]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="url(#${p}-cap)"/><line x1="${x - 2}" y1="${y}" x2="${x + 2}" y2="${y}" stroke="#444" stroke-width=".8"/>`).join("")}
 
   <!-- tabla yuvası ve strobe halkası -->
@@ -157,7 +157,7 @@ window.DeckSVG = (() => {
   <g class="ctl start" role="button" tabindex="0" aria-label="başlat / durdur">
     <rect x="78" y="476" width="92" height="54" rx="9" fill="#0d0d0e"/>
     <rect x="81" y="478" width="86" height="48" rx="7" fill="url(#${p}-metal-v)" filter="url(#${p}-shadow)"/>
-    <rect x="84" y="480" width="80" height="20" rx="5" fill="#fff" fill-opacity=".18"/>
+    <rect x="86" y="479.5" width="76" height="1.2" rx=".6" fill="#fff" fill-opacity=".55"/>
     <text x="124" y="509" text-anchor="middle" class="svg-btn">start · stop</text>
     <circle class="run-led" cx="157" cy="489" r="3" fill="#3b2f1d"/>
   </g>
