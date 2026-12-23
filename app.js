@@ -461,7 +461,7 @@ function render() {
           <span class="r-orig">${esc(r.artist)} – ${esc(r.title)}${r.origYear || r.type ? `<span class="r-meta">${[r.origYear, typeLabel(r.type)].filter(Boolean).join(" · ")}</span>` : ""}</span>
           <span class="r-side">
             <span class="tag ${r.verified ? "ok" : ""}">${r.verified ? "doğrulandı" : "iddia"}</span>
-            <button type="button" class="row-copy" data-copy="${r.id}" aria-label="linki kopyala">link</button>
+            <button type="button" class="row-copy" data-copy="${r.id}" data-label="link" aria-label="linki kopyala">link</button>
           </span>
         </div>`).join("")
     : `<p class="empty">bu aramayla eşleşen sample yok.</p>`;
@@ -491,26 +491,35 @@ onlyVerified.addEventListener("change", render);
 withProducer.addEventListener("change", render);
 typeFilter.addEventListener("change", render);
 
+const copyTimers = new WeakMap();
 async function copyRecordLink(id, btn) {
   const r = recordById(id);
   if (!r) return;
   const url = recordUrl(r);
+  let ok = false;
   try {
     await navigator.clipboard.writeText(url);
+    ok = true;
   } catch {
     const ta = document.createElement("textarea");
     ta.value = url;
     document.body.appendChild(ta);
     ta.select();
-    document.execCommand("copy");
+    ok = document.execCommand("copy");
     ta.remove();
   }
+  const msg = ok ? "kopyalandı" : "kopyalanamadı";
   const status = $("#shareStatus");
-  if (status && current?.id === id) status.textContent = "kopyalandı";
+  if (status && current?.id === id) status.textContent = msg;
   if (btn) {
-    const prev = btn.textContent;
-    btn.textContent = "kopyalandı";
-    setTimeout(() => { btn.textContent = prev; }, 1400);
+    const label = btn.dataset.label || btn.textContent;
+    btn.dataset.label = label;
+    btn.textContent = msg;
+    clearTimeout(copyTimers.get(btn));
+    copyTimers.set(btn, setTimeout(() => {
+      btn.textContent = label;
+      if (status && current?.id === id) status.textContent = "";
+    }, 1400));
   }
 }
 $("#copyLink").addEventListener("click", () => copyRecordLink(+$("#copyLink").dataset.id, $("#copyLink")));
