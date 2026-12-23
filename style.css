@@ -432,6 +432,7 @@ body { overflow-x: hidden; }
 .fs-mic.on { opacity: 1; transform: none; }
 .fs-mic iframe { display: block; width: 200px; height: 200px; border-radius: 10px; }
 .fs-mic span { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--amber); }
+.fs-card[hidden] { display: none; }
 .fs-card { position: absolute; transform: translate(-50%, -100%); display: grid; gap: 3px; min-width: 180px; max-width: 260px;
   padding: 10px 12px; background: rgba(16,16,19,.92); border: 1px solid #2a2a30; border-radius: 10px; backdrop-filter: blur(6px);
   font-size: 13px; color: var(--muted); pointer-events: none; z-index: 3; }
