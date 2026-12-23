@@ -6,7 +6,7 @@
 
 Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda kullanılan sample'ları albüm albüm, kaynaklarıyla toplayan gayriresmî bir hayran arşivi. Sol pikapta Sagopa'nın parçası, sağ pikapta orijinali çalar; crossfader ile ikisi arasında geçilir.
 
-> Bu site Sagopa Kajmer, Melankolia ya da herhangi bir plak şirketiyle bağlantılı değildir. Şarkı sözü, ses dosyası ya da kapak görseli barındırmaz. Parçalar resmî YouTube oynatıcısıyla dinlenir, kapaklar Cover Art Archive'dan doğrudan yüklenir.
+> Bu site Sagopa Kajmer, Melankolia ya da herhangi bir plak şirketiyle bağlantılı değildir. Şarkı sözü, ses dosyası ya da kapak görseli barındırmaz. Parçalar resmî YouTube oynatıcısıyla dinlenir.
 
 ## Neler var
 
@@ -24,7 +24,6 @@ Sagopa Kajmer'in parçalarında ve prodüktörlüğünü yaptığı parçalarda 
 | `data/discography.json` | Yayın tarihleriyle diskografi |
 | `data/musicbrainz-artists.json` | MusicBrainz'den sanatçı ülkesi ve türleri |
 | `data/country-overrides.json` | MusicBrainz'de bulunmayan ya da yanlış eşleşen sanatçıların elle girilen ülkeleri |
-| `data/covers.json` | Her albümün Cover Art Archive'daki kapak adresi |
 
 `samples.json` içindeki bir kayıt:
 
@@ -84,7 +83,6 @@ Ardından http://localhost:8765 adresini açın. `main` dalına gelen her deği�
 
 - `geo.py`: MusicBrainz'den sanatçıların ülkesini ve türünü çeker. Sunucuyu yormamak için istekler arasında 1,5 saniye bekler.
 - `enrich.py`: Bu bilgileri `samples.json` dosyasına yazar.
-- `covers.py`: Albüm kapaklarını Cover Art Archive'da bulur.
 - `resolve.py`, `pick.py`, `official.py`, `fill_embed.py`: Parçaları YouTube videolarıyla eşleştirir ve videoların sitede oynatılıp oynatılamadığını kontrol eder.
 
 ### Ay-plak

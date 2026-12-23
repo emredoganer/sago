@@ -18,7 +18,6 @@ $("#issueLink").href = REPO + "/issues/new";
 document.querySelectorAll(".repo-link").forEach((l) => (l.href = REPO));
 
 let DATA = [];
-let COVERS = {};
 let current = null;
 let openAlbum = null;
 
@@ -403,8 +402,7 @@ function render() {
   if (!albums.some((a) => a.name === openAlbum)) openAlbum = albums[0]?.name ?? null;
 
   $("#sleeves").innerHTML = albums.map((a) => `
-    <button type="button" class="sleeve ${COVERS[a.name] ? "has-cover" : ""}" role="tab" aria-selected="${a.name === openAlbum}" data-album="${esc(a.name)}" style="--sleeve:${sleeveColor(a.name)}">
-      ${COVERS[a.name] ? `<img class="s-cover" src="${esc(COVERS[a.name].cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.remove('has-cover');this.remove()">` : ""}
+    <button type="button" class="sleeve" role="tab" aria-selected="${a.name === openAlbum}" data-album="${esc(a.name)}" style="--sleeve:${sleeveColor(a.name)}">
       <span class="s-year">${a.year ?? "—"}</span>
       <span class="s-name">${esc(a.name)}</span>
       <span class="s-count">${a.rows.length} sample</span>
@@ -412,7 +410,7 @@ function render() {
 
   const album = albums.find((a) => a.name === openAlbum);
   $("#tracks").innerHTML = album
-    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span>${COVERS[album.name] ? `<a class="cover-src" href="${esc(COVERS[album.name].mb)}" target="_blank" rel="noopener">kapak: cover art archive</a>` : ""}</div>` +
+    ? `<div class="tracks-head"><h3>${esc(album.name)}</h3><span>${album.year ?? ""} · ${album.rows.length} sample</span></div>` +
       album.rows.map((r) => `
         <button type="button" class="trow ${current?.id === r.id ? "active" : ""}" data-id="${r.id}">
           <span class="r-track">${esc(r.track)}</span>
@@ -437,13 +435,10 @@ q.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(render, 
 onlyVerified.addEventListener("change", render);
 withProducer.addEventListener("change", render);
 
-Promise.all([
-  fetch("data/samples.json").then((r) => r.json()),
-  fetch("data/covers.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-])
-  .then(([d, covers]) => {
+fetch("data/samples.json")
+  .then((r) => r.json())
+  .then((d) => {
     DATA = d;
-    COVERS = covers;
     const fromHash = DATA[+location.hash.slice(1)];
     if (fromHash) { openAlbum = fromHash.album; if (fromHash.producer) withProducer.checked = true; }
     render();
