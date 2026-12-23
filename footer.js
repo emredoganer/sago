@@ -1,175 +1,229 @@
-// footer manzarası: sol altta arkası dönük bir figür ufka, dünyanın müziklerine bakar.
-// arazide albüm adlarından imgeler (tek, ahmak ıslatan, saydam odalar, kağıt kesikleri),
-// gökyüzünde sample alınan ülkeler gerçek konumlarında yıldız olarak durur; ay bir plaktır.
+// footer: gece. sol altta konser silueti ufka bakar; gökyüzü bir yıldız haritası:
+// sample alınan her ülke gerçek konumunda bir yıldız, kıtalar takımyıldız olarak çizilir.
+// ay, ışığı oluklarında dönen bir plaktır. yıldıza gel: ülke kartı; tıkla: kasa o ülkeye süzülür.
 window.Footer = (() => {
   const W = 1400, H = 620;
   const trName = new Intl.DisplayNames(["tr"], { type: "region" });
   const flag = (cc) => String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const rnd = (seed) => () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+  const f1 = (n) => n.toFixed(1);
 
-  function stars(seed, n) {
-    const r = rnd(seed);
+  const CONT = {
+    avrupa: "GB FR DE IT GR IE ES SE NO PL AT BE CH DK FI PT NL HU CZ RO BG RS UA RU IS LU HR SI MK AL BA EE LV LT BY MD SK CY",
+    amerika: "US CA MX CU JM AR BR CL CO PE VE",
+    asya: "IN JP CN KR IR PK AF AZ AM GE KZ UZ BD LK NP TH VN ID PH MY MN KG TJ TM IL LB SY SA IQ JO KW AE QA OM YE PS",
+    afrika: "EG ML MA DZ TN ZA NG SN KE ET SD LY GH CM CD AO MZ MG",
+    okyanusya: "AU NZ",
+  };
+  const contOf = (cc) => Object.keys(CONT).find((k) => CONT[k].split(" ").includes(cc));
+
+  // konser fotoğrafından çıkarılmış siluet (140×328 birim); sağa, ufka bakar
+  const SIL = "M54 12 L64 12 L74 17 L72 24 L75 28 L75 41 L78 45 L78 48 L73 50 L73 54 L75 54 L76 51 L87 51 L94 57 L94 60 L96 62 L102 64 L113 72 L113 75 L111 75 L102 71 L101 69 L98 69 L97 67 L93 67 L90 75 L89 109 L87 119 L85 121 L80 121 L72 118 L74 143 L69 164 L70 177 L68 180 L67 190 L71 202 L75 229 L75 240 L66 254 L66 256 L69 256 L68 296 L68 320 L74 320 L74 328 L35 328 L35 224 L33 216 L31 214 L31 201 L26 196 L23 188 L18 186 L17 172 L18 75 L23 64 L28 59 L30 59 L32 55 L41 50 L42 37 L39 30 L40 25 L44 21 L44 18 L48 16 L48 14 Z M73 60 L70 62 L61 62 L59 65 L59 72 L63 78 L63 81 L67 88 L71 91 L74 95 L77 95 L81 75 L80 67 L75 62 L75 60 Z M52 256 L49 300 L49 320 L51 320 L54 320 Z";
+
+  function starfield() {
+    const r = rnd(11);
     let s = "";
-    for (let i = 0; i < n; i++) {
-      const x = r() * W, y = r() * 360, o = 0.15 + r() * 0.45, rad = r() < 0.08 ? 1.3 : 0.7;
-      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="#ecebe7" opacity="${o.toFixed(2)}"/>`;
+    for (let i = 0; i < 520; i++) {
+      const x = r() * W, y = Math.pow(r(), 1.25) * 430, m = r();
+      const rad = m > 0.985 ? 1.4 : m > 0.9 ? 0.95 : 0.55;
+      const col = r() < 0.18 ? "#ffe9c9" : r() < 0.3 ? "#cfd9ff" : "#f2f1ec";
+      const o = (0.18 + r() * 0.55) * (1 - y / 520) * Math.min(1, y / 110);
+      s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${rad}" fill="${col}" opacity="${o.toFixed(2)}"${m > 0.97 ? ` class="tw" style="animation-delay:-${f1(r() * 6)}s"` : ""}/>`;
     }
     return s;
   }
 
-  function moonRecord(cx, cy, r) {
-    let g = "";
-    for (let k = r * 0.38; k < r - 2; k += 2.2) g += `<circle cx="${cx}" cy="${cy}" r="${k.toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="${(0.04 + ((k * 3.7) % 1) * 0.05).toFixed(3)}" stroke-width=".6"/>`;
+  function moon(cx, cy, r) {
+    let grooves = "";
+    for (let k = r * 0.4; k < r - 1.5; k += 1.7) {
+      const o = 0.05 + (Math.sin(k * 1.9) * 0.5 + 0.5) * 0.07;
+      grooves += `<circle cx="${cx}" cy="${cy}" r="${f1(k)}" fill="none" stroke="#e8e3d6" stroke-opacity="${o.toFixed(3)}" stroke-width=".55"/>`;
+    }
     return `
-    <g class="fs-moon"><title>gece yarısı plağı</title>
-      <circle cx="${cx}" cy="${cy}" r="${r + 26}" fill="url(#fs-moonglow)"/>
-      <g class="fs-moon-spin" style="transform-origin:${cx}px ${cy}px">
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#101012"/>
-        ${g}
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.34}" fill="#c98a3a"/>
-        <circle cx="${cx}" cy="${cy}" r="${r * 0.34}" fill="url(#fs-labelshade)"/>
-        <rect x="${cx + r * 0.12}" y="${cy - 2}" width="${r * 0.14}" height="1.4" fill="#000" opacity=".35"/>
-        <circle cx="${cx}" cy="${cy}" r="2.6" fill="#0b0b0c"/>
-      </g>
-      <path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx} ${cy - r}" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
-    </g>`;
+  <g class="fs-moon"><title>gece yarısı plağı</title>
+    <circle cx="${cx}" cy="${cy}" r="${r * 2.2}" fill="url(#fs-moonhalo)"/>
+    <circle cx="${cx}" cy="${cy}" r="${r * 1.35}" fill="url(#fs-moonhalo2)"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#fs-vinyl)"/>
+    ${grooves}
+    <g class="fs-moon-sheen" style="transform-origin:${cx}px ${cy}px">
+      <path d="M${cx} ${cy} L${f1(cx + r * Math.cos(-1.2))} ${f1(cy + r * Math.sin(-1.2))} A${r} ${r} 0 0 1 ${f1(cx + r * Math.cos(-0.55))} ${f1(cy + r * Math.sin(-0.55))} Z" fill="url(#fs-sheen)"/>
+      <path d="M${cx} ${cy} L${f1(cx + r * Math.cos(1.94))} ${f1(cy + r * Math.sin(1.94))} A${r} ${r} 0 0 1 ${f1(cx + r * Math.cos(2.59))} ${f1(cy + r * Math.sin(2.59))} Z" fill="url(#fs-sheen)" opacity=".55"/>
+    </g>
+    <g class="fs-moon-spin" style="transform-origin:${cx}px ${cy}px">
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.36}" fill="#f1e6cc"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.36}" fill="none" stroke="#b9925a" stroke-opacity=".5" stroke-width="1"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.27}" fill="none" stroke="#b9925a" stroke-opacity=".25" stroke-width=".6"/>
+      <path d="M${cx + r * 0.1} ${cy - r * 0.2} a${r * 0.22} ${r * 0.22} 0 0 1 ${r * 0.12} ${r * 0.14}" fill="none" stroke="#9c7440" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="${cx}" cy="${cy}" r="${r * 0.36}" fill="url(#fs-labelshade)"/>
+    </g>
+    <circle cx="${cx}" cy="${cy}" r="3" fill="#0b0b0c"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f4ecda" stroke-opacity=".55" stroke-width="1.2"/>
+  </g>`;
   }
 
-  function drizzle(x0, y0, w, h) {
-    const r = rnd(7);
-    let s = "";
-    for (let i = 0; i < 34; i++) {
-      const x = x0 + r() * w, y = y0 + r() * 20, len = 10 + r() * 14;
-      s += `<line class="fs-drop" style="animation-delay:-${(r() * 1.6).toFixed(2)}s" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x - 3).toFixed(1)}" y2="${(y + len).toFixed(1)}"/>`;
+  function relax(pts) {
+    // avrupa gibi sık bölgelerde yıldızlar üst üste binmesin
+    for (let it = 0; it < 80; it++)
+      for (const a of pts) for (const b of pts) {
+        if (a === b) continue;
+        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, min = 30;
+        if (d < min) { const k = (min - d) / d / 2; a.x -= dx * k; a.y -= dy * k; b.x += dx * k; b.y += dy * k; }
+      }
+  }
+
+  function mst(pts) {
+    // en küçük kapsayan ağaç: takımyıldız çizgisi gibi doğal bir şekil verir
+    if (pts.length < 2) return [];
+    const inT = [pts[0]], rest = pts.slice(1), edges = [];
+    while (rest.length) {
+      let best = null;
+      for (const a of inT) for (const b of rest) {
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (!best || d < best.d) best = { a, b, d };
+      }
+      edges.push(best); inT.push(best.b); rest.splice(rest.indexOf(best.b), 1);
     }
-    return `<g class="fs-rain" style="--fall:${h}px">${s}</g>`;
+    return edges;
   }
 
-  function papers() {
-    const r = rnd(21);
-    let s = "";
-    for (let i = 0; i < 9; i++) {
-      const x = 380 + r() * 760, y = 250 + r() * 200, a = r() * 360, sz = 5 + r() * 6, d = 14 + r() * 14;
-      s += `<g class="fs-paper" style="animation-duration:${d.toFixed(1)}s;animation-delay:-${(r() * d).toFixed(1)}s">
-        <path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" d="M0 0 L${sz} ${sz * 0.2} L${sz * 0.8} ${sz * 1.1} L${-sz * 0.15} ${sz * 0.85} Z" fill="#d9d4c7" opacity=".55"/>
+  async function sky(rows) {
+    const by = new Map();
+    for (const r of rows) if (r.country) {
+      const e = by.get(r.country) || { n: 0, artists: new Map() };
+      e.n++; e.artists.set(r.artist, (e.artists.get(r.artist) || 0) + 1);
+      by.set(r.country, e);
+    }
+    let world;
+    try { world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json()); }
+    catch { return { svg: "", pts: [] }; }
+    const feats = topojson.feature(world, world.objects.countries).features;
+    const pts = [];
+    for (const [cc, e] of by) {
+      const f = feats.find((f) => +f.id === ISO_NUM[cc]);
+      if (!f) continue;
+      const [lon, lat] = d3.geoCentroid(f);
+      pts.push({ cc, ...e, cont: contOf(cc), x: 110 + ((lon + 170) / 340) * 980, y: 74 + ((72 - lat) / 120) * 250 });
+    }
+    relax(pts);
+    const max = Math.max(1, ...pts.map((p) => p.n));
+    pts.forEach((p) => (p.s = 1.3 + Math.sqrt(p.n / max) * 3.6));
+
+    let lines = "", names = "";
+    for (const k of Object.keys(CONT)) {
+      const g = pts.filter((p) => p.cont === k && p.cc !== "TR");
+      for (const { a, b, d } of mst(g)) {
+        const ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, ga = a.s + 5, gb = b.s + 5;
+        if (d < ga + gb + 2) continue;
+        lines += `<line x1="${f1(a.x + ux * ga)}" y1="${f1(a.y + uy * ga)}" x2="${f1(b.x - ux * gb)}" y2="${f1(b.y - uy * gb)}"/>`;
+      }
+      if (g.length >= 2) {
+        const cx = g.reduce((s, p) => s + p.x, 0) / g.length, by2 = Math.max(...g.map((p) => p.y));
+        names += `<text x="${f1(cx)}" y="${f1(by2 + 30)}" text-anchor="middle">${k}</text>`;
+      }
+    }
+
+    const stars = pts.sort((a, b) => a.n - b.n).map((p, i) => {
+      const spikes = p.n / max > 0.45
+        ? `<path d="M${f1(p.x - p.s * 7)} ${f1(p.y)} H${f1(p.x + p.s * 7)} M${f1(p.x)} ${f1(p.y - p.s * 7)} V${f1(p.y + p.s * 7)}" stroke="url(#fs-spike)" stroke-width=".8"/>` : "";
+      return `<g class="fs-star${p.cc === "TR" ? " home" : ""}" data-cc="${p.cc}" tabindex="0" role="button" aria-label="${esc(trName.of(p.cc))}, ${p.n} sample" style="animation-delay:-${f1((i * 0.83) % 5)}s">
+        <circle class="hit" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.s + 12)}" fill="transparent"/>
+        <circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.s * 5)}" fill="url(#fs-starglow)"/>
+        ${spikes}
+        <circle class="core" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.s)}" fill="#fffaf0"/>
+        <circle class="ring" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.s + 9)}" style="transform-origin:${f1(p.x)}px ${f1(p.y)}px"/>
       </g>`;
-    }
-    return `<g><title>kağıt kesikleri</title>${s}</g>`;
+    }).join("");
+
+    return { svg: `<g class="fs-lines">${lines}</g><g class="fs-cnames">${names}</g><g class="fs-stars">${stars}</g>`, pts };
   }
 
-  function tree(x, y) {
-    // yapraksız, tek başına bir ağaç
-    const br = [
-      [x, y - 70, x - 38, y - 112], [x - 20, y - 92, x - 46, y - 104], [x, y - 88, x + 40, y - 128], [x + 22, y - 110, x + 52, y - 116],
-      [x, y - 104, x - 16, y - 150], [x - 8, y - 132, x - 30, y - 150], [x + 1, y - 108, x + 14, y - 158], [x + 9, y - 140, x + 30, y - 160],
-    ];
-    return `<g class="fs-tree"><title>tek</title>
-      <path d="M${x - 4} ${y} C${x - 3} ${y - 40} ${x - 6} ${y - 70} ${x - 2} ${y - 110} L${x + 3} ${y - 110} C${x + 6} ${y - 70} ${x + 4} ${y - 40} ${x + 6} ${y} Z" fill="#08080a"/>
-      ${br.map(([a, b, c, d], i) => `<path d="M${a} ${b} Q${(a + c) / 2 + (i % 2 ? 6 : -6)} ${(b + d) / 2} ${c} ${d}" stroke="#08080a" stroke-width="${i < 4 ? 3 : 2}" fill="none" stroke-linecap="round"/>`).join("")}
-    </g>`;
-  }
-
-  function glassRooms(x, y) {
-    const rooms = [[0, 0, 34, 26], [40, -8, 26, 34], [72, 4, 30, 22]];
-    return `<g class="fs-rooms"><title>saydam odalar</title>
-      ${rooms.map(([dx, dy, w, h], i) => `
-        <rect x="${x + dx}" y="${y + dy - h}" width="${w}" height="${h}" fill="${i === 1 ? "rgba(255,181,71,.16)" : "rgba(236,235,231,.035)"}" stroke="rgba(236,235,231,.22)" stroke-width=".8"/>
-        <line x1="${x + dx + w / 2}" y1="${y + dy - h}" x2="${x + dx + w / 2}" y2="${y + dy}" stroke="rgba(236,235,231,.12)" stroke-width=".6"/>`).join("")}
-      <rect x="${x + 48}" y="${y - 30}" width="9" height="12" fill="#ffb547" opacity=".7" class="fs-window"/>
-    </g>`;
-  }
-
-  // konser fotoğrafından çıkarılmış siluet (140×328 birim); sağa, ufka bakar
-  const SIL = "M54 12 L64 12 L74 17 L72 24 L75 28 L75 41 L78 45 L78 48 L73 50 L73 54 L75 54 L76 51 L87 51 L94 57 L94 60 L96 62 L102 64 L113 72 L113 75 L111 75 L102 71 L101 69 L98 69 L97 67 L93 67 L90 75 L89 109 L87 119 L85 121 L80 121 L72 118 L74 143 L69 164 L70 177 L68 180 L67 190 L71 202 L75 229 L75 240 L66 254 L66 256 L69 256 L68 296 L68 320 L74 320 L74 328 L35 328 L35 224 L33 216 L31 214 L31 201 L26 196 L23 188 L18 186 L17 172 L18 75 L23 64 L28 59 L30 59 L32 55 L41 50 L42 37 L39 30 L40 25 L44 21 L44 18 L48 16 L48 14 Z M73 60 L70 62 L61 62 L59 65 L59 72 L63 78 L63 81 L67 88 L71 91 L74 95 L77 95 L81 75 L80 67 L75 62 L75 60 Z M52 256 L49 300 L49 320 L51 320 L54 320 Z";
-  function figure(x, y, s = 0.78) {
+  function figure(x, y, s = 0.8) {
     const t = `translate(${x - 70 * s} ${y - 328 * s}) scale(${s})`;
     return `<g class="fs-figure"><title>ufka bakan</title>
-      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="#ffb547" stroke-opacity=".28" stroke-width="2.4"/>
+      <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="none" stroke="url(#fs-rim)" stroke-width="3"/>
       <path transform="${t}" d="${SIL}" fill-rule="evenodd" fill="#030304"/>
     </g>`;
-  }
-
-  async function constellation(byCountry) {
-    // ülkelerin coğrafi merkezleri gök kubbeye yansıtılır; her yıldız en yakın iki komşusuna bağlanır
-    try {
-      const world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then((r) => r.json());
-      const feats = topojson.feature(world, world.objects.countries).features;
-      const pts = [];
-      for (const [cc, n] of byCountry) {
-        const f = feats.find((f) => +f.id === ISO_NUM[cc]);
-        if (!f) continue;
-        const [lon, lat] = d3.geoCentroid(f);
-        pts.push({ cc, n, x: 120 + ((lon + 180) / 360) * (W - 360), y: 70 + ((75 - lat) / 135) * 250 });
-      }
-      const max = Math.max(1, ...pts.map((p) => p.n));
-      const links = new Set();
-      for (const p of pts) {
-        pts.filter((q) => q !== p).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)).slice(0, 2)
-          .forEach((q) => links.add([p.cc, q.cc].sort().join("-")));
-      }
-      const at = Object.fromEntries(pts.map((p) => [p.cc, p]));
-      return [...links].map((k) => { const [a, b] = k.split("-").map((c) => at[c]); return `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" class="fs-link"/>`; }).join("") +
-        pts.sort((a, b) => b.n - a.n).map((p, i) => {
-          const s = 1.6 + Math.sqrt(p.n / max) * 4.4;
-          const name = trName.of(p.cc).toLocaleLowerCase("tr");
-          return `<g class="fs-star" style="animation-delay:-${(i * 0.7) % 4}s"><title>${flag(p.cc)} ${name} · ${p.n} sample</title>
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${(s * 3).toFixed(1)}" fill="url(#fs-starglow)"/>
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${s.toFixed(1)}" fill="#ffe2b0"/>
-            <text x="${(p.x + s + 6).toFixed(1)}" y="${(p.y + 4).toFixed(1)}" class="fs-star-label${i < 4 ? " on" : ""}">${flag(p.cc)} ${name}</text>
-          </g>`;
-        }).join("");
-    } catch {
-      return ""; // harita yüklenemezse gökyüzü yalnız yıldızlarla kalır
-    }
   }
 
   async function build(data) {
     const box = document.getElementById("wordmark");
     if (!box) return;
     const rows = data.filter((r) => !r.producer);
-    const byCountry = new Map();
-    for (const r of rows) if (r.country) byCountry.set(r.country, (byCountry.get(r.country) || 0) + 1);
+    const { svg: skySvg, pts } = await sky(rows);
     document.getElementById("footStats").textContent =
-      `${rows.length} sample · ${rows.filter((r) => r.verified).length} doğrulanmış${byCountry.size ? ` · ${byCountry.size} ülke` : ""}`;
+      `${rows.length} sample · ${rows.filter((r) => r.verified).length} doğrulanmış${pts.length ? ` · ${pts.length} ülke` : ""}`;
 
-    const sky = await constellation(byCountry);
     box.innerHTML = `
-<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMax slice" role="img" aria-label="ufka bakan bir figür; gökyüzünde sample alınan ülkeler">
+<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMax slice">
   <defs>
     <linearGradient id="fs-sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0b0b0c"/><stop offset=".3" stop-color="#0b0b0c"/><stop offset=".62" stop-color="#121014"/><stop offset=".78" stop-color="#1f1812"/><stop offset="1" stop-color="#0b0b0c"/>
+      <stop offset="0" stop-color="#0b0b0c"/><stop offset=".22" stop-color="#0b0c10"/><stop offset=".55" stop-color="#0f121a"/>
+      <stop offset=".7" stop-color="#1c1712"/><stop offset=".76" stop-color="#2a1d10"/><stop offset="1" stop-color="#0b0b0c"/>
     </linearGradient>
-    <radialGradient id="fs-horizon" cx=".66" cy=".7" r=".5">
-      <stop offset="0" stop-color="#ffb547" stop-opacity=".16"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="fs-moonglow"><stop offset=".6" stop-color="#ffb547" stop-opacity=".1"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
-    <radialGradient id="fs-labelshade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
-    <radialGradient id="fs-starglow"><stop offset="0" stop-color="#ffb547" stop-opacity=".45"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
-    <linearGradient id="fs-road" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#26252a"/><stop offset="1" stop-color="#26252a" stop-opacity="0"/></linearGradient>
-    <linearGradient id="fs-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".84" stop-color="#0b0b0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+    <radialGradient id="fs-horizon" cx=".72" cy=".72" r=".55"><stop offset="0" stop-color="#ffb547" stop-opacity=".2"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+    <filter id="fs-mwf" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .045" numOctaves="5" seed="9"/>
+      <feColorMatrix values="0 0 0 0 .86  0 0 0 0 .88  0 0 0 0 .96  0 0 0 1.7 -.78"/>
+    </filter>
+    <linearGradient id="fs-band" gradientUnits="userSpaceOnUse" x1="560" y1="-60" x2="760" y2="420">
+      <stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fs-topfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <mask id="fs-mwmask"><rect width="${W}" height="440" fill="url(#fs-band)"/><rect width="${W}" height="190" fill="url(#fs-topfade)"/></mask>
+    <radialGradient id="fs-moonhalo"><stop offset="0" stop-color="#f6ead0" stop-opacity=".22"/><stop offset=".4" stop-color="#f6ead0" stop-opacity=".07"/><stop offset="1" stop-color="#f6ead0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fs-moonhalo2"><stop offset=".7" stop-color="#fff6e0" stop-opacity=".25"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fs-vinyl" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#3a3a40"/><stop offset=".6" stop-color="#1d1d22"/><stop offset="1" stop-color="#111114"/></radialGradient>
+    <radialGradient id="fs-sheen" cx="0" cy="0" r="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></radialGradient>
+    <radialGradient id="fs-labelshade" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#6b4a1f" stop-opacity=".35"/></radialGradient>
+    <radialGradient id="fs-starglow"><stop offset="0" stop-color="#ffe7bd" stop-opacity=".5"/><stop offset=".35" stop-color="#ffb547" stop-opacity=".14"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fs-spike"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fs-rim" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#ffb547" stop-opacity="0"/><stop offset="1" stop-color="#ffcf8a" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="fs-meteor" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="fs-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2420" stop-opacity="0"/><stop offset="1" stop-color="#2a2420" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="fs-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="#0b0b0c" stop-opacity="0"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
   </defs>
 
   <rect width="${W}" height="${H}" fill="url(#fs-sky)"/>
   <rect width="${W}" height="${H}" fill="url(#fs-horizon)"/>
-  <g class="fs-bgstars">${stars(3, 160)}</g>
-  ${moonRecord(1240, 104, 58)}
-  <g class="fs-constellation">${sky}</g>
+  <g mask="url(#fs-mwmask)" opacity=".24"><rect width="${W}" height="440" filter="url(#fs-mwf)"/></g>
+  <g class="fs-field">${starfield()}</g>
+  <line class="fs-meteor" x1="0" y1="0" x2="120" y2="0" stroke="url(#fs-meteor)" stroke-width="1.3" stroke-linecap="round"/>
+  ${moon(1236, 176, 74)}
+  ${skySvg}
 
-  <path d="M0 430 Q180 402 400 420 T820 410 T1180 402 T1400 412 L1400 ${H} L0 ${H} Z" fill="#131216"/>
-  ${glassRooms(612, 418)}
-  <path d="M0 482 Q260 446 540 472 T1020 452 T1400 470 L1400 ${H} L0 ${H} Z" fill="#0f0f12"/>
-  ${tree(1090, 458)}
-  <g class="fs-cloud"><title>ahmak ıslatan</title>
-    <g fill="#1b1a1e"><circle cx="1060" cy="250" r="26"/><circle cx="1092" cy="238" r="32"/><circle cx="1126" cy="250" r="24"/><rect x="1040" y="250" width="104" height="22" rx="11"/></g>
-    ${drizzle(1046, 270, 96, 150)}
-  </g>
-  ${papers()}
-  <path d="M250 ${H} Q430 560 600 532 Q760 500 860 452 Q900 432 918 424 L924 424 Q906 436 872 458 Q780 512 640 550 Q480 590 330 ${H} Z" fill="url(#fs-road)"/>
-  <path d="M0 556 Q300 520 640 544 T1400 528 L1400 ${H} L0 ${H} Z" fill="#0a0a0c"/>
-  <path d="M40 ${H} Q60 566 150 558 Q236 556 270 ${H} Z" fill="#060607"/>
-  ${figure(150, 566)}
+  <path d="M0 418 C160 396 300 404 460 414 S760 398 920 404 S1220 392 1400 402 L1400 ${H} L0 ${H} Z" fill="#15151b"/>
+  <rect y="380" width="${W}" height="60" fill="url(#fs-mist)"/>
+  <path d="M0 462 C220 432 420 452 640 446 S1040 426 1240 444 S1360 448 1400 446 L1400 ${H} L0 ${H} Z" fill="#101015"/>
+  <path d="M0 512 C260 484 520 506 760 498 S1180 480 1400 494 L1400 ${H} L0 ${H} Z" fill="#0c0c10"/>
+  <path d="M0 560 C140 540 230 538 300 548 C420 562 700 548 980 552 S1300 546 1400 550 L1400 ${H} L0 ${H} Z" fill="#08080a"/>
+  ${figure(178, 552)}
   <rect width="${W}" height="${H}" fill="url(#fs-fade)" pointer-events="none"/>
-</svg>`;
+</svg>
+<div class="fs-card" hidden></div>`;
+
+    // yıldız kartı
+    const card = box.querySelector(".fs-card");
+    const byCc = Object.fromEntries(pts.map((p) => [p.cc, p]));
+    const show = (g) => {
+      const p = byCc[g.dataset.cc];
+      const top = [...p.artists].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([a]) => esc(a)).join(" · ");
+      card.innerHTML = `<b>${flag(p.cc)} ${esc(trName.of(p.cc).toLocaleLowerCase("tr"))}</b><span>${p.n} sample${p.cont ? ` · ${p.cont}` : ""}</span><em>${top}</em><small>tıkla: kasada göster</small>`;
+      card.hidden = false;
+      const br = box.getBoundingClientRect(), sr = g.querySelector(".core").getBoundingClientRect();
+      const x = sr.left - br.left + sr.width / 2, y = sr.top - br.top;
+      card.style.left = Math.min(Math.max(x, 130), br.width - 130) + "px";
+      card.style.top = y - 14 + "px";
+    };
+    box.querySelectorAll(".fs-star").forEach((g) => {
+      g.addEventListener("mouseenter", () => show(g));
+      g.addEventListener("focus", () => show(g));
+      g.addEventListener("mouseleave", () => (card.hidden = true));
+      g.addEventListener("blur", () => (card.hidden = true));
+      const go = () => window.setFacet?.({ country: g.dataset.cc });
+      g.addEventListener("click", go);
+      g.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), go()));
+    });
   }
 
   return { build };
