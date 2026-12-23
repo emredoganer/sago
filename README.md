@@ -70,17 +70,7 @@ Proje açık kaynak; herkes katkı yapabilir. Kod bilmeden de olur:
 
 Ayrıntılar [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında; herkesin uyduğu kurallar [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) dosyasında.
 
-## Yerelde çalıştırma
-
-Derleme adımı yok; site düz HTML, CSS ve JavaScript'ten oluşuyor. Proje klasöründe şunu çalıştırın:
-
-```bash
-python3 -m http.server 8765
-```
-
-Ardından http://localhost:8765 adresini açın. `main` dalına gelen her değişiklik birkaç dakika içinde GitHub Pages'te yayına girer.
-
-### Araçlar
+## Araçlar
 
 `tools/` klasöründeki betikler veriyi yeniden üretmek için. Python 3 yeterli, ek paket gerekmiyor; YouTube araması için ayrıca `yt-dlp` lazım.
 
