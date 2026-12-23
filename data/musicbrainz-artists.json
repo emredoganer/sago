@@ -119,10 +119,6 @@
    "singer-songwriter"
   ]
  },
- "Ali Farka Touré": {
-  "query": "Ali Farka Touré",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
- },
  "Altaf Raja": {
   "query": "Altaf Raja",
   "mbid": "da4d5045-6144-4d0b-98c0-dc9e1c6e3e90",
@@ -155,10 +151,6 @@
    "symphonic prog"
   ]
  },
- "Amin Rostami": {
-  "query": "Amin Rostami",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
- },
  "Amon Düül Iı": {
   "query": "Amon Düül Iı",
   "mbid": "9d78c6da-a415-4e1d-a55d-5e37b3bbc65d",
@@ -178,18 +170,6 @@
    "psychedelic rock",
    "art rock"
   ]
- },
- "Andreas Vollenweider": {
-  "query": "Andreas Vollenweider",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
- },
- "Andres Fumero": {
-  "query": "Andres Fumero",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
- },
- "Ani Williams": {
-  "query": "Ani Williams",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Anna Vissi": {
   "query": "Anna Vissi"
@@ -333,10 +313,6 @@
    "space rock",
    "electronic"
   ]
- },
- "Asha Bhosle": {
-  "query": "Asha Bhosle",
-  "error": "HTTP Error 500: Internal Server Error"
  },
  "Assala": {
   "query": "Assala"
@@ -572,10 +548,6 @@
    "rock"
   ]
  },
- "Cecil Leuter": {
-  "query": "Cecil Leuter",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
- },
  "Cengiz Coşkuner": {
   "query": "Cengiz Coşkuner",
   "mbid": "643005e2-ff72-46a9-9755-6db8bd65bd8d",
@@ -585,18 +557,6 @@
   "type": "Person",
   "genres": [],
   "tags": []
- },
- "Charles Aznavour": {
-  "query": "Charles Aznavour",
-  "error": "HTTP Error 500: Internal Server Error"
- },
- "Charles Dumont": {
-  "query": "Charles Dumont",
-  "error": "HTTP Error 500: Internal Server Error"
- },
- "Chris Spheeris": {
-  "query": "Chris Spheeris",
-  "error": "HTTP Error 500: Internal Server Error"
  },
  "Clannad": {
   "query": "Clannad",
@@ -798,10 +758,6 @@
   "type": "Group",
   "genres": [],
   "tags": []
- },
- "Elissa": {
-  "query": "Elissa",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Eloy": {
   "query": "Eloy",
@@ -1046,16 +1002,8 @@
  "Forrest Gump (Film": {
   "query": "Forrest Gump (Film"
  },
- "Francis Lai": {
-  "query": "Francis Lai",
-  "error": "HTTP Error 500: Internal Server Error"
- },
  "Frederic Chopin": {
   "query": "Frederic Chopin"
- },
- "Frédéric Chopin (İdil Biret": {
-  "query": "Frédéric Chopin (İdil Biret",
-  "error": "HTTP Error 502: Bad Gateway"
  },
  "George Winston": {
   "query": "George Winston",
@@ -1092,10 +1040,6 @@
    "europop",
    "pop"
   ]
- },
- "Govi": {
-  "query": "Govi",
-  "error": "HTTP Error 500: Internal Server Error"
  },
  "Graham Massey": {
   "query": "Graham Massey",
@@ -1173,14 +1117,6 @@
  "Harp Music From The Celtic Northwest": {
   "query": "Harp Music From The Celtic Northwest"
  },
- "Harry Gregson-Williams": {
-  "query": "Harry Gregson-Williams",
-  "error": "HTTP Error 500: Internal Server Error"
- },
- "Hasan Cihat Örter": {
-  "query": "Hasan Cihat Örter",
-  "error": "HTTP Error 500: Internal Server Error"
- },
  "Hashim": {
   "query": "Hashim",
   "mbid": "ec0337b1-95b3-47e9-b801-742e7db45b9a",
@@ -1218,10 +1154,6 @@
   "type": "Person",
   "genres": [],
   "tags": []
- },
- "Ilham Al Madfai": {
-  "query": "Ilham Al Madfai",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Immortal Technique": {
   "query": "Immortal Technique",
@@ -1296,10 +1228,6 @@
    "ghazal",
    "ग़ज़ल"
   ]
- },
- "Javed Akhtar": {
-  "query": "Javed Akhtar",
-  "error": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1144)>"
  },
  "Jean Ferrat": {
   "query": "Jean Ferrat",
@@ -1976,10 +1904,6 @@
  "Nagat El Saghira": {
   "query": "Nagat El Saghira"
  },
- "Najwa Karam": {
-  "query": "Najwa Karam",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
- },
  "Nancy Ajram": {
   "query": "Nancy Ajram"
  },
@@ -2210,10 +2134,6 @@
    "avantgarde"
   ]
  },
- "Paul Harlyn": {
-  "query": "Paul Harlyn",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
- },
  "Paul Mauriat": {
   "query": "Paul Mauriat",
   "mbid": "87496c04-c857-4bd5-b86b-345129a1be63",
@@ -2228,10 +2148,6 @@
    "conductor",
    "easy listening"
   ]
- },
- "Paul Schwartz": {
-  "query": "Paul Schwartz",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
  },
  "Phil Thornton": {
   "query": "Phil Thornton",
@@ -2305,10 +2221,6 @@
  },
  "Popular Koto Melodies Of Japan": {
   "query": "Popular Koto Melodies Of Japan"
- },
- "QB Finest": {
-  "query": "QB Finest",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
  },
  "R.d. Burman": {
   "query": "R.d. Burman"
@@ -2564,10 +2476,6 @@
    "new age"
   ]
  },
- "Sirius": {
-  "query": "Sirius",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
- },
  "Sonu Nigam": {
   "query": "Sonu Nigam",
   "mbid": "93622908-0806-4173-94c1-9e42597af011",
@@ -2585,10 +2493,6 @@
    "desi",
    "filmi"
   ]
- },
- "Sophie B. Hawkins": {
-  "query": "Sophie B. Hawkins",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
  },
  "Sopor Aeternus": {
   "query": "Sopor Aeternus",
@@ -2717,10 +2621,6 @@
    "nu metal",
    "heavy metal"
   ]
- },
- "Tauseef Akhtar": {
-  "query": "Tauseef Akhtar",
-  "error": "HTTP Error 503: Service Temporarily Unavailable"
  },
  "The Alan Parsons Project": {
   "query": "The Alan Parsons Project",
@@ -3298,5 +3198,56 @@
    "turkish classical",
    "turkish folk"
   ]
+ },
+ "La Finestra Di Fronte": {
+  "query": "La Finestra Di Fronte"
+ },
+ "Los Amaya": {
+  "query": "Los Amaya",
+  "mbid": "5d4a025d-4364-472a-84e7-a836c1d8fe2b",
+  "name": "Los Amaya",
+  "country": "ES",
+  "area": "Spain",
+  "type": "Group",
+  "genres": [
+   "rumba catalana"
+  ],
+  "tags": [
+   "rumba catalana"
+  ]
+ },
+ "Louis Logic": {
+  "query": "Louis Logic",
+  "mbid": "ec85661d-707c-4e0a-8483-12b3de78d845",
+  "name": "Louis Logic",
+  "country": null,
+  "area": null,
+  "type": "Person",
+  "genres": [
+   "hip hop"
+  ],
+  "tags": [
+   "hip hop"
+  ]
+ },
+ "Manzel": {
+  "query": "Manzel",
+  "mbid": "a373c43a-c29e-4bbf-a3a6-2336660f205e",
+  "name": "Manzel",
+  "country": "US",
+  "area": "United States",
+  "type": "Group",
+  "genres": [
+   "funk",
+   "instrumental"
+  ],
+  "tags": [
+   "funk",
+   "instrumental",
+   "instrumental funk"
+  ]
+ },
+ "Siu Lam Juk Kau": {
+  "query": "Siu Lam Juk Kau"
  }
 }
