@@ -45,12 +45,12 @@ window.Atlas = (() => {
       .attr("class", "country").attr("d", path)
       .on("pointermove", (e, f) => showTip(e, f))
       .on("pointerleave", () => tip.classList.remove("on"))
-      .on("click", (e, f) => { const a2 = numToA2(f.id); if (a2 && f.__n) setFacet({ country: a2 }); });
+      .on("click", (e, f) => { const a2 = numToA2(f.id); if (a2 && (f.__n || window.FACET?.country === a2)) setFacet({ country: a2 }); });
     // Türkiye: Sagopa'nın evi, ince çerçeveyle işaretli
     const tr = features.find((f) => +f.id === 792);
     if (tr) svg.append("path").attr("d", path(tr)).attr("class", "home");
     tip = document.getElementById("mapTip");
-    update(window.DATA_VISIBLE || []);
+    update(window.DATA_VISIBLE || [], window.DATA_HITS || window.DATA_VISIBLE || []);
   }
 
   const numToA2 = (id) => Object.keys(ISO_NUM).find((k) => ISO_NUM[k] === +id);
@@ -66,11 +66,20 @@ window.Atlas = (() => {
     tip.classList.add("on");
   }
 
-  function update(rows) {
-    window.DATA_VISIBLE = rows;
-    const { c, g } = counts(rows);
+  const escH = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const flagOf = (cc) => String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+
+  // rows: arama/doğrulama süzgecinden geçmiş, ülke/tür seçimi uygulanmamış satırlar
+  // hits: seçimin de uygulandığı satırlar
+  function update(rows, hits = rows) {
+    window.DATA_VISIBLE = rows; window.DATA_HITS = hits;
+    const F = window.FACET || {};
+    const mapRows = F.genre ? rows.filter((r) => (r.genres || []).includes(F.genre)) : rows;
+    const genreRows = F.country ? rows.filter((r) => r.country === F.country) : rows;
+    const { c } = counts(mapRows);
+    const { g } = counts(genreRows);
     const artistsBy = new Map();
-    for (const r of rows) if (r.country) {
+    for (const r of mapRows) if (r.country) {
       const s = artistsBy.get(r.country) || new Set();
       s.add(r.artist);
       artistsBy.set(r.country, s);
@@ -82,24 +91,43 @@ window.Atlas = (() => {
         f.__n = (a2 && c.get(a2)) || 0;
         f.__artists = a2 && artistsBy.get(a2) ? [...artistsBy.get(a2)] : [];
         const t = f.__n ? 0.22 + 0.78 * Math.sqrt(f.__n / max) : 0;
-        this.style.fill = f.__n ? `rgba(255,181,71,${t.toFixed(3)})` : "";
+        const dim = F.country && F.country !== a2;
+        this.style.fill = f.__n ? `rgba(255,181,71,${(dim ? t * 0.35 : t).toFixed(3)})` : "";
         this.classList.toggle("has", !!f.__n);
-        this.classList.toggle("sel", !!a2 && !!f.__n && window.FACET?.country === a2);
+        this.classList.toggle("sel", !!a2 && !!f.__n && F.country === a2);
       });
     }
     const located = rows.filter((r) => r.country).length;
-    document.getElementById("mapNote").textContent =
-      `${c.size} ülke · ${located}/${rows.length} sample'ın ülkesi biliniyor`;
+    document.getElementById("mapNote").textContent = `${counts(rows).c.size} ülke · ${located}/${rows.length} sample'ın ülkesi biliniyor`;
 
-    const bar = (k, n, mx, kind, label) => `
-      <button type="button" class="bar ${window.FACET?.[kind] === k ? "sel" : ""}" data-${kind}="${k}">
-        <span class="bar-name">${label}</span><span class="bar-n">${n}</span>
-        <span class="bar-track"><span class="bar-fill" style="width:${((n / mx) * 100).toFixed(1)}%"></span></span>
-      </button>`;
-    const cs = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-    document.getElementById("countryBars").innerHTML = cs.map(([k, n]) => bar(k, n, cs[0][1], "country", trName.of(k))).join("");
-    const gs = [...g.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
-    document.getElementById("genreBars").innerHTML = gs.length ? gs.map(([k, n]) => bar(k, n, gs[0][1], "genre", k)).join("") : `<p class="empty">—</p>`;
+    // türler: haritanın altında çipler
+    const gs = [...g.entries()].sort((a, b) => b[1] - a[1]).slice(0, 18);
+    if (F.genre && !g.has(F.genre)) gs.push([F.genre, 0]);
+    document.getElementById("genreBars").innerHTML = gs.length
+      ? gs.map(([k, n]) => `<button type="button" class="gchip ${F.genre === k ? "sel" : ""}" data-genre="${escH(k)}" aria-pressed="${F.genre === k}">${escH(k)}<span>${n}</span></button>`).join("")
+      : `<span class="muted">tür bilgisi henüz yok</span>`;
+
+    // yan panel: seçim yoksa ülkeler; seçim varsa eşleşen sample'lar
+    const side = document.getElementById("countryBars");
+    if (F.country || F.genre) {
+      document.getElementById("sideTitle").textContent = "eşleşen sample'lar";
+      document.getElementById("sideCount").textContent = hits.length;
+      side.innerHTML = hits.length ? hits.slice(0, 80).map((r) => `
+        <button type="button" class="hit-row" data-id="${r.id}" title="pikaplara yükle">
+          <span class="h-track">${escH(r.track)}</span>
+          <span class="h-orig">${r.country ? flagOf(r.country) + " " : ""}${escH(r.artist)} – ${escH(r.title)}</span>
+        </button>`).join("") : `<p class="muted">bu seçimde sample yok.</p>`;
+    } else {
+      document.getElementById("sideTitle").textContent = "ülkeler";
+      document.getElementById("sideCount").textContent = c.size || "";
+      const bar = (k, n, mx) => `
+        <button type="button" class="bar" data-country="${k}">
+          <span class="bar-name">${flagOf(k)} ${trName.of(k)}</span><span class="bar-n">${n}</span>
+          <span class="bar-track"><span class="bar-fill" style="width:${((n / mx) * 100).toFixed(1)}%"></span></span>
+        </button>`;
+      const cs = [...c.entries()].sort((a, b) => b[1] - a[1]);
+      side.innerHTML = cs.length ? cs.map(([k, n]) => bar(k, n, cs[0][1])).join("") : `<p class="muted">ülke bilgisi henüz yok</p>`;
+    }
   }
 
   return { init, update };

@@ -81,17 +81,22 @@
     <div class="atlas-head">
       <h2>sesin coğrafyası</h2>
       <p class="atlas-note" id="mapNote"></p>
+      <div class="chips" id="atlasChips" aria-live="polite"></div>
     </div>
     <div class="atlas-grid">
-      <div class="map" id="map"><div class="map-tip" id="mapTip" role="status"></div></div>
-      <div class="atlas-side">
-        <h3>ülkeler</h3>
-        <div class="bars" id="countryBars"></div>
-        <h3>türler</h3>
-        <div class="bars" id="genreBars"></div>
+      <div class="atlas-main">
+        <div class="map" id="map"><div class="map-tip" id="mapTip" role="status"></div></div>
+        <div class="genre-row">
+          <h3>türler</h3>
+          <div class="gchips" id="genreBars"></div>
+        </div>
       </div>
+      <aside class="atlas-side">
+        <div class="side-head"><h3 id="sideTitle">ülkeler</h3><span id="sideCount"></span></div>
+        <div class="bars" id="countryBars"></div>
+      </aside>
     </div>
-    <p class="atlas-src">ülke ve tür bilgisi musicbrainz'den. bir ülkeye ya da türe tıkla, kasa ona göre süzülsün.</p>
+    <p class="atlas-src">ülke ve tür bilgisi musicbrainz'den. bir ülke ve bir tür seç; ikisi birlikte süzer. etiketteki × filtreyi kaldırır.</p>
   </section>
 
   <!-- kasa: albümler ve parçalar -->
@@ -101,13 +106,18 @@
       <input id="q" type="search" placeholder="parça, sanatçı, şarkı ara" autocomplete="off">
       <label><input type="checkbox" id="onlyVerified"> doğrulanmış</label>
       <label><input type="checkbox" id="withProducer"> prodüktörlükler</label>
-      <button type="button" class="facet" id="facet" hidden></button>
+      <div class="chips" id="crateChips"></div>
     </div>
     <div class="sleeves" id="sleeves" role="tablist" aria-label="albümler"></div>
     <div class="tracks" id="tracks"></div>
   </section>
 
   <footer class="foot">
+    <div class="foot-bottom">
+      <span>© 2026 iki pikap · gayriresmî hayran arşivi</span>
+      <span class="foot-live"><i></i><span id="footStats">arşiv yükleniyor</span></span>
+      <span class="curator">— curated by <a href="https://github.com/emredoganer" target="_blank" rel="noopener">Emre Doğaner</a></span>
+    </div>
     <div class="foot-top">
       <div class="foot-brand">
         <a class="brand" href="./">iki pikap</a>
@@ -146,11 +156,6 @@
 
     <div class="wordmark" id="wordmark" aria-hidden="true"></div>
 
-    <div class="foot-bottom">
-      <span>© 2026 iki pikap · gayriresmî hayran arşivi</span>
-      <span class="foot-live"><i></i><span id="footStats">arşiv yükleniyor</span></span>
-      <span class="curator">— curated by <a href="https://github.com/emredoganer" target="_blank" rel="noopener">Emre Doğaner</a></span>
-    </div>
     <p class="foot-legal">sagopa kajmer ya da plak şirketleriyle bağlantısı yoktur. şarkı sözü ya da ses dosyası barındırmaz; dinleme youtube oynatıcısıyla yapılır. <b>doğrulandı</b>: en az iki bağımsız kaynakta geçiyor. <b>iddia</b>: tek bir hayran kaynağına dayanıyor. linkler otomatik eşleşti; yanlış eşleşme olabilir.</p>
   </footer>
 

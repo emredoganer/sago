@@ -335,17 +335,35 @@ const q = $("#q"), onlyVerified = $("#onlyVerified"), withProducer = $("#withPro
 window.FACET = {};
 const trRegion = new Intl.DisplayNames(["tr"], { type: "region" });
 function setFacet(f) {
-  const same = Object.entries(f).every(([k, v]) => window.FACET[k] === v);
-  window.FACET = same ? {} : f;
+  // her anahtar (ülke, tür) kendi başına açılıp kapanır; ikisi birlikte süzer
+  const F = { ...window.FACET };
+  for (const [k, v] of Object.entries(f)) F[k] === v ? delete F[k] : (F[k] = v);
+  window.FACET = F;
   openAlbum = null;
   render();
-  if (!same) document.getElementById("crate").scrollIntoView({ behavior: "smooth" });
 }
 window.setFacet = setFacet;
-const facetBtn = $("#facet");
-facetBtn.addEventListener("click", () => setFacet(window.FACET));
+function clearFacet(k) {
+  const F = { ...window.FACET };
+  k === "all" ? Object.keys(F).forEach((x) => delete F[x]) : delete F[k];
+  window.FACET = F;
+  openAlbum = null;
+  render();
+}
+const flagOf = (cc) => String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+function chipsHtml() {
+  const F = window.FACET, out = [];
+  if (F.country) out.push(`<span class="chip">${flagOf(F.country)} ${esc(trRegion.of(F.country).toLocaleLowerCase("tr"))}<button type="button" data-clear="country" aria-label="ülke filtresini kaldır">×</button></span>`);
+  if (F.genre) out.push(`<span class="chip">${esc(F.genre)}<button type="button" data-clear="genre" aria-label="tür filtresini kaldır">×</button></span>`);
+  if (out.length > 1) out.push(`<button type="button" class="chip-clear" data-clear="all">hepsini temizle</button>`);
+  return out.join("");
+}
 document.addEventListener("click", (e) => {
-  const b = e.target.closest(".bar");
+  const c = e.target.closest("[data-clear]");
+  if (c) return clearFacet(c.dataset.clear);
+  const h = e.target.closest(".hit-row");
+  if (h) return loadRecord(DATA[h.dataset.id]);
+  const b = e.target.closest(".bar, .gchip");
   if (!b) return;
   if (b.dataset.country) setFacet({ country: b.dataset.country });
   if (b.dataset.genre) setFacet({ genre: b.dataset.genre });
@@ -375,10 +393,8 @@ function albumsOf(rows) {
 
 function render() {
   const rows = visible();
-  window.Atlas?.update(visible(false));
-  const F = window.FACET;
-  facetBtn.hidden = !(F.country || F.genre);
-  facetBtn.textContent = F.country ? `ülke: ${trRegion.of(F.country)} ×` : F.genre ? `tür: ${F.genre} ×` : "";
+  window.Atlas?.update(visible(false), rows);
+  $("#atlasChips").innerHTML = $("#crateChips").innerHTML = chipsHtml();
   const albums = albumsOf(rows);
   const base = DATA.filter((r) => withProducer.checked || !r.producer);
   $("#stats").textContent = `${base.length} sample · ${base.filter((r) => r.verified).length} doğrulanmış`;
