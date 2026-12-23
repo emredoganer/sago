@@ -7,7 +7,7 @@
   <meta name="description" content="Sagopa Kajmer parçalarını ve kullandıkları orijinal şarkıları iki pikapta yan yana dinle. Albüm albüm, kaynaklı, gayriresmî hayran arşivi.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Herr+Von+Muellerhoff&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,20 +17,19 @@
   </header>
 
   <section class="intro">
-    <h1>solda sagopa, sağda orijinal.</h1>
-    <p>bir parça seç, iki plak birden dönsün. crossfader'la geç, plağı elinle çevirip sar.</p>
+    <div class="intro-text">
+      <p class="intro-kicker">gayriresmî sample arşivi</p>
+      <h1>her şarkının içinde<br>başka bir şarkı yaşar.</h1>
+      <p>sagopa kajmer'in kederli beat'lerinin altında yatan orijinaller. solda onun parçası, sağda kaynağı: iki plak birden dönsün, crossfader'la geç, plağı elinle çevirip sar.</p>
+    </div>
+    <p class="signature" aria-label="Sagopa Kajmer">Sagopa Kajmer</p>
   </section>
 
   <!-- konsol: iki pikap + mikser -->
   <section class="console" aria-label="pikaplar">
     <div class="deck" data-deck="a">
       <div class="deck-bar"><span class="deck-id">A</span><span class="deck-role">sagopa</span><span class="led" aria-hidden="true"></span></div>
-      <div class="platter-wrap">
-        <div class="platter" tabindex="0" aria-label="A plağı: sürükleyerek sar">
-          <div class="vinyl"><div class="label"><span class="label-text"></span></div></div>
-        </div>
-        <div class="tonearm" aria-hidden="true"><div class="arm"></div><div class="head"></div><div class="pivot"></div></div>
-      </div>
+      <div class="deck-art"></div>
       <div class="deck-foot">
         <div class="monitor"><div class="yt" id="yt-a"></div><span class="monitor-empty">sinyal yok</span></div>
         <div class="deck-info">
@@ -38,10 +37,6 @@
           <p class="t-title">—</p>
           <p class="t-sub">—</p>
           <p class="t-time">0:00</p>
-          <div class="deck-btns">
-            <button type="button" class="btn play" disabled>başlat</button>
-            <button type="button" class="btn cue" disabled>başa</button>
-          </div>
           <div class="ext"></div>
         </div>
       </div>
@@ -49,26 +44,25 @@
 
     <div class="mixer">
       <div class="lcd" aria-live="polite">
-        <p class="lcd-album">parça seçilmedi</p>
-        <p class="lcd-track">aşağıdan bir albüm aç</p>
-        <p class="lcd-status"><span class="lcd-flag"></span></p>
+        <div class="lcd-row"><span class="lcd-k">albüm</span><span class="lcd-v" id="lcdAlbum">—</span></div>
+        <div class="lcd-row"><span class="lcd-k">a · sagopa</span><span class="lcd-v" id="lcdA">parça seçilmedi</span></div>
+        <div class="lcd-row"><span class="lcd-k">b · orijinal</span><span class="lcd-v" id="lcdB">—</span><span class="lcd-s" id="lcdBArtist"></span></div>
       </div>
       <div class="xfader">
         <div class="xf-scale"><span>A</span><span>B</span></div>
         <input type="range" id="xfader" min="0" max="100" value="50" aria-label="crossfader: A sagopa, B orijinal">
       </div>
       <button type="button" class="btn both" id="playBoth" disabled>ikisini birden</button>
+      <div class="meters" aria-hidden="true">
+        <div class="meter" data-ch="a"><span class="meter-k">a</span><div class="meter-bar"></div></div>
+        <div class="meter" data-ch="b"><span class="meter-k">b</span><div class="meter-bar"></div></div>
+      </div>
       <div class="mixer-links" id="sources"></div>
     </div>
 
     <div class="deck" data-deck="b">
       <div class="deck-bar"><span class="deck-id">B</span><span class="deck-role">orijinal</span><span class="led" aria-hidden="true"></span></div>
-      <div class="platter-wrap">
-        <div class="platter" tabindex="0" aria-label="B plağı: sürükleyerek sar">
-          <div class="vinyl"><div class="label"><span class="label-text"></span></div></div>
-        </div>
-        <div class="tonearm" aria-hidden="true"><div class="arm"></div><div class="head"></div><div class="pivot"></div></div>
-      </div>
+      <div class="deck-art"></div>
       <div class="deck-foot">
         <div class="monitor"><div class="yt" id="yt-b"></div><span class="monitor-empty">sinyal yok</span></div>
         <div class="deck-info">
@@ -76,14 +70,28 @@
           <p class="t-title">—</p>
           <p class="t-sub">—</p>
           <p class="t-time">0:00</p>
-          <div class="deck-btns">
-            <button type="button" class="btn play" disabled>başlat</button>
-            <button type="button" class="btn cue" disabled>başa</button>
-          </div>
           <div class="ext"></div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- harita: hangi ülkeden, hangi türden -->
+  <section class="atlas" id="atlas">
+    <div class="atlas-head">
+      <h2>sesin coğrafyası</h2>
+      <p class="atlas-note" id="mapNote"></p>
+    </div>
+    <div class="atlas-grid">
+      <div class="map" id="map"><div class="map-tip" id="mapTip" role="status"></div></div>
+      <div class="atlas-side">
+        <h3>ülkeler</h3>
+        <div class="bars" id="countryBars"></div>
+        <h3>türler</h3>
+        <div class="bars" id="genreBars"></div>
+      </div>
+    </div>
+    <p class="atlas-src">ülke ve tür bilgisi musicbrainz'den. bir ülkeye ya da türe tıkla, kasa ona göre süzülsün.</p>
   </section>
 
   <!-- kasa: albümler ve parçalar -->
@@ -93,6 +101,7 @@
       <input id="q" type="search" placeholder="parça, sanatçı, şarkı ara" autocomplete="off">
       <label><input type="checkbox" id="onlyVerified"> doğrulanmış</label>
       <label><input type="checkbox" id="withProducer"> prodüktörlükler</label>
+      <button type="button" class="facet" id="facet" hidden></button>
     </div>
     <div class="sleeves" id="sleeves" role="tablist" aria-label="albümler"></div>
     <div class="tracks" id="tracks"></div>
@@ -104,6 +113,10 @@
     <p><a id="issueLink" href="#" target="_blank" rel="noopener">eksik ya da yanlış bildir</a></p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="deck.js"></script>
+  <script src="map.js"></script>
   <script src="app.js"></script>
   <script src="https://www.youtube.com/iframe_api"></script>
 </body>
