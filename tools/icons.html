@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>ikonlar</title>
+<!-- favicon.svg'den PNG ikonlar üretir. Kullanım: repo kökünde `python3 -m http.server 8765`,
+     sonra http://localhost:8765/tools/icons.html; düğmelerle indirip repo köküne koyun. -->
+<style>
+  body { margin: 0; padding: 24px; background: #0b0b0c; color: #ecebe7; font: 13px ui-monospace, monospace; }
+  .row { display: flex; gap: 24px; align-items: end; margin-bottom: 24px; }
+  .light { background: #f3f3f1; padding: 12px; border-radius: 8px; display: flex; gap: 24px; align-items: end; }
+  canvas { image-rendering: pixelated; }
+  button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid #333; background: #17171a; color: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="row" id="dark"></div>
+<div class="light" id="light"></div>
+<p id="btns"></p>
+<script>
+const SIZES = { "favicon-32.png": 32, "apple-touch-icon.png": 180, "icon-512.png": 512 };
+const out = {};
+const img = new Image();
+img.onload = () => {
+  for (const [name, s] of Object.entries(SIZES)) {
+    const c = document.createElement("canvas");
+    c.width = c.height = s;
+    const x = c.getContext("2d");
+    if (name === "apple-touch-icon.png") { x.fillStyle = "#18181b"; x.fillRect(0, 0, s, s); } // iOS köşeleri kendisi yuvarlar
+    x.drawImage(img, 0, 0, s, s);
+    out[name] = c;
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => { const a = document.createElement("a"); a.download = name; a.href = c.toDataURL("image/png"); a.click(); };
+    document.getElementById("btns").append(b, " ");
+  }
+  for (const s of [16, 32, 64, 180]) for (const id of ["dark", "light"]) {
+    const i = img.cloneNode(); i.width = i.height = s; document.getElementById(id).append(i);
+  }
+  window.ICONS = out;
+};
+img.src = "../favicon.svg";
+</script>
+</body>
+</html>
